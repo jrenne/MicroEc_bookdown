@@ -1,13 +1,109 @@
 # Appendix {#append}
 
+The appendix collects mathematical and statistical results used throughout the book. It is designed for reference: individual sections can be consulted when a definition, proof, distribution, or table is needed.
+
+**Prerequisites.** The notation introduced in the chapter that refers to the relevant appendix result.
+
+**After consulting the relevant sections, you should be able to:**
+
+- Use principal components to summarize high-dimensional variation.
+- Apply the matrix identities required in regression and likelihood calculations.
+- Recall standard distributions, stochastic convergence results, and Gaussian conditioning formulas.
+- Locate longer proofs and statistical quantiles without interrupting the main exposition.
+
+**Roadmap.** The appendix moves from principal components and linear algebra to statistical definitions and distributions, stochastic convergence, Gaussian results, selected proofs, and statistical tables.
+
+
+
+## Principal component analysis (PCA) {#PCAapp}
+
+**Principal component analysis (PCA)** reduces the dimension of a dataset when much of its variation can be summarized by a small number of linear combinations. The method is widely used in economic data analysis, visualization, and image compression.
+
+Suppose we observe $n$ realizations of a $K$-dimensional vector. Let $\bv{X}$ be the centered $n\times K$ data matrix. We seek a unit vector $\bv{u}$ maximizing the sample variance of $\bv{X}\bv{u}$:
+\begin{equation}
+\underset{\|\bv{u}\|=1}{\operatorname{argmax}}\;
+\bv{u}'\bv{X}'\bv{X}\bv{u}. (\#eq:PCA11)
+\end{equation}
+The common variance denominator does not affect the maximizer. Because $\bv{X}'\bv{X}$ is symmetric positive semidefinite, write
+$$
+\bv{X}'\bv{X}=\bv{P}\bv{D}\bv{P}',\qquad
+\bv{P}'\bv{P}=\mathbf{Id}_K,
+$$
+where $\bv{D}=\operatorname{diag}(\lambda_1,\ldots,\lambda_K)$ and $\lambda_1\geq\cdots\geq\lambda_K\geq0$. For $\bv{v}=\bv{P}'\bv{u}$,
+$$
+\bv{u}'\bv{X}'\bv{X}\bv{u}
+=\sum_{j=1}^K\lambda_j v_j^2\leq\lambda_1\sum_{j=1}^Kv_j^2=\lambda_1.
+$$
+The first eigenvector therefore solves the problem. Later eigenvectors maximize the remaining variance subject to orthogonality to earlier directions.
+
+The **scores** are the columns of the $n\times K$ matrix $\bv{F}=\bv{X}\bv{P}$. They satisfy $\bv{F}'\bv{F}=\bv{D}$, so the components are uncorrelated in the centered sample. The columns of $\bv{P}$ are the **loadings**. The full reconstruction is $\bv{X}=\bv{F}\bv{P}'$; retaining only the first $r$ components gives
+$$
+\widehat{\bv{X}}^{(r)}=\bv{F}_{[:,1:r]}\bv{P}_{[:,1:r]}',
+\qquad
+\text{variance share retained}=\frac{\lambda_1+\cdots+\lambda_r}
+{\lambda_1+\cdots+\lambda_K}.
+$$
+A component's sign is arbitrary: multiplying its scores and loadings by $-1$ leaves its reconstruction unchanged. Standardizing each input column before PCA makes these variance shares refer to standardized variables rather than their original units.
+
+:::{.example #credit-pca name="Summarizing six monthly statement balances"}
+
+Use the six statement-balance variables in `AEC::UCIcredit`, ordered from April to September 2005 (Appendix \@ref(data-credit)). Each row is a client; the six months are six columns describing that same client. We use all 30,000 clients, centering and scaling each column to unit sample variance. Negative balances are retained.
+
+```{r credit-pca-fit}
+pca_balances <- as.matrix(AEC::UCIcredit[paste0("BILL_AMT",6:1)])
+colnames(pca_balances) <- month.abb[4:9]
+credit_pca <- prcomp(pca_balances,center=TRUE,scale.=TRUE)
+# Choose consistent display signs; scores and loadings must change together.
+for(j in 1:2) {
+  direction <- if(j==1) sign(sum(credit_pca$rotation[,j])) else
+    sign(tail(credit_pca$rotation[,j],1))
+  if(direction==0) direction <- 1
+  credit_pca$rotation[,j] <- direction*credit_pca$rotation[,j]
+  credit_pca$x[,j] <- direction*credit_pca$x[,j]
+}
+pca_share <- credit_pca$sdev^2/sum(credit_pca$sdev^2)
+pca_reconstruction <- credit_pca$x[,1:2,drop=FALSE] %*%
+                      t(credit_pca$rotation[,1:2,drop=FALSE])
+pca_reconstruction <- sweep(sweep(pca_reconstruction,2,credit_pca$scale,"*"),
+                            2,credit_pca$center,"+")
+```
+
+The first component explains **`r round(100*pca_share[1],1)`\%** of standardized balance variation; the first two together explain **`r round(100*sum(pca_share[1:2]),1)`\%**. Figure \@ref(fig:credit-pca-figure) shows the variance shares, the first two loading profiles, and the two-component reconstructions for April and September. These reconstructions summarize the observed balance histories; they are not forecasts of a future balance or causal effects on default.
+
+```{r credit-pca-figure, echo=FALSE, fig.pos="H", fig.width=8, fig.height=5.8, out.width="100%", fig.cap="PCA of six standardized statement balances. Top: variance shares and loading profiles. Bottom: observed versus two-component reconstructed balances for 1,000 randomly selected clients, in thousands of NTD; PCA itself uses all 30,000 clients. The diagonal marks an exact reconstruction."}
+local({
+  par(mfrow=c(2,2),mar=c(4,4,2,1))
+  barplot(100*pca_share,names.arg=1:6,col="#147D92",
+          xlab="Principal component",ylab="Variance explained (%)",las=1)
+  matplot(1:6,credit_pca$rotation[,1:2],type="b",pch=c(16,17),
+          lty=1:2,col=c("#147D92","#C76D36"),xaxt="n",
+          xlab="Statement month",ylab="Loading",las=1)
+  axis(1,at=1:6,labels=colnames(pca_balances))
+  legend("bottomright",c("PC1","PC2"),col=c("#147D92","#C76D36"),
+         lty=1:2,pch=c(16,17),bty="n",cex=.8)
+  displayed <- sample.int(nrow(pca_balances),1000)
+  for(j in c(1,6)) {
+    actual <- pca_balances[displayed,j]/1000
+    fitted <- pca_reconstruction[displayed,j]/1000
+    bounds <- range(actual,fitted)
+    plot(actual,fitted,pch=16,cex=.5,col=adjustcolor("#147D92",.35),
+         xlim=bounds,ylim=bounds,xlab="Observed balance (thousand NTD)",
+         ylab="Reconstruction (thousand NTD)",main=colnames(pca_balances)[j],las=1)
+    abline(0,1,col="#C76D36",lty=2)
+  }
+})
+```
+:::
 
 ## Linear algebra: definitions and results {#LinAlgebra}
 
-:::{.definition #determinant name="Eigenvalues"}
+This section records the matrix definitions and identities used in the regression and estimation chapters. It is organized as a reference rather than a continuous derivation.
 
-The eigenvalues of of a matrix $M$ are the numbers $\lambda$ for which:
+:::{.definition #eigenvalues name="Eigenvalues"}
+
+The eigenvalues of a matrix $M$ are the numbers $\lambda$ for which:
 $$
-|M - \lambda I| = 0,
+|M - \lambda \mathbf{Id}| = 0,
 $$
 where $| \bullet |$ is the determinant operator.
 :::
@@ -19,7 +115,7 @@ We have:
 * $|M^{-1}|=|M|^{-1}$.
 * If $M$ admits the diagonal representation $M=TDT^{-1}$, where $D$ is a diagonal matrix whose diagonal entries are $\{\lambda_i\}_{i=1,\dots,n}$, then:
 $$
-|M - \lambda I |=\prod_{i=1}^n (\lambda_i - \lambda).
+|M - \lambda \mathbf{Id} |=\prod_{i=1}^n (\lambda_i - \lambda).
 $$
 :::
 
@@ -32,7 +128,7 @@ iii. $(M M^*)'=M M^*$
 .iv $(M^* M)'=M^* M$.
 :::
 
-:::{.proposition #MoorPenrose name="Properties of the Moore-Penrose inverse"}
+:::{.proposition #MoorPenrose-properties name="Properties of the Moore-Penrose inverse"}
 
 * If $M$ is invertible then $M^* = M^{-1}$.
 * The pseudo-inverse of a zero matrix is its transpose.
@@ -90,7 +186,7 @@ We have:
 
 
 :::{.definition #FOD name="Matrix derivatives"}
-Consider a fonction $f: \mathbb{R}^K \rightarrow \mathbb{R}$. Its first-order derivative is:
+Consider a function $f:\mathbb{R}^K\rightarrow\mathbb{R}$. Its first derivative is
 $$
 \frac{\partial f}{\partial \bv{b}}(\bv{b}) =
 \left[\begin{array}{c}
@@ -110,7 +206,7 @@ $$
 We have:
 
 * If $f(\bv{b}) = A' \bv{b}$ where $A$ is a $K \times 1$ vector then $\frac{\partial f}{\partial \bv{b}}(\bv{b}) = A$.
-* If $f(\bv{b}) = \bv{b}'A\bv{b}$ where $A$ is a $K \times K$ matrix, then $\frac{\partial f}{\partial \bv{b}}(\bv{b}) = 2A\bv{b}$.
+* If $f(\bv{b}) = \bv{b}'A\bv{b}$ where $A$ is a $K \times K$ matrix, then $\frac{\partial f}{\partial \bv{b}}(\bv{b}) = (A+A')\bv{b}$. If $A$ is symmetric, this simplifies to $2A\bv{b}$.
 :::
 
 
@@ -142,6 +238,8 @@ See Appendix 3.A in Hamilton. Idea: Absolute summability implies that there exis
 
 ## Statistical analysis: definitions and results {#variousResults}
 
+The following results collect moment identities, standard distributions, and modes of stochastic convergence used throughout the book.
+
 ### Moments and statistics
 
 :::{.definition #partialcorrel name="Partial correlation"}
@@ -168,11 +266,11 @@ $$
 
 
 :::{.theorem #CauchySchwarz name="Cauchy-Schwarz inequality"}
-We have:
+Assuming $X$ and $Y$ have finite variances, we have:
 $$
 |\mathbb{C}ov(X,Y)| \le \sqrt{\mathbb{V}ar(X)\mathbb{V}ar(Y)}
 $$
-and, if $X \ne =$ and $Y \ne 0$, the equality holds iff $X$ and $Y$ are the same up to an affine transformation.
+If both variances are non-zero, equality holds if and only if the centered variables are linearly dependent almost surely; equivalently, $Y=aX+b$ almost surely for some constants $a$ and $b$.
 :::
 :::{.proof}
 If $\mathbb{V}ar(X)=0$, this is trivial. If this is not the case, then let's define $Z$ as $Z = Y - \frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$. It is easily seen that $\mathbb{C}ov(X,Z)=0$. Then, the variance of $Y=Z+\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$ is equal to the sum of the variance of $Z$ and of the variance of $\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$, that is:
@@ -187,17 +285,17 @@ The equality holds iff $\mathbb{V}ar(Z)=0$, i.e. iff $Y = \frac{\mathbb{C}ov(X,Y
 :::{.definition #asmyptlevel name="Asymptotic level"}
 An asymptotic test with critical region $\Omega_n$ has an asymptotic level equal to $\alpha$ if:
 $$
-\underset{\theta \in \Theta}{\mbox{sup}} \quad \underset{n \rightarrow \infty}{\mbox{lim}} \mathbb{P}_\theta (S_n \in \Omega_n) = \alpha,
+\limsup_{n\rightarrow\infty}\;\sup_{\theta\in\Theta_0}\mathbb{P}_\theta(S_n\in\Omega_n)=\alpha,
 $$
-where $S_n$ is the test statistic and $\Theta$ is such that the null hypothesis $H_0$ is equivalent to $\theta \in \Theta$.
+where $S_n$ is the test statistic and $\Theta_0$ is the null parameter set.
 :::
 
 :::{.definition #asmyptconsisttest name="Asymptotically consistent test"}
 An asymptotic test with critical region $\Omega_n$ is consistent if:
 $$
-\forall \theta \in \Theta^c, \quad \mathbb{P}_\theta (S_n \in \Omega_n) \rightarrow 1,
+\forall \theta \in \Theta_1, \quad \mathbb{P}_\theta (S_n \in \Omega_n) \rightarrow 1,
 $$
-where $S_n$ is the test statistic and $\Theta^c$ is such that the null hypothesis $H_0$ is equivalent to $\theta \notin \Theta^c$.
+where $\Theta_1$ is the alternative parameter set.
 :::
 
 
@@ -209,7 +307,7 @@ $$
 :::
 
 
-:::{.proposition #Kullback name="Properties of the Kullback discrepancy"}
+:::{.proposition #Kullback-properties name="Properties of the Kullback discrepancy"}
 We have:
 
 i. $I(f,f^*) \ge 0$
@@ -246,7 +344,7 @@ $Z$ follows a Student-t (or $t$) distribution with $\nu$ degrees of freedom (d.f
 $$
 Z = X_0 \bigg/ \sqrt{\frac{\sum_{i=1}^{\nu}X_i^2}{\nu}}, \quad X_i \sim i.i.d. \mathcal{N}(0,1).
 $$
-We have $\mathbb{E}(Z)=0$, and $\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
+The mean is $\mathbb{E}(Z)=0$ when $\nu>1$, and the variance is $\mathbb{V}ar(Z)=\nu/(\nu-2)$ when $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
 :::
 
 :::{.definition #chi2 name="Chi-square distribution"}
@@ -255,25 +353,25 @@ We have $\mathbb{E}(Z)=\nu$. (See Table \@ref(tab:Chi2) for quantiles.)
 :::
 
 :::{.definition #Cauchy name="Cauchy distribution"}
-The probability distribution function of the Cauchy distribution defined by a location parameter $\mu$ and a scale parameter $\gamma$ is:
+The probability density function of the Cauchy distribution defined by a location parameter $\mu$ and a scale parameter $\gamma$ is:
 $$
 f(x) = \frac{1}{\pi \gamma \left(1 + \left[\frac{x-\mu}{\gamma}\right]^2\right)}.
 $$
 The mean and variance of this distribution are undefined.
-```{r Cauchy, fig.cap="Pdf of the Cauchy distribution ($\\mu=0$, $\\gamma=1$).", fig.asp = .6, out.width = "95%", fig.align = "left-aligned",echo=FALSE,warning=FALSE}
+```{r Cauchy, fig.cap="Pdf of the Cauchy distribution ($\\mu=0$, $\\gamma=1$).", fig.asp = .6, out.width = "95%", fig.align = "left",echo=FALSE,warning=FALSE}
 x <- seq(-5,5,by=.1)
 plot(x,dcauchy(x),type="l",lwd=2,xlab="",ylab="")
 ```
 :::
 
 :::{.proposition #waldtypeproduct name="Inner product of a multivariate Gaussian variable"}
-Let $X$ be a $n$-dimensional multivariate Gaussian variable: $X \sim \mathcal{N}(0,\Sigma)$. We have:
+Let $X$ be an $n$-dimensional Gaussian vector with positive definite covariance matrix $\Sigma$: $X\sim\mathcal{N}(\bv{0},\Sigma)$. We have:
 $$
 X' \Sigma^{-1}X \sim \chi^2(n).
 $$
 :::
 :::{.proof}
-Because $\Sigma$ is a symmetrical definite positive matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=Id$) and D is a diagonal matrix with non-negative entries. Denoting by $\sqrt{D^{-1}}$ the diagonal matrix whose diagonal entries are the inverse of those of $D$, it is easily checked that the covariance matrix of $Y:=\sqrt{D^{-1}}P'X$ is $Id$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
+Because $\Sigma$ is a symmetrical definite positive matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=\mathbf{Id}$) and D is a diagonal matrix with positive entries. Denoting by $D^{-1/2}$ the diagonal matrix whose entries are the inverse square roots of those of $D$, it is easily checked that the covariance matrix of $Y:=D^{-1/2}P'X$ is $\mathbf{Id}$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
 
 It remains to note that $Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X$ to conclude.
 :::
@@ -305,11 +403,11 @@ $$
 $$
 :::
 :::{.proof}
-Remark that $\varepsilon^r \mathbb{I}_{\{|X| \ge \varepsilon\}} \le |X|^r$ and take the expectation of both sides.
+Remark that $\varepsilon^r \mathbb{I}_{\{|X-c| \ge \varepsilon\}} \le |X-c|^r$ and take the expectation of both sides.
 :::
 
 :::{.definition #convergenceproba name="Convergence in probability"}
-The random variable sequence $x_n$ converges in probability to a constant $c$ if $\forall \varepsilon$, $\lim_{n \rightarrow \infty} \mathbb{P}(|x_n - c|>\varepsilon) = 0$.
+The random variable sequence $x_n$ converges in probability to a constant $c$ if, for every $\varepsilon>0$, $\lim_{n \rightarrow \infty} \mathbb{P}(|x_n - c|>\varepsilon) = 0$.
 
 It is denoted as: $\mbox{plim } x_n = c$.
 :::
@@ -319,7 +417,7 @@ $x_n$ converges in the $r$-th mean (or in the $L^r$-norm) towards $x$, if $\math
 $$
 \lim_{n \rightarrow \infty} \mathbb{E}(|x_n - x|^r) = 0.
 $$
-It is denoted as: $x_n \overset{L^r}{\rightarrow} c$.
+It is denoted as: $x_n \overset{L^r}{\rightarrow} x$.
 
 For $r=2$, this convergence is called **mean square convergence**.
 :::
@@ -364,10 +462,13 @@ We have:
 :::{.proof}
 
 (of the fact that $\left(\overset{p}{\rightarrow}\right) \Rightarrow \left( \overset{d}{\rightarrow}\right)$). Assume that $X_n \overset{p}{\rightarrow} X$. Denoting by $F$ and $F_n$ the c.d.f. of $X$ and $X_n$, respectively:
-\begin{eqnarray*}
-F_n(x) &=& \mathbb{P}(X_n \le x,X\le x+\varepsilon) + \mathbb{P}(X_n \le x,X > x+\varepsilon)\\
-&\le& F(x+\varepsilon) + \mathbb{P}(|X_n - X|>\varepsilon).(\#eq:convgce1)
-\end{eqnarray*}
+\begin{equation}
+\begin{aligned}
+F_n(x) &= \mathbb{P}(X_n \le x,X\le x+\varepsilon) + \mathbb{P}(X_n \le x,X > x+\varepsilon)\\
+&\le F(x+\varepsilon) + \mathbb{P}(|X_n - X|>\varepsilon).
+\end{aligned}
+(\#eq:convgce1)
+\end{equation}
 Besides,
 \begin{eqnarray*}
 F(x-\varepsilon) &=& \mathbb{P}(X \le x-\varepsilon,X_n \le x) + \mathbb{P}(X \le x-\varepsilon,X_n > x)\\
@@ -429,11 +530,11 @@ $$
 
 ### Central limit theorem {#CLTappend}
 
-:::{.theorem #LLNappendix name="Law of large numbers"}
-The sample mean is a consistent estimator of the population mean.
+:::{.theorem #LLN name="Law of large numbers"}
+For i.i.d. observations with $\mathbb E|X_i|<\infty$, the sample mean converges in probability to $\mathbb E(X_i)$.
 :::
 :::{.proof}
-Let's denote by $\phi_{X_i}$ the characteristic function of a r.v. $X_i$. If the mean of $X_i$ is $\mu$ then the Talyor expansion of the characteristic function is:
+Let's denote by $\phi_{X_i}$ the characteristic function of a r.v. $X_i$. If the mean of $X_i$ is $\mu$ then the Taylor expansion of the characteristic function is:
 $$
 \phi_{X_i}(u) = \mathbb{E}(\exp(iuX)) = 1 + iu\mu + o(u).
 $$
@@ -444,20 +545,25 @@ $$
 The facts that (a) $e^{iu\mu}$ is the characteristic function of the constant $\mu$ and (b) that a characteristic function uniquely characterises a distribution imply that the sample mean converges in distribution to the constant $\mu$, which further implies that it converges in probability to $\mu$.
 :::
 
-:::{.theorem #LindbergLevyCLT name="Lindberg-Levy Central limit theorem, CLT"}
+:::{.theorem #LindbergLevyCLTAppendix name="Lindeberg–Lévy central limit theorem, CLT"}
 If $x_n$ is an i.i.d. sequence of random variables with mean $\mu$ and variance $\sigma^2$ ($\in ]0,+\infty[$), then:
 $$
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 $$
 :::
 :::{.proof}
-Let us introduce the r.v. $Y_n:= \sqrt{n}(\bar{X}_n - \mu)$. We have $\phi_{Y_n}(u) = \left[ \mathbb{E}\left( \exp(i \frac{1}{\sqrt{n}} u (X_1 - \mu)) \right) \right]^n$. We have:
-\begin{eqnarray*}
-&&\left[ \mathbb{E}\left( \exp\left(i \frac{1}{\sqrt{n}} u (X_1 - \mu)\right) \right) \right]^n\\
-&=& \left[ \mathbb{E}\left( 1 + i \frac{1}{\sqrt{n}} u (X_1 - \mu) - \frac{1}{2n} u^2 (X_1 - \mu)^2 + o(u^2) \right) \right]^n \\
-&=& \left( 1 - \frac{1}{2n}u^2\sigma^2 + o(u^2)\right)^n.
-\end{eqnarray*}
-Therefore $\phi_{Y_n}(u) \underset{n \rightarrow \infty}{\rightarrow} \exp \left( - \frac{1}{2}u^2\sigma^2 \right)$, which is the characteristic function of $\mathcal{N}(0,\sigma^2)$.
+Write $Z_i=X_i-\mu$. Finite second moments give the expansion
+$$
+\phi_Z(v)=1-\tfrac12\sigma^2v^2+o(v^2),\qquad v\to0.
+$$
+Independence then implies, for every fixed $u$,
+$$
+\phi_{\sqrt n(\bar X_n-\mu)}(u)
+=\big[\phi_Z(u/\sqrt n)\big]^n
+=\left[1-\frac{\sigma^2u^2}{2n}+o(n^{-1})\right]^n
+\longrightarrow \exp(-\sigma^2u^2/2).
+$$
+The limit is the characteristic function of $\mathcal N(0,\sigma^2)$, proving convergence in distribution.
 :::
 
 
@@ -472,13 +578,16 @@ Therefore $\phi_{Y_n}(u) \underset{n \rightarrow \infty}{\rightarrow} \exp \left
 
 ## Some properties of Gaussian variables {#GaussianVar}
 
+Gaussian variables recur in finite-sample regression theory, likelihood calculations, and forecasting. This section gathers the conditioning and truncation formulas needed in those applications.
+
 
 :::{.proposition #bandsindependent}
-If $\bv{A}$ is idempotent and if $\bv{x}$ is Gaussian, $\bv{L}\bv{x}$ and $\bv{x}'\bv{A}\bv{x}$ are independent if $\bv{L}\bv{A}=\bv{0}$.
+Let $\bv{x}\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ and let $\bv{A}$ be symmetric and idempotent. Then $\bv{L}\bv{x}$ and $\bv{x}'\bv{A}\bv{x}$ are independent if $\bv{L}\boldsymbol\Sigma\bv{A}=\bv{0}$. When $\boldsymbol\Sigma=\sigma^2\mathbf{Id}$, it suffices that $\bv{L}\bv{A}=\bv{0}$.
 :::
 :::{.proof}
-If $\bv{L}\bv{A}=\bv{0}$, then the two Gaussian vectors $\bv{L}\bv{x}$ and  $\bv{A}\bv{x}$ are independent. This implies the independence of any function of $\bv{L}\bv{x}$ and any function of $\bv{A}\bv{x}$. The results then follows from the observation that $\bv{x}'\bv{A}\bv{x}=(\bv{A}\bv{x})'(\bv{A}\bv{x})$, which is a function of $\bv{A}\bv{x}$.
+The Gaussian vectors $\bv{L}\bv{x}$ and $\bv{A}\bv{x}$ have cross-covariance $\bv{L}\boldsymbol\Sigma\bv{A}'=\bv{0}$, so they are independent. Symmetry and idempotence give $\bv{x}'\bv{A}\bv{x}=(\bv{A}\bv{x})'(\bv{A}\bv{x})$, a function of the second vector.
 :::
+
 
 
 :::{.proposition #update name="Bayesian update in a vector of Gaussian variables"}
@@ -522,9 +631,9 @@ g(x) = \frac{f(x)}{F(b)-F(a)}\mathbb{I}_{\{a \le x < b\}},
 $$
 for any $a<b$.
 
-In partiucular, for a Gaussian variable $X \sim \mathcal{N}(\mu,\sigma^2)$, we have
+In particular, for a Gaussian variable $X \sim \mathcal{N}(\mu,\sigma^2)$, we have
 $$
-f(X=x|a\le X<b) = \dfrac{\dfrac{1}{\sigma}\phi\left(\dfrac{x - \mu}{\sigma}\right)}{Z}.
+g(x) = \frac{1}{\sigma Z}\phi\left(\frac{x-\mu}{\sigma}\right)\mathbb I_{\{a\le x<b\}}.
 $$
 with $Z = \Phi(\beta)-\Phi(\alpha)$, where $\alpha = \dfrac{a - \mu}{\sigma}$ and $\beta = \dfrac{b - \mu}{\sigma}$.
 
@@ -550,21 +659,20 @@ with $\lambda(x)=\dfrac{\phi(x)}{\Phi(x)}$ is called the **inverse Mills ratio**
 
 Consider the case where $a \rightarrow - \infty$ (i.e. the conditioning set is $X<b$) and $\mu=0$, $\sigma=1$. Then Eq. \@ref(eq:Etrunc) gives $\mathbb{E}(X|X<b) = - \lambda(b) = - \dfrac{\phi(b)}{\Phi(b)}$, where $\lambda$ is the function computing the inverse Mills ratio.
 
-```{r inverseMills, echo=FALSE, fig.cap="$\\mathbb{E}(X|X<b)$ as a function of $b$ when $X\\sim \\mathcal{N}(0,1)$ (in black).", fig.align = 'left-aligned'}
-x <- seq(-10,10,by=.01)
-par(mfrow=c(1,1))
-par(plt=c(.15,.95,.25,.95))
-plot(x,-dnorm(x)/pnorm(x),type="l",lwd=2,
-     xlab="b",ylab="inverse Mills ratio",
-     ylim=c(-10,5))
-lines(c(-20,20),c(-20,20),col="red")
-abline(h=0,col="grey")
-lines(x,-dnorm(x)/pnorm(x),lwd=2)
+```{r inverseMills, echo=FALSE, fig.width=7, fig.height=3.3, out.width="95%", fig.cap="The conditional mean of a standard normal variable given that it is below b. It stays below the truncation threshold and approaches the unconditional mean zero as b increases."}
+local({
+  b <- seq(-4,4,length.out=400)
+  conditional_mean <- -exp(dnorm(b,log=TRUE)-pnorm(b,log.p=TRUE))
+  par(mar=c(4,4,1,1))
+  plot(b,conditional_mean,type="l",lwd=2,col="#147D92",las=1,
+       xlab="Upper truncation threshold b",ylab="Conditional mean")
+  abline(h=0,col="#94A3B8",lty=3)
+})
 ```
 
 
 :::{.proposition #pdfMultivarGaussian name="p.d.f. of a multivariate Gaussian variable"}
-If $Y \sim \mathcal{N}(\mu,\Omega)$ and if $Y$ is a $n$-dimensional vector, then the density function of $Y$ is:
+If $Y \sim \mathcal{N}(\mu,\Omega)$, $Y$ is an $n$-dimensional vector, and $\Omega$ is positive definite, then the density function of $Y$ is:
 $$
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)'\Omega^{-1}\left(Y-\mu\right)\right].
 $$
@@ -579,11 +687,13 @@ $$
 
 ## Proofs {#AppendixProof}
 
+The proofs below support results stated in the main chapters. They are collected here to keep the exposition there focused on interpretation and application.
+
 **Proof of Proposition \@ref(prp:MLEproperties)**
 
 :::{.proof}
 
-Assumptions (i) and (ii) (in the set of Assumptions \@ref(hyp:MLEregularity)) imply that $\boldsymbol\theta_{MLE}$ exists ($=\mbox{argmax}_\theta (1/n)\log \mathcal{L}(\boldsymbol\theta;\bv{y})$).
+Compactness and continuity, Assumptions (i) and (iii) (in the set of Assumptions \@ref(hyp:MLEregularity)) imply that $\boldsymbol\theta_{MLE}$ exists ($=\mbox{argmax}_\theta (1/n)\log \mathcal{L}(\boldsymbol\theta;\bv{y})$).
 
 $(1/n)\log \mathcal{L}(\boldsymbol\theta;\bv{y})$ can be interpreted as the sample mean of the r.v. $\log f(Y_i;\boldsymbol\theta)$ that are i.i.d. Therefore $(1/n)\log \mathcal{L}(\boldsymbol\theta;\bv{y})$ converges to $\mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta))$ -- which exists (Assumption iv).
 
@@ -592,9 +702,9 @@ $$
 \mbox{argmax}_\theta \mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta)) = \mbox{argmax}_\theta \int_{\mathcal{Y}} \log f(y;\boldsymbol\theta)f(y;\boldsymbol\theta_0) dy.
 $$
 
-Properties of the Kullback information measure (see Prop. \@ref(prp:Kullback)), together with the identifiability assumption (ii) implies that the solution to the limit problem is unique and equal to $\boldsymbol\theta_0$.
+The properties of the Kullback information measure (see Prop. \@ref(prp:Kullback-properties)), together with the identifiability assumption (ii), imply that the solution to the limit problem is unique and equal to $\boldsymbol\theta_0$.
 
-Consider a r.v. sequence $\boldsymbol\theta$ that converges to $\boldsymbol\theta_0$. The Taylor expansion of the score in a neighborood of $\boldsymbol\theta_0$ yields to:
+Consider a random-vector sequence $\boldsymbol\theta$ that converges to $\boldsymbol\theta_0$. A Taylor expansion of the score around $\boldsymbol\theta_0$ gives
 $$
 \frac{\partial \log \mathcal{L}(\boldsymbol\theta;\bv{y})}{\partial \boldsymbol\theta} = \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} + \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta'}(\boldsymbol\theta - \boldsymbol\theta_0) + o_p(\boldsymbol\theta - \boldsymbol\theta_0)
 $$
@@ -624,28 +734,28 @@ Collecting the preceding results leads to (b). The fact that $\boldsymbol\theta_
 **Proof of Proposition \@ref(prp:Walddistri)**
 
 :::{.proof}
-We have $\sqrt{n}(\hat{\boldsymbol\theta}_{n} - \boldsymbol\theta_{0}) \overset{d}{\rightarrow} \mathcal{N}(0,\mathcal{I}(\boldsymbol\theta_0)^{-1})$ (Eq. \@ref(eq:normMLE)). A Taylor expansion around $\boldsymbol\theta_0$ yields to:
+We have $\sqrt{n}(\hat{\boldsymbol\theta}_{n} - \boldsymbol\theta_{0}) \overset{d}{\rightarrow} \mathcal{N}(0,\mathcal{I}_Y(\boldsymbol\theta_0)^{-1})$ (Eq. \@ref(eq:normMLE)). A Taylor expansion around $\boldsymbol\theta_0$ gives
 \begin{equation}
-\sqrt{n}(h(\hat{\boldsymbol\theta}_{n}) - h(\boldsymbol\theta_{0})) \overset{d}{\rightarrow} \mathcal{N}\left(0,\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}\right). (\#eq:XXX)
+\sqrt{n}(h(\hat{\boldsymbol\theta}_{n}) - h(\boldsymbol\theta_{0})) \overset{d}{\rightarrow} \mathcal{N}\left(0,\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}\right). (\#eq:wald-delta-limit)
 \end{equation}
 Under $H_0$, $h(\boldsymbol\theta_{0})=0$ therefore:
 \begin{equation}
-\sqrt{n} h(\hat{\boldsymbol\theta}_{n}) \overset{d}{\rightarrow} \mathcal{N}\left(0,\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}\right). (\#eq:lm10)
+\sqrt{n} h(\hat{\boldsymbol\theta}_{n}) \overset{d}{\rightarrow} \mathcal{N}\left(0,\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}\right). (\#eq:lm10)
 \end{equation}
 Hence
 $$
 \sqrt{n} \left(
-\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}
-\right)^{-1/2} h(\hat{\boldsymbol\theta}_{n}) \overset{d}{\rightarrow} \mathcal{N}\left(0,Id\right).
+\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}
+\right)^{-1/2} h(\hat{\boldsymbol\theta}_{n}) \overset{d}{\rightarrow} \mathcal{N}\left(0,\mathbf{Id}\right).
 $$
 Taking the quadratic form, we obtain:
 $$
 n h(\hat{\boldsymbol\theta}_{n})'  \left(
-\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}
+\frac{\partial h(\boldsymbol\theta_{0})}{\partial \boldsymbol\theta'}\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}\frac{\partial h(\boldsymbol\theta_{0})'}{\partial \boldsymbol\theta}
 \right)^{-1} h(\hat{\boldsymbol\theta}_{n}) \overset{d}{\rightarrow} \chi^2(r).
 $$
 
-The fact that the test has asymptotic level $\alpha$ directly stems from what precedes. **Consistency of the test**: Consider $\theta_0 \in \Theta$. Because the MLE is consistent, $h(\hat{\boldsymbol\theta}_{n})$ converges to $h(\boldsymbol\theta_0) \ne 0$. Eq. \@ref(eq:XXX) is still valid. It implies that $\xi^W_n$ converges to $+\infty$ and therefore that $\mathbb{P}_{\boldsymbol\theta}(\xi^W_n \ge \chi^2_{1-\alpha}(r)) \rightarrow 1$.
+The preceding result establishes asymptotic level $\alpha$. For consistency, consider $\theta_0 \in \Theta$ under the alternative. Because the MLE is consistent, $h(\hat{\boldsymbol\theta}_{n})$ converges to $h(\boldsymbol\theta_0) \ne 0$. Equation \@ref(eq:wald-delta-limit) then implies that $\xi^W_n$ diverges to $+\infty$, so $\mathbb{P}_{\boldsymbol\theta}(\xi^W_n \ge \chi^2_{1-\alpha}(r)) \rightarrow 1$.
 :::
 
 
@@ -661,22 +771,21 @@ We combine the two Taylor expansion: $h(\hat{\boldsymbol\theta}_n) \approx \dfra
 Besides, we have (using the definition of the information matrix):
 \begin{equation}
 \frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \approx
-\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} - \mathcal{I}(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0) (\#eq:lm29)
+\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} - \mathcal{I}_Y(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0) (\#eq:lm29)
 \end{equation}
 and:
 \begin{equation}
 0=\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}_n;\bv{y})}{\partial \boldsymbol\theta} \approx
-\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} - \mathcal{I}(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0).(\#eq:lm30)
+\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} - \mathcal{I}_Y(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0).(\#eq:lm30)
 \end{equation}
-Taking the difference and multiplying by $\mathcal{I}(\boldsymbol\theta_0)^{-1}$:
+Taking the difference and multiplying by $\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}$:
 \begin{equation}
 \sqrt{n}(\hat{\boldsymbol\theta}_n-\hat{\boldsymbol\theta}_n^0) \approx
-\mathcal{I}(\boldsymbol\theta_0)^{-1}\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta}
-\mathcal{I}(\boldsymbol\theta_0).(\#eq:lm2)
+\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta}.(\#eq:lm2)
 \end{equation}
 Eqs. \@ref(eq:lm1) and \@ref(eq:lm2) yield to:
 \begin{equation}
-\sqrt{n}h(\hat{\boldsymbol\theta}_n) \approx \dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}(\boldsymbol\theta_0)^{-1}\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta}.(\#eq:lm3)
+\sqrt{n}h(\hat{\boldsymbol\theta}_n) \approx \dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\boldsymbol\theta_0)^{-1}\frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta}.(\#eq:lm3)
 \end{equation}
 
 Recall that $\hat{\boldsymbol\theta}^0_n$ is the MLE of $\boldsymbol\theta_0$ under the constraint $h(\boldsymbol\theta)=0$. The vector of Lagrange multipliers $\hat\lambda_n$ associated to this program satisfies:
@@ -686,16 +795,16 @@ Recall that $\hat{\boldsymbol\theta}^0_n$ is the MLE of $\boldsymbol\theta_0$ un
 Substituting the latter equation in Eq. \@ref(eq:lm3) gives:
 \begin{eqnarray*}
 \sqrt{n}h(\hat{\boldsymbol\theta}_n) &\approx&
-- \dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}(\boldsymbol\theta_0)^{-1}
+- \dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\boldsymbol\theta_0)^{-1}
 \frac{\partial h'(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \frac{\hat\lambda_n}{\sqrt{n}} \\
 &\approx&
-- \dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}(\boldsymbol\theta_0)^{-1}
+- \dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\boldsymbol\theta_0)^{-1}
 \frac{\partial h'(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} \frac{\hat\lambda_n}{\sqrt{n}},
 \end{eqnarray*}
 which yields:
 \begin{equation}
 \frac{\hat\lambda_n}{\sqrt{n}} \approx - \left(
-\dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}(\boldsymbol\theta_0)^{-1}
+\dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\boldsymbol\theta_0)^{-1}
 \frac{\partial h'(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta}
 \right)^{-1}
 \sqrt{n}h(\hat{\boldsymbol\theta}_n).(\#eq:lm20)
@@ -703,13 +812,13 @@ which yields:
 It follows, from Eq. \@ref(eq:lm10), that:
 $$
 \frac{\hat\lambda_n}{\sqrt{n}} \overset{d}{\rightarrow} \mathcal{N}\left(0,\left(
-\dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}(\boldsymbol\theta_0)^{-1}
+\dfrac{\partial h(\boldsymbol\theta_0)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\boldsymbol\theta_0)^{-1}
 \frac{\partial h'(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta}
 \right)^{-1}\right).
 $$
 Taking the quadratic form of the last equation gives:
 $$
-\frac{1}{n}\hat\lambda_n' \dfrac{\partial h(\hat{\boldsymbol\theta}^0_n)}{\partial \boldsymbol\theta'} \mathcal{I}(\hat{\boldsymbol\theta}^0_n)^{-1}
+\frac{1}{n}\hat\lambda_n' \dfrac{\partial h(\hat{\boldsymbol\theta}^0_n)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\hat{\boldsymbol\theta}^0_n)^{-1}
 \frac{\partial h'(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \hat\lambda_n \overset{d}{\rightarrow} \chi^2(r).
 $$
 Using Eq. \@ref(eq:multiplier), it appears that the left-hand side term of the last equation is $\xi^{LM}$ as defined in Eq. \@ref(eq:xiLM). Consistency: see Remark 17.3 in @gourieroux_monfort_1995.
@@ -725,38 +834,38 @@ The second-order Taylor expansions of $\log \mathcal{L}(\hat{\boldsymbol\theta}^
 \begin{eqnarray*}
 \log \mathcal{L}(\hat{\boldsymbol\theta}_n,\bv{y}) &\approx& \log \mathcal{L}(\boldsymbol\theta_0,\bv{y})
 + \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0,\bv{y})}{\partial \boldsymbol\theta'}(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0) \\
-&& - \frac{n}{2} (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)' \mathcal{I}(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)\\
+&& - \frac{n}{2} (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)\\
 \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n,\bv{y}) &\approx& \log \mathcal{L}(\boldsymbol\theta_0,\bv{y})
 + \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0,\bv{y})}{\partial \boldsymbol\theta'}(\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0) \\
-&& - \frac{n}{2} (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)' \mathcal{I}(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0).
+&& - \frac{n}{2} (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0).
 \end{eqnarray*}
 Taking the difference, we obtain:
 \begin{eqnarray*}
 \xi_n^{LR} &\approx& 2\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0,\bv{y})}{\partial \boldsymbol\theta'}
-(\hat{\boldsymbol\theta}_n-\hat{\boldsymbol\theta}^0_n) + n (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)' \mathcal{I}(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)\\
-&& - n (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)' \mathcal{I}(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0).
+(\hat{\boldsymbol\theta}_n-\hat{\boldsymbol\theta}^0_n) + n (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)\\
+&& - n (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0).
 \end{eqnarray*}
 Using $\dfrac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} \approx
-\mathcal{I}(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)$ (Eq. \@ref(eq:lm30)), we have:
+\mathcal{I}_Y(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)$ (Eq. \@ref(eq:lm30)), we have:
 \begin{eqnarray*}
 \xi_n^{LR} &\approx&
-2n(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)'\mathcal{I}(\boldsymbol\theta_0)
+2n(\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)'\mathcal{I}_Y(\boldsymbol\theta_0)
 (\hat{\boldsymbol\theta}_n-\hat{\boldsymbol\theta}^0_n)
-+ n (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)' \mathcal{I}(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0) \\
-&& - n (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)' \mathcal{I}(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0).
++ n (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0) \\
+&& - n (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0).
 \end{eqnarray*}
 In the second of the three terms in the sum, we replace $(\hat{\boldsymbol\theta}^0_n-\boldsymbol\theta_0)$ by $(\hat{\boldsymbol\theta}^0_n-\hat{\boldsymbol\theta}_n+\hat{\boldsymbol\theta}_n-\boldsymbol\theta_0)$ and we develop the associated product. This leads to:
 \begin{equation}
-\xi_n^{LR} \approx n (\hat{\boldsymbol\theta}^0_n-\hat{\boldsymbol\theta}_n)' \mathcal{I}(\boldsymbol\theta_0)^{-1} (\hat{\boldsymbol\theta}^0_n-\hat{\boldsymbol\theta}_n). (\#eq:lr10)
+\xi_n^{LR} \approx n (\hat{\boldsymbol\theta}^0_n-\hat{\boldsymbol\theta}_n)' \mathcal{I}_Y(\boldsymbol\theta_0) (\hat{\boldsymbol\theta}^0_n-\hat{\boldsymbol\theta}_n). (\#eq:lr10)
 \end{equation}
 The difference between Eqs. \@ref(eq:lm29) and \@ref(eq:lm30) implies:
 $$
 \frac{1}{\sqrt{n}}\frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \approx
-\mathcal{I}(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}_n-\hat{\boldsymbol\theta}^0_n),
+\mathcal{I}_Y(\boldsymbol\theta_0)\sqrt{n}(\hat{\boldsymbol\theta}_n-\hat{\boldsymbol\theta}^0_n),
 $$
-which, associated to Eq. @\ref(eq:lr10), gives:
+which, associated to Eq. \@ref(eq:lr10), gives:
 $$
-\xi_n^{LR} \approx \frac{1}{n} \frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta'} \mathcal{I}(\boldsymbol\theta_0)^{-1} \frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \approx \xi_n^{LM}.
+\xi_n^{LR} \approx \frac{1}{n} \frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\boldsymbol\theta_0)^{-1} \frac{\partial \log \mathcal{L}(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \approx \xi_n^{LM}.
 $$
 Hence $\xi_n^{LR}$ has the same asymptotic distribution as $\xi_n^{LM}$.
 
@@ -771,15 +880,15 @@ where $\boldsymbol\theta_\infty$, the pseudo true value, is such that $h(\boldsy
 
 Let us now demonstrate the equivalence of $\xi^{LM} and \xi^{W}$.
 
-We have (using Eq. \ref(eq:multiplier)):
+We have (using Eq. \@ref(eq:multiplier)):
 $$
-\xi^{LM}_n = \frac{1}{n}\hat\lambda_n' \dfrac{\partial h(\hat{\boldsymbol\theta}^0_n)}{\partial \boldsymbol\theta'} \mathcal{I}(\hat{\boldsymbol\theta}^0_n)^{-1}
+\xi^{LM}_n = \frac{1}{n}\hat\lambda_n' \dfrac{\partial h(\hat{\boldsymbol\theta}^0_n)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\hat{\boldsymbol\theta}^0_n)^{-1}
 \frac{\partial h'(\hat{\boldsymbol\theta}^0_n;\bv{y})}{\partial \boldsymbol\theta} \hat\lambda_n.
 $$
 Since, under $H_0$, $\hat{\boldsymbol\theta}_n^0\approx\hat{\boldsymbol\theta}_n \approx {\boldsymbol\theta}_0$, Eq. \@ref(eq:lm20) therefore implies that:
 $$
 \xi^{LM} \approx n h(\hat{\boldsymbol\theta}_n)' \left(
-\dfrac{\partial h(\hat{\boldsymbol\theta}_n)}{\partial \boldsymbol\theta'} \mathcal{I}(\hat{\boldsymbol\theta}_n)^{-1}
+\dfrac{\partial h(\hat{\boldsymbol\theta}_n)}{\partial \boldsymbol\theta'} \mathcal{I}_Y(\hat{\boldsymbol\theta}_n)^{-1}
 \frac{\partial h'(\hat{\boldsymbol\theta}_n;\bv{y})}{\partial \boldsymbol\theta}
 \right)^{-1}
 h(\hat{\boldsymbol\theta}_n) = \xi^{W},
@@ -789,6 +898,204 @@ which gives the result.
 
 
 
+**Proof of Eq. \@ref(eq:TCL2)**
+
+:::{.proof}
+We have:
+\begin{eqnarray*}
+&&T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right]\\
+&=& T\mathbb{E}\left[\left(\frac{1}{T}\sum_{t=1}^T(y_t - \mu)\right)^2\right] = \frac{1}{T} \mathbb{E}\left[\sum_{t=1}^T(y_t - \mu)^2+2\sum_{s<t\le T}(y_t - \mu)(y_s - \mu)\right]\\
+&=& \gamma_0 +\frac{2}{T}\left(\sum_{t=2}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-1} - \mu)\right]\right) +\frac{2}{T}\left(\sum_{t=3}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-2} - \mu)\right]\right) + \dots \\
+&&+ \frac{2}{T}\left(\sum_{t=T-1}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-2)} - \mu)\right]\right) + \frac{2}{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-1)} - \mu)\right]\\
+&=&  \gamma_0 + 2 \frac{T-1}{T}\gamma_1 + \dots + 2 \frac{1}{T}\gamma_{T-1} .
+\end{eqnarray*}
+Therefore:
+\begin{eqnarray*}
+&& T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j \\
+&=& - 2\frac{1}{T}\gamma_1 - 2\frac{2}{T}\gamma_2 - \dots - 2\frac{T-1}{T}\gamma_{T-1} - 2\gamma_T - 2 \gamma_{T+1} + \dots
+\end{eqnarray*}
+And then:
+\begin{eqnarray*}
+&& \left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\\
+&\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
+\end{eqnarray*}
+
+For any $q \le T$, we have:
+\begin{eqnarray*}
+\left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right| &\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{q-1}{T}|\gamma_{q-1}| +2\frac{q}{T}|\gamma_q| +\\
+&&2\frac{q+1}{T}|\gamma_{q+1}| + \dots  + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots\\
+&\le& \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q-1)|\gamma_{q-1}| +q|\gamma_q|\right) +\\
+&&2|\gamma_{q+1}| + \dots  + 2|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
+\end{eqnarray*}
+
+Consider $\varepsilon > 0$. The fact that the autocovariances are absolutely summable implies that there exists $q_0$ such that (Cauchy criterion, Theorem \@ref(thm:cauchycritstatic)):
+$$
+2|\gamma_{q_0+1}|+2|\gamma_{q_0+2}|+2|\gamma_{q_0+3}|+\dots < \varepsilon/2.
+$$
+Then, if $T > q_0$, it comes that:
+$$
+\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) + \varepsilon/2.
+$$
+If $T \ge 2\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right)/(\varepsilon/2)$ ($= f(q_0)$, say) then
+$$
+\frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) \le \varepsilon/2.
+$$
+Then, if $T>f(q_0)$ and $T>q_0$, i.e. if $T>\max(f(q_0),q_0)$, we have:
+$$
+\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \varepsilon.
+$$
+:::
+
+**Proof of Proposition \@ref(prp:smallestMSE)**
+
+:::{.proof}
+We have:
+\begin{eqnarray}
+\mathbb{E}([y_{t+1} - y^*_{t+1}]^2) &=& \mathbb{E}\left([\color{blue}{\{y_{t+1} - \mathbb{E}(y_{t+1}|x_t)\}} + \color{red}{\{\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}\}}]^2\right)\nonumber\\
+&=&  \mathbb{E}\left(\color{blue}{[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right) + \mathbb{E}\left(\color{red}{[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)\nonumber\\
+&& + 2\mathbb{E}\left( \color{blue}{[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}\color{red}{ [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}\right). (\#eq:1)
+\end{eqnarray}
+Let us focus on the last term. We have:
+\begin{eqnarray*}
+&&\mathbb{E}\left(\color{blue}{[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}\color{red}{ [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}\right)\\
+&=& \mathbb{E}( \mathbb{E}( \color{blue}{[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}\color{red}{ \underbrace{[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}_{\mbox{function of $x_t$}}}|x_t))\\
+&=& \mathbb{E}( \color{red}{ [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]} \mathbb{E}( \color{blue}{[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}|x_t))\\
+&=& \mathbb{E}( \color{red}{ [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]} \color{blue}{\underbrace{[\mathbb{E}(y_{t+1}|x_t) - \mathbb{E}(y_{t+1}|x_t)]}_{=0}})=0.
+\end{eqnarray*}
+
+Therefore, Eq. \@ref(eq:1) becomes:
+\begin{eqnarray*}
+&&\mathbb{E}([y_{t+1} - y^*_{t+1}]^2) \\
+&=&  \underbrace{\mathbb{E}\left(\color{blue}{[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right)}_{\mbox{$\ge 0$ and does not depend on $y^*_{t+1}$}} + \underbrace{\mathbb{E}\left(\color{red}{[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)}_{\mbox{$\ge 0$ and depends on $y^*_{t+1}$}}.
+\end{eqnarray*}
+This implies that $\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)$ is always larger than $\color{blue}{\mathbb{E}([y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]^2)}$, and is therefore minimized if the second term is equal to zero, that is if $\mathbb{E}(y_{t+1}|x_t) = y^*_{t+1}$.
+:::
+
+**Gaussian multivariate regression: likelihood derivation**
+
+For $y_t=\Pi'x_t+\varepsilon_t$ with independent Gaussian errors of positive definite covariance $\Omega$ and a full-rank regressor matrix, the conditional maximum-likelihood estimator of $\Pi$ equals equation-by-equation OLS. The covariance estimator is the residual cross-product matrix divided by the number of observations. The derivation follows.
+
+:::{.proof}
+Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditionally on $x_1$, the log-likelihood is given by
+\begin{eqnarray*}
+\log\mathcal{L}(Y_{T};\theta) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
+&  & -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right].
+\end{eqnarray*}
+Let's rewrite the last term of the log-likelihood:
+\begin{eqnarray*}
+\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right] & =\\
+\sum_{t=1}^{T}\left[\left(y_{t}-\hat{\Pi}'x_{t}+\hat{\Pi}'x_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\hat{\Pi}'x_{t}+\hat{\Pi}'x_{t}-\Pi'x_{t}\right)\right] & =\\
+\sum_{t=1}^{T}\left[\left(\hat{\varepsilon}_{t}+(\hat{\Pi}-\Pi)'x_{t}\right)'\Omega^{-1}\left(\hat{\varepsilon}_{t}+(\hat{\Pi}-\Pi)'x_{t}\right)\right],
+\end{eqnarray*}
+where the $j^{th}$ element of the $(n\times1)$ vector $\hat{\varepsilon}_{t}$ is the sample residual, for observation $t$, from an OLS regression of $y_{j,t}$ on $x_{t}$. Expanding the previous equation, we get:
+\begin{eqnarray*}
+&&\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right]  = \sum_{t=1}^{T}\hat{\varepsilon}_{t}'\Omega^{-1}\hat{\varepsilon}_{t}\\
+&&+2\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\Omega^{-1}(\hat{\Pi}-\Pi)'x_{t}+\sum_{t=1}^{T}x'_{t}(\hat{\Pi}-\Pi)\Omega^{-1}(\hat{\Pi}-\Pi)'x_{t}.
+\end{eqnarray*}
+Let's apply the trace operator on the second term (that is a scalar):
+\begin{eqnarray*}
+\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\Omega^{-1}(\hat{\Pi}-\Pi)'x_{t} & = & Tr\left(\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\Omega^{-1}(\hat{\Pi}-\Pi)'x_{t}\right)\\
+=  Tr\left(\sum_{t=1}^{T}\Omega^{-1}(\hat{\Pi}-\Pi)'x_{t}\hat{\varepsilon}_{t}'\right) & = & Tr\left(\Omega^{-1}(\hat{\Pi}-\Pi)'\sum_{t=1}^{T}x_{t}\hat{\varepsilon}_{t}'\right).
+\end{eqnarray*}
+Given that, by construction (property of OLS estimates), the sample residuals are orthogonal to the explanatory variables, this term is zero. Introducing $\tilde{x}_{t}=(\hat{\Pi}-\Pi)'x_{t}$, we have
+\begin{eqnarray*}
+\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right] =\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\Omega^{-1}\hat{\varepsilon}_{t}+\sum_{t=1}^{T}\tilde{x}'_{t}\Omega^{-1}\tilde{x}_{t}.
+\end{eqnarray*}
+Since $\Omega$ is a positive definite matrix, $\Omega^{-1}$ is as well. Consequently, the smallest value that the last term can take is obtained for $\tilde{x}_{t}=0$, i.e. when $\Pi=\hat{\Pi}.$
+
+The MLE of $\Omega$ is the matrix $\hat{\Omega}$ that maximizes $\Omega\overset{\ell}{\rightarrow}L(Y_{T};\hat{\Pi},\Omega)$. We have:
+\begin{eqnarray*}
+\log\mathcal{L}(Y_{T};\hat{\Pi},\Omega) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right| -\frac{1}{2}\sum_{t=1}^{T}\left[\hat{\varepsilon}_{t}'\Omega^{-1}\hat{\varepsilon}_{t}\right].
+\end{eqnarray*}
+
+Let $A=\Omega^{-1}$. Differentiating the log-likelihood with respect to the symmetric precision matrix $A$ gives
+$$
+\frac{\partial \log\mathcal{L}(Y_{T};\hat{\Pi},A)}{\partial A}=\frac{T}{2}A^{-1}-\frac{1}{2}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}'_{t}=0.
+$$
+Therefore
+$$
+\hat{\Omega}=\frac{1}{T}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}'_{t},
+$$
+which leads to the result.
+:::
+
+
+
+## Statistical tables
+
+```{r Normal,echo=FALSE}
+columns <- (0:9)/100
+rows    <- (0:30)/10
+M <- matrix(rows,length(rows),length(columns)) +
+  t(matrix(columns,length(columns),length(rows)))
+
+max <- 3
+table_N01 <- pnorm(M)
+table_N01 <- matrix(table_N01,ncol=10)
+colnames(table_N01) <- sprintf("%.2f", columns)
+rownames(table_N01) <- sprintf("%.1f", rows)
+data_table(table_N01, long=TRUE, row_label="a", caption = "Cumulative probabilities of the $\\mathcal{N}(0,1)$ distribution. If $a$ and $b$ are respectively the row and column number; then the corresponding cell gives $\\mathbb{P}(X\\le a+b)$, where $X \\sim \\mathcal{N}(0,1)$.", digits=4)
+```
+
+
+```{r Student,echo=FALSE}
+all.alpha <- c(.05,.1,.75,.90,.95,.975,.99,.999)
+all.df <- c(1:10,10*(2:10),200,500)
+
+table_Student <- NULL
+i <- 0
+for(df in all.df){
+  i <- i + 1
+  table_Student <- rbind(table_Student,qt(1-(1-all.alpha)/2,df=all.df[i]))
+}
+colnames(table_Student) <- all.alpha
+rownames(table_Student) <- all.df
+data_table(table_Student, long=TRUE, row_label="df", caption = "Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\\mathbb{P}(-q<X<q)=z$, with $X \\sim t(\\nu)$.", digits=3)
+```
+
+
+```{r Chi2,echo=FALSE}
+all.alpha <- c(.05,.1,.75,.90,.95,.975,.99,.999)
+all.df <- c(1:10,10*(2:10),200,500)
+
+table_chi2 <- NULL
+i <- 0
+for(df in all.df){
+  i <- i + 1
+  table_chi2 <- rbind(table_chi2,qchisq(all.alpha,df=all.df[i]))
+}
+colnames(table_chi2) <- all.alpha
+rownames(table_chi2) <- all.df
+data_table(table_chi2, long=TRUE, row_label="df", caption = "Quantiles of the $\\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.", digits=3)
+```
+
+
+```{r Fstat,echo=FALSE}
+all.alpha <- c(.90,.95,.99)
+max.n1 <- 10
+all.n2 <- c(seq(5,20,by=5),50,100,500)
+
+table_F <- matrix(NaN,(length(all.n2)+1)*length(all.alpha),max.n1)
+
+opts <- options(knitr.kable.NA = "") # set options s.t. missing values are not shown
+
+RowNames <- NULL
+i <- 0
+for(alpha in all.alpha){
+  #  table_F[i*(length(all.n2)+1)+1,1] <- alpha
+  table_aux <- NULL
+  for(n1 in 1:max.n1){
+    table_aux <- cbind(table_aux,qf(alpha,df1=n1,df2=all.n2))
+  }
+  table_F[(i*(length(all.n2)+1)+2):((i+1)*(length(all.n2)+1)),] <- table_aux
+  i <- i+1
+  RowNames <- c(RowNames,
+                paste("alpha = ",alpha,sep=""),all.n2)
+}
+colnames(table_F) <- 1:max.n1
+rownames(table_F) <- RowNames
+data_table(table_F, long=TRUE, row_label="df2", caption = "Quantiles of the $\\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\\alpha$) The corresponding cell gives $z$ that is s.t. $\\mathbb{P}(X \\le z)=\\alpha$, with $X \\sim \\mathcal{F}(n_1,n_2)$.", digits=3)
+```
 
 ## Additional codes
 
@@ -796,7 +1103,7 @@ which gives the result.
 
 The following lines of code have been used to generate Figure \@ref(fig:GEV).
 
-```{r #GEV, eval=FALSE}
+```{r gev-simulation, eval=FALSE}
 n.sim <- 4000
 par(mfrow=c(1,3),
     plt=c(.2,.95,.2,.85))
@@ -829,78 +1136,21 @@ for(j in 1:length(all.rhos)){
 ```
 
 
-## Statistical Tables
 
-```{r Normal,echo=FALSE}
-columns <- (0:9)/100
-rows    <- (0:30)/10
+## Weak dependence and conditional prediction {#TS}
 
-max <- 3
-table_N01 <- pnorm(seq(0,max-.01,by=.01))
-table_N01 <- matrix(table_N01,ncol=10)
-colnames(table_N01) <- (0:9)/100
-rownames(table_N01) <- seq(0,max-.01,by=.1)
-knitr::kable(table_N01, caption = "Quantiles of the $\\mathcal{N}(0,1)$ distribution. If $a$ and $b$ are respectively the row and column number; then the corresponding cell gives $\\mathbb{P}(0<X\\le a+b)$, where $X \\sim \\mathcal{N}(0,1)$.", digits=4)
-```
+:::{.definition #covstat name="Covariance stationarity"}
+A process has a constant finite mean and covariance $\gamma_h=\operatorname{Cov}(y_t,y_{t-h})$ depending only on lag $h$.
+:::
 
+:::{.definition #LRV name="Long-run variance"}
+For a covariance-stationary scalar process with absolutely summable autocovariances, the long-run variance is $S=\sum_{h=-\infty}^{\infty}\gamma_h$. The vector analogue sums lag covariance matrices. In particular,
+\begin{equation}
+\lim_{T\to\infty}T\operatorname{Var}(\bar y_T)=S. (\#eq:TCL2)
+\end{equation}
+This variance limit alone does not imply a central limit theorem; additional dependence and moment conditions are required.
+:::
 
-```{r Student,echo=FALSE}
-all.alpha <- c(.05,.1,.75,.90,.95,.975,.99,.999)
-all.df <- c(1:10,10*(2:10),200,500)
-
-table_Student <- NULL
-i <- 0
-for(df in all.df){
-  i <- i + 1
-  table_Student <- rbind(table_Student,qt(1-(1-all.alpha)/2,df=all.df[i]))
-}
-colnames(table_Student) <- all.alpha
-rownames(table_Student) <- all.df
-knitr::kable(table_Student, caption = "Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\\mathbb{P}(-q<X<q)=z$, with $X \\sim t(\\nu)$.", digits=3)
-```
-
-
-```{r Chi2,echo=FALSE}
-all.alpha <- c(.05,.1,.75,.90,.95,.975,.99,.999)
-all.df <- c(1:10,10*(2:10),200,500)
-
-table_chi2 <- NULL
-i <- 0
-for(df in all.df){
-  i <- i + 1
-  table_chi2 <- rbind(table_chi2,qchisq(all.alpha,df=all.df[i]))
-}
-colnames(table_chi2) <- all.alpha
-rownames(table_chi2) <- all.df
-knitr::kable(table_chi2, caption = "Quantiles of the $\\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.", digits=3)
-```
-
-
-```{r Fstat,echo=FALSE}
-all.alpha <- c(.90,.95,.99)
-max.n1 <- 10
-all.n2 <- c(seq(5,20,by=5),50,100,500)
-
-table_F <- matrix(NaN,(length(all.n2)+1)*length(all.alpha),max.n1)
-
-opts <- options(knitr.kable.NA = "") # set options s.t. missing values are not shown
-
-RowNames <- NULL
-i <- 0
-for(alpha in all.alpha){
-  #  table_F[i*(length(all.n2)+1)+1,1] <- alpha
-  table_aux <- NULL
-  for(n1 in 1:max.n1){
-    table_aux <- cbind(table_aux,qf(alpha,df1=n1,df2=all.n2))
-  }
-  table_F[(i*(length(all.n2)+1)+2):((i+1)*(length(all.n2)+1)),] <- table_aux
-  i <- i+1
-  RowNames <- c(RowNames,
-                paste("alpha = ",alpha,sep=""),all.n2)
-}
-colnames(table_F) <- 1:max.n1
-rownames(table_F) <- RowNames
-knitr::kable(table_F, caption = "Quantiles of the $\\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\\alpha$) The corresponding cell gives $z$ that is s.t. $\\mathbb{P}(X \\le z)=\\alpha$, with $X \\sim \\mathcal{F}(n_1,n_2)$.", digits=3)
-```
-
-
+:::{.proposition #smallestMSE name="Conditional mean prediction"}
+For square-integrable $Y$, $E(Y\mid X)$ minimizes mean squared prediction error over measurable functions of $X$. The proof follows from the orthogonal decomposition in the preceding proof section.
+:::

@@ -1,4 +1,9 @@
-# Models of Count Data
+# Models of Count Data {#count-data}
+
+**Prerequisites.** Linear regression, conditional probability, and maximum likelihood (Chapters \@ref(ChapterLS) and \@ref(estimation-methods)).
+
+**Learning objectives.** Derive the Poisson score and marginal effects; distinguish conditional from unconditional dispersion; interpret NB2 heterogeneity; compare hurdle and zero-inflated probabilities.
+
 
 Count-data models aim at explaining dependent variables $y_i$ that take integer values. Typically, one may want to account for the number of doctor visits, of customers, of hospital stays, of borrowers' defaults, of recreational trips, of accidents.  Quite often, these data feature large proportion of zeros (see, e.g., Table 20.1 in @Cameron_Trivedi_2005), and/or are skewed to the right.
 
@@ -27,11 +32,7 @@ The first-order condition to get the MLE is:
 \sum_{i=1}^n (y_i - \exp[\boldsymbol\beta'\bv{x}_i])\bv{x}_i = \underbrace{\bv{0}}_{K \times 1}. (\#eq:FOCPoisson)
 \end{equation}
 
-Eq. \@ref(eq:FOCPoisson) is equivalent to what would define the **Pseudo Maximum-Likelihood** estimator of $\boldsymbol\beta$ in the (misspecified) model 
-$$
-y_i \sim i.i.d.\,\mathcal{N}(\exp[\boldsymbol\beta'\bv{x}_i],\sigma^2).
-$$
-That is, Eq. \@ref(eq:FOCPoisson) also characterizes the (true) ML estimator of $\boldsymbol\beta$ in the previous model.
+Equation \@ref(eq:FOCPoisson) defines the Poisson pseudo-maximum-likelihood estimator even when the conditional distribution is not Poisson, provided the conditional mean is correctly specified and identification and regularity conditions hold. Robust covariance estimation is then required. By contrast, Gaussian maximum likelihood with constant variance minimizes squared residuals and has first-order condition $\sum_i(y_i-\mu_i)\mu_i\bv{x}_i=0$; it is not generally the same estimator.
 
 Since $\mathbb{E}(y_i|\bv{x}_i) = \exp(\boldsymbol\beta'\bv{x}_i)$, we have:
 $$
@@ -100,32 +101,29 @@ $$
 
 :::{.example #Doctorvisits name="Number of doctor visits"}
 
-The following example compares different specifications, namely a linear regression model, a Poisson model, and a NB model, to account for the number of doctor visits. The dataset (``randdata`) is the one used in Chapter 20 of @Cameron_Trivedi_2005 (available on [that page](http://cameron.econ.ucdavis.edu/mmabook/mmadata.html)).
+We use `COUNT::badhealth`, a historical German health-survey extract for 1998 with 1,127 respondents aged 20--60. The outcome `numvisit` counts doctor visits; `badh` indicates self-reported poor health, and `age` is measured in years. We compare descriptive conditional count models, without interpreting health status as an exogenous intervention. Appendix \@ref(data-micro) records the source.
 
 ```{r countdata1, warning=FALSE, message=FALSE, fig.cap="Distribution of the number of doctor visits.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
 library(AEC)
 library(COUNT)
+data("badhealth", package="COUNT")
+library(MASS)
 library(pscl) # for predprob function and hurdle model
 par(plt=c(.15,.95,.1,.95))
-plot(table(randdata$mdvis))
-c(mean(randdata$mdvis),var(randdata$mdvis))
+plot(table(badhealth$numvisit))
+c(mean(badhealth$numvisit),var(badhealth$numvisit))
 ```
 
-As shown on the previous line, the variance of the number of visits is much larger than its expectation. This suggests that a Poisson model would be misspecified.
+The unconditional variance is much larger than the unconditional mean. This alone does not reject a conditional Poisson model: covariate-driven variation in the conditional mean also raises the unconditional variance. Conditional dispersion and model fit must be assessed after including covariates.
 
-```{r countdata2, warning=FALSE, message=FALSE}
-randdata$LC <- log(1 + randdata$coins)
-model.OLS <- lm(mdvis ~ LC + idp + lpi + fmde + physlm + disea + hlthg + 
-                  hlthf + hlthp - 1,data=randdata)
-model.poisson <- glm(mdvis ~ LC + idp + lpi + fmde + physlm + disea + 
-                       hlthg + hlthf + hlthp - 1,data=randdata,family = poisson)
-model.neg.bin <- glm.nb(mdvis ~ LC + idp + lpi + fmde + physlm + disea +
-                          hlthg + hlthf + hlthp - 1,data=randdata)
-model.neg.bin.with.intercept <- 
-  glm.nb(mdvis ~ LC + idp + lpi + fmde + physlm + disea + hlthg + 
-           hlthf + hlthp,data=randdata)
-stargazer::stargazer(model.OLS,model.poisson,model.neg.bin,
-                     model.neg.bin.with.intercept,type="text",
+```{r countdata2, warning=FALSE, message=FALSE, results='asis'}
+model.OLS <- lm(numvisit ~ badh + age,data=badhealth)
+model.poisson <- glm(numvisit ~ badh + age,data=badhealth,family = poisson)
+model.neg.bin <- glm.nb(numvisit ~ badh + age,data=badhealth)
+model.neg.bin.quadratic <- 
+  glm.nb(numvisit ~ badh + age + I(age^2),data=badhealth)
+model_table(model.OLS,model.poisson,model.neg.bin,
+                     model.neg.bin.quadratic,
                      no.space = TRUE,omit.stat = c("f","ser"))
 ```
 
@@ -144,7 +142,7 @@ predict_NB <- model.neg.bin$fitted.values
 Let us now compute the model-implied probabilities, and let's compare them with the frequencies observed in the data.
 
 ```{r countdata4, warning=FALSE, message=FALSE}
-prop.table.data  <- prop.table(table(randdata$mdvis))
+prop.table.data  <- prop.table(table(badhealth$numvisit))
 predprob.poisson <- predprob(model.poisson) # part of pscl package
 predprob.nb      <- predprob(model.neg.bin)
 print(rbind(prop.table.data[1:6],
@@ -152,7 +150,7 @@ print(rbind(prop.table.data[1:6],
             apply(predprob.nb[,1:6],2,mean)))
 ```
 
-It appears that the NB model is better at capturing the relatively large number of zeros than the Poisson model. This will also be the case for the Hurdle and Zero-Inflation models:
+The table compares fitted zero and low-count probabilities with observed shares. This is an in-sample fit diagnostic; it does not establish that one model will predict better on new observations. We next allow a separate zero mechanism.
 :::
 
 ## Hurdle model
@@ -191,28 +189,29 @@ Typically, $f_1$ corresponds to a logit model and $f_2$ is Poisson or negative b
 
 Let us come back to the data used in Example \@ref(exm:Doctorvisits), and estimate Hurdle and a zero-inflation models:
 
-<!-- # See Subsection 2.2 of https://cran.r-project.org/web/packages/pscl/vignettes/countreg.pdf -->
 
-```{r countdata6}
+
+```{r countdata6, results='asis'}
 library(stargazer)
 model.hurdle <- 
-  hurdle(mdvis ~ LC + idp + lpi + fmde + physlm + disea + hlthg + hlthf + 
-           hlthp, data=randdata,
+  hurdle(numvisit ~ badh + age, data=badhealth,
          dist = "poisson", zero.dist = "binomial", link = "logit")
-model.zeroinfl <- zeroinfl(mdvis ~ LC + idp + lpi + fmde + physlm +
-                             disea + hlthg + hlthf + hlthp, data=randdata,
+model.zeroinfl <- zeroinfl(numvisit ~ badh + age, data=badhealth,
                            dist = "poisson", link = "logit")
-stargazer(model.hurdle,model.zeroinfl,zero.component=FALSE,
-          no.space=TRUE,type="text")
-stargazer(model.hurdle,model.zeroinfl,zero.component=TRUE,
-          no.space=TRUE,type="text")
+model_table(model.hurdle,model.zeroinfl,zero.component=FALSE,
+          no.space=TRUE)
+model_table(model.hurdle,model.zeroinfl,zero.component=TRUE,
+          no.space=TRUE)
 ```
 
-Let us test the importance of `LC` in the model using a Wald test:
+Let us jointly test the coefficients of `badh` in both the zero and positive-count components using a Wald test:
 ```{r countdata7}
-# Test whether LC is important in the model:
-model.hurdle.reduced <- update(model.hurdle,.~.-LC)
-lmtest::waldtest(model.hurdle, model.hurdle.reduced)
+# Test whether badh is important in the model:
+tested_terms <- c("count_badh", "zero_badh")
+tested_beta <- coef(model.hurdle)[tested_terms]
+tested_vcov <- vcov(model.hurdle)[tested_terms,tested_terms]
+wald_stat <- as.numeric(crossprod(tested_beta,solve(tested_vcov,tested_beta)))
+data.frame(Statistic=wald_stat,df=2,p.value=pchisq(wald_stat,df=2,lower.tail=FALSE))
 ```
 
 Finally, we compare average model-implied probabilities with the frequencies observed in the data:
@@ -228,3 +227,17 @@ print(rbind(prop.table.data[1:6],
 ```
 :::
 
+
+
+::: {.recapbox data-latex=""}
+
+**Chapter recap.** Poisson QML needs a correctly specified mean and robust inference when the distribution is misspecified. NB2 permits quadratic conditional variance. A hurdle has a separate zero process and a positive truncated count distribution; zero inflation permits zeros from both mixture components.
+
+:::
+
+## Exercises {#count-exercises}
+
+
+```{r count-exercise-bank, echo=FALSE, results="asis"}
+render_exercises("count")
+```

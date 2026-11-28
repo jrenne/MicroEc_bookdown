@@ -1,91 +1,336 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="" xml:lang="">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 5 Multiple Choice Models | Micro-Econometrics</title>
-<meta name="author" content="Jean-Paul Renne">
-<meta name="description" content="We will now consider cases where the number of possible outcomes (or alternatives) is larger than two. Let us denote by \(J\) this number. We have \(y_j \in \{1,\dots,J\}\). This situation arise...">
-<meta name="generator" content="bookdown 0.34 with bs4_book()">
-<meta property="og:title" content="Chapter 5 Multiple Choice Models | Micro-Econometrics">
-<meta property="og:type" content="book">
-<meta property="og:description" content="We will now consider cases where the number of possible outcomes (or alternatives) is larger than two. Let us denote by \(J\) this number. We have \(y_j \in \{1,\dots,J\}\). This situation arise...">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 5 Multiple Choice Models | Micro-Econometrics">
-<meta name="twitter:description" content="We will now consider cases where the number of possible outcomes (or alternatives) is larger than two. Let us denote by \(J\) this number. We have \(y_j \in \{1,\dots,J\}\). This situation arise...">
-<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.5.0/transition.js"></script><script src="libs/bs3compat-0.5.0/tabs.js"></script><script src="libs/bs3compat-0.5.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
-    
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-  </style>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 5 Multiple Choice Models | Micro-Econometrics</title>
+  <meta name="description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 5 Multiple Choice Models | Micro-Econometrics" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  <meta name="github-repo" content="jrenne/MicroEc_bookdown" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 5 Multiple Choice Models | Micro-Econometrics" />
+  
+  <meta name="twitter:description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  
+
+<meta name="author" content="Jean-Paul Renne" />
+
+
+<meta name="date" content="2026-11-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="binary-choice-models.html"/>
+<link rel="next" href="tobit-selection.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/codefolding-lua-1.1/codefolding-lua.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
 <style type="text/css">
-    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-        }
-    .hanging div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }
-  </style>
-<link rel="stylesheet" href="my-style.css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
 </head>
-<body data-spy="scroll" data-target="#toc">
 
-<div class="container-fluid">
-<div class="row">
-  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<body>
 
-    <div class="d-flex align-items-start justify-content-between">
-      <h1>
-        <a href="index.html" title="">Micro-Econometrics</a>
-      </h1>
-      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
-    </div>
 
-    <div id="main-nav" class="collapse-lg">
-      <form role="search">
-        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
-</form>
 
-      <nav aria-label="Table of contents"><h2>Table of contents</h2>
-        <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Micro-Econometrics</a></li>
-<li><a class="" href="ChapterLS.html"><span class="header-section-number">1</span> Linear Regressions</a></li>
-<li><a class="" href="Panel.html"><span class="header-section-number">2</span> Panel regressions</a></li>
-<li><a class="" href="estimation-methods.html"><span class="header-section-number">3</span> Estimation Methods</a></li>
-<li><a class="" href="binary-choice-models.html"><span class="header-section-number">4</span> Binary-choice models</a></li>
-<li><a class="active" href="multiple-choice-models.html"><span class="header-section-number">5</span> Multiple Choice Models</a></li>
-<li><a class="" href="tobit-and-sample-selection-models.html"><span class="header-section-number">6</span> Tobit and sample-selection models</a></li>
-<li><a class="" href="models-of-count-data.html"><span class="header-section-number">7</span> Models of Count Data</a></li>
-<li><a class="" href="append.html"><span class="header-section-number">8</span> Appendix</a></li>
-<li><a class="" href="references.html">References</a></li>
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Micro-Econometrics</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="ChapterLS.html"><a href="ChapterLS.html"><i class="fa fa-check"></i><b>1</b> Linear regressions</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="ChapterLS.html"><a href="ChapterLS.html#linearHyp"><i class="fa fa-check"></i><b>1.1</b> Hypotheses</a></li>
+<li class="chapter" data-level="1.2" data-path="ChapterLS.html"><a href="ChapterLS.html#LSquares"><i class="fa fa-check"></i><b>1.2</b> Least-squares estimation</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="ChapterLS.html"><a href="ChapterLS.html#derivation-of-the-ols-formula"><i class="fa fa-check"></i><b>1.2.1</b> Derivation of the OLS formula</a></li>
+<li class="chapter" data-level="1.2.2" data-path="ChapterLS.html"><a href="ChapterLS.html#properties-of-the-ols-estimate-small-sample"><i class="fa fa-check"></i><b>1.2.2</b> Properties of the OLS estimate (small sample)</a></li>
+<li class="chapter" data-level="1.2.3" data-path="ChapterLS.html"><a href="ChapterLS.html#goodness-of-fit"><i class="fa fa-check"></i><b>1.2.3</b> Goodness of fit</a></li>
+<li class="chapter" data-level="1.2.4" data-path="ChapterLS.html"><a href="ChapterLS.html#inference-and-confidence-intervals-in-small-sample"><i class="fa fa-check"></i><b>1.2.4</b> Inference and confidence intervals (in small sample)</a></li>
+<li class="chapter" data-level="1.2.5" data-path="ChapterLS.html"><a href="ChapterLS.html#Ftest"><i class="fa fa-check"></i><b>1.2.5</b> Testing a set of linear restrictions</a></li>
+<li class="chapter" data-level="1.2.6" data-path="ChapterLS.html"><a href="ChapterLS.html#largeSample"><i class="fa fa-check"></i><b>1.2.6</b> Large-sample properties</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="ChapterLS.html"><a href="ChapterLS.html#CommonPitfalls"><i class="fa fa-check"></i><b>1.3</b> Common pitfalls in linear regressions</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="ChapterLS.html"><a href="ChapterLS.html#multicollinearity"><i class="fa fa-check"></i><b>1.3.1</b> Multicollinearity</a></li>
+<li class="chapter" data-level="1.3.2" data-path="ChapterLS.html"><a href="ChapterLS.html#Omitted"><i class="fa fa-check"></i><b>1.3.2</b> Omitted variables</a></li>
+<li class="chapter" data-level="1.3.3" data-path="ChapterLS.html"><a href="ChapterLS.html#irrelevant"><i class="fa fa-check"></i><b>1.3.3</b> Irrelevant variable</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="ChapterLS.html"><a href="ChapterLS.html#regression-prediction-intervals"><i class="fa fa-check"></i><b>1.4</b> Confidence and prediction intervals</a></li>
+<li class="chapter" data-level="1.5" data-path="ChapterLS.html"><a href="ChapterLS.html#IV"><i class="fa fa-check"></i><b>1.5</b> Instrumental Variables</a></li>
+<li class="chapter" data-level="1.6" data-path="ChapterLS.html"><a href="ChapterLS.html#regression-grm"><i class="fa fa-check"></i><b>1.6</b> General Regression Model (GRM) and robust covariance matrices</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="ChapterLS.html"><a href="ChapterLS.html#presentation-of-the-general-regression-model-grm"><i class="fa fa-check"></i><b>1.6.1</b> Presentation of the General Regression Model (GRM)</a></li>
+<li class="chapter" data-level="1.6.2" data-path="ChapterLS.html"><a href="ChapterLS.html#GLS"><i class="fa fa-check"></i><b>1.6.2</b> Generalized Least Squares</a></li>
+<li class="chapter" data-level="1.6.3" data-path="ChapterLS.html"><a href="ChapterLS.html#asymptotic-properties-of-the-ols-estimator-in-the-grm-framework"><i class="fa fa-check"></i><b>1.6.3</b> Asymptotic properties of the OLS estimator in the GRM framework</a></li>
+<li class="chapter" data-level="1.6.4" data-path="ChapterLS.html"><a href="ChapterLS.html#HAC"><i class="fa fa-check"></i><b>1.6.4</b> HAC-robust covariance matrices</a></li>
+<li class="chapter" data-level="1.6.5" data-path="ChapterLS.html"><a href="ChapterLS.html#Clusters"><i class="fa fa-check"></i><b>1.6.5</b> Cluster-robust covariance matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="ChapterLS.html"><a href="ChapterLS.html#shrinkage"><i class="fa fa-check"></i><b>1.7</b> Shrinkage methods</a></li>
+<li class="chapter" data-level="1.8" data-path="ChapterLS.html"><a href="ChapterLS.html#regressions-recap"><i class="fa fa-check"></i><b>1.8</b> Chapter recap</a></li>
+<li class="chapter" data-level="1.9" data-path="ChapterLS.html"><a href="ChapterLS.html#regressions-exercises"><i class="fa fa-check"></i><b>1.9</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="Panel.html"><a href="Panel.html"><i class="fa fa-check"></i><b>2</b> Panel regressions</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="Panel.html"><a href="Panel.html#specification-and-notation"><i class="fa fa-check"></i><b>2.1</b> Specification and notation</a></li>
+<li class="chapter" data-level="2.2" data-path="Panel.html"><a href="Panel.html#panel-cases"><i class="fa fa-check"></i><b>2.2</b> Three standard cases</a></li>
+<li class="chapter" data-level="2.3" data-path="Panel.html"><a href="Panel.html#FixedEffect"><i class="fa fa-check"></i><b>2.3</b> Estimation of fixed-effects models</a></li>
+<li class="chapter" data-level="2.4" data-path="Panel.html"><a href="Panel.html#RandomEffect"><i class="fa fa-check"></i><b>2.4</b> Estimation of random effects models</a></li>
+<li class="chapter" data-level="2.5" data-path="Panel.html"><a href="Panel.html#DynPanel"><i class="fa fa-check"></i><b>2.5</b> Dynamic panel regressions</a></li>
+<li class="chapter" data-level="2.6" data-path="Panel.html"><a href="Panel.html#program-evaluation"><i class="fa fa-check"></i><b>2.6</b> Introduction to program evaluation</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="Panel.html"><a href="Panel.html#presentation-of-the-problem"><i class="fa fa-check"></i><b>2.6.1</b> Presentation of the problem</a></li>
+<li class="chapter" data-level="2.6.2" data-path="Panel.html"><a href="Panel.html#randomized-controlled-trials-rcts"><i class="fa fa-check"></i><b>2.6.2</b> Randomized controlled trials (RCTs)</a></li>
+<li class="chapter" data-level="2.6.3" data-path="Panel.html"><a href="Panel.html#did"><i class="fa fa-check"></i><b>2.6.3</b> Difference-in-differences (DiD) approach</a></li>
+<li class="chapter" data-level="2.6.4" data-path="Panel.html"><a href="Panel.html#application-speed-cameras-and-injury-crashes-in-france"><i class="fa fa-check"></i><b>2.6.4</b> Application: speed cameras and injury crashes in France</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="Panel.html"><a href="Panel.html#panel-recap"><i class="fa fa-check"></i><b>2.7</b> Chapter recap</a></li>
+<li class="chapter" data-level="2.8" data-path="Panel.html"><a href="Panel.html#panel-exercises"><i class="fa fa-check"></i><b>2.8</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="estimation-methods.html"><a href="estimation-methods.html"><i class="fa fa-check"></i><b>3</b> Estimation methods</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="estimation-methods.html"><a href="estimation-methods.html#secGMM"><i class="fa fa-check"></i><b>3.1</b> Generalized Method of Moments (GMM)</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="estimation-methods.html"><a href="estimation-methods.html#definition-of-the-gmm-estimator"><i class="fa fa-check"></i><b>3.1.1</b> Definition of the GMM estimator</a></li>
+<li class="chapter" data-level="3.1.2" data-path="estimation-methods.html"><a href="estimation-methods.html#asymptotic-distribution-of-the-gmm-estimator"><i class="fa fa-check"></i><b>3.1.2</b> Asymptotic distribution of the GMM estimator</a></li>
+<li class="chapter" data-level="3.1.3" data-path="estimation-methods.html"><a href="estimation-methods.html#overidentif"><i class="fa fa-check"></i><b>3.1.3</b> Testing hypotheses in the GMM framework</a></li>
+<li class="chapter" data-level="3.1.4" data-path="estimation-methods.html"><a href="estimation-methods.html#application-wind-prices-and-swiss-hydropower"><i class="fa fa-check"></i><b>3.1.4</b> Application: wind, prices and Swiss hydropower</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="estimation-methods.html"><a href="estimation-methods.html#secMLE"><i class="fa fa-check"></i><b>3.2</b> Maximum likelihood estimation</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="estimation-methods.html"><a href="estimation-methods.html#intuition-waiting-times"><i class="fa fa-check"></i><b>3.2.1</b> Intuition: waiting times</a></li>
+<li class="chapter" data-level="3.2.2" data-path="estimation-methods.html"><a href="estimation-methods.html#definition-and-properties"><i class="fa fa-check"></i><b>3.2.2</b> Definition and properties</a></li>
+<li class="chapter" data-level="3.2.3" data-path="estimation-methods.html"><a href="estimation-methods.html#mle-in-practice"><i class="fa fa-check"></i><b>3.2.3</b> MLE in practice</a></li>
+<li class="chapter" data-level="3.2.4" data-path="estimation-methods.html"><a href="estimation-methods.html#application-a-default-payment-probability"><i class="fa fa-check"></i><b>3.2.4</b> Application: a default-payment probability</a></li>
+<li class="chapter" data-level="3.2.5" data-path="estimation-methods.html"><a href="estimation-methods.html#TestMLE"><i class="fa fa-check"></i><b>3.2.5</b> Test procedures</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="estimation-methods.html"><a href="estimation-methods.html#bayesian"><i class="fa fa-check"></i><b>3.3</b> Bayesian approach</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="estimation-methods.html"><a href="estimation-methods.html#from-prior-to-posterior"><i class="fa fa-check"></i><b>3.3.1</b> From prior to posterior</a></li>
+<li class="chapter" data-level="3.3.2" data-path="estimation-methods.html"><a href="estimation-methods.html#markov-chain-monte-carlo"><i class="fa fa-check"></i><b>3.3.2</b> Markov chain Monte Carlo</a></li>
+<li class="chapter" data-level="3.3.3" data-path="estimation-methods.html"><a href="estimation-methods.html#application-check-mcmc-against-the-exact-posterior"><i class="fa fa-check"></i><b>3.3.3</b> Application: check MCMC against the exact posterior</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="estimation-methods.html"><a href="estimation-methods.html#estimation-recap"><i class="fa fa-check"></i><b>3.4</b> Chapter recap</a></li>
+<li class="chapter" data-level="3.5" data-path="estimation-methods.html"><a href="estimation-methods.html#estimation-exercises"><i class="fa fa-check"></i><b>3.5</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="binary-choice-models.html"><a href="binary-choice-models.html"><i class="fa fa-check"></i><b>4</b> Binary-choice models</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="binary-choice-models.html"><a href="binary-choice-models.html#latent"><i class="fa fa-check"></i><b>4.1</b> Latent-variable and utility interpretations</a></li>
+<li class="chapter" data-level="4.2" data-path="binary-choice-models.html"><a href="binary-choice-models.html#Avregressors"><i class="fa fa-check"></i><b>4.2</b> Alternative-varying regressors</a></li>
+<li class="chapter" data-level="4.3" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-estimation"><i class="fa fa-check"></i><b>4.3</b> Estimation</a></li>
+<li class="chapter" data-level="4.4" data-path="binary-choice-models.html"><a href="binary-choice-models.html#marginalFX"><i class="fa fa-check"></i><b>4.4</b> Marginal effects</a></li>
+<li class="chapter" data-level="4.5" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-fit"><i class="fa fa-check"></i><b>4.5</b> Goodness of fit</a></li>
+<li class="chapter" data-level="4.6" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-predictions"><i class="fa fa-check"></i><b>4.6</b> Predictions and ROC curves</a></li>
+<li class="chapter" data-level="4.7" data-path="binary-choice-models.html"><a href="binary-choice-models.html#historical-fishing-mode-application"><i class="fa fa-check"></i><b>4.7</b> Historical fishing-mode application</a></li>
+<li class="chapter" data-level="4.8" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-recap"><i class="fa fa-check"></i><b>4.8</b> Chapter recap</a></li>
+<li class="chapter" data-level="4.9" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-exercises"><i class="fa fa-check"></i><b>4.9</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html"><i class="fa fa-check"></i><b>5</b> Multiple Choice Models</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#ordered-case"><i class="fa fa-check"></i><b>5.1</b> Ordered case</a></li>
+<li class="chapter" data-level="5.2" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#MNL"><i class="fa fa-check"></i><b>5.2</b> General multinomial logit model</a></li>
+<li class="chapter" data-level="5.3" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#nested-logits"><i class="fa fa-check"></i><b>5.3</b> Nested logits</a></li>
+<li class="chapter" data-level="5.4" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#multiple-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="tobit-selection.html"><a href="tobit-selection.html"><i class="fa fa-check"></i><b>6</b> Tobit and sample-selection models</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="tobit-selection.html"><a href="tobit-selection.html#tobit"><i class="fa fa-check"></i><b>6.1</b> Tobit models</a></li>
+<li class="chapter" data-level="6.2" data-path="tobit-selection.html"><a href="tobit-selection.html#SSM"><i class="fa fa-check"></i><b>6.2</b> Sample Selection Models</a></li>
+<li class="chapter" data-level="6.3" data-path="tobit-selection.html"><a href="tobit-selection.html#tobit-exercises"><i class="fa fa-check"></i><b>6.3</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="count-data.html"><a href="count-data.html"><i class="fa fa-check"></i><b>7</b> Models of Count Data</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="count-data.html"><a href="count-data.html#poisson-model"><i class="fa fa-check"></i><b>7.1</b> Poisson model</a></li>
+<li class="chapter" data-level="7.2" data-path="count-data.html"><a href="count-data.html#negative-binomial-model"><i class="fa fa-check"></i><b>7.2</b> Negative binomial model</a></li>
+<li class="chapter" data-level="7.3" data-path="count-data.html"><a href="count-data.html#hurdle-model"><i class="fa fa-check"></i><b>7.3</b> Hurdle model</a></li>
+<li class="chapter" data-level="7.4" data-path="count-data.html"><a href="count-data.html#zero-inflated-model"><i class="fa fa-check"></i><b>7.4</b> Zero-inflated model</a></li>
+<li class="chapter" data-level="7.5" data-path="count-data.html"><a href="count-data.html#count-exercises"><i class="fa fa-check"></i><b>7.5</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>8</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>8.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="8.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>8.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="8.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>8.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>8.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="8.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>8.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="8.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>8.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="8.3.4" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>8.3.4</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="append.html"><a href="append.html#GaussianVar"><i class="fa fa-check"></i><b>8.4</b> Some properties of Gaussian variables</a></li>
+<li class="chapter" data-level="8.5" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>8.5</b> Proofs</a></li>
+<li class="chapter" data-level="8.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>8.6</b> Statistical tables</a></li>
+<li class="chapter" data-level="8.7" data-path="append.html"><a href="append.html#additional-codes"><i class="fa fa-check"></i><b>8.7</b> Additional codes</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="append.html"><a href="append.html#App:GEV"><i class="fa fa-check"></i><b>8.7.1</b> Simulating GEV distributions</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="append.html"><a href="append.html#TS"><i class="fa fa-check"></i><b>8.8</b> Weak dependence and conditional prediction</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="data-appendix.html"><a href="data-appendix.html"><i class="fa fa-check"></i><b>9</b> Data appendix</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="data-appendix.html"><a href="data-appendix.html#data-accidents"><i class="fa fa-check"></i><b>9.1</b> Road accidents in Zurich</a></li>
+<li class="chapter" data-level="9.2" data-path="data-appendix.html"><a href="data-appendix.html#data-paris-weather"><i class="fa fa-check"></i><b>9.2</b> Daily accidents and rainfall in Paris</a></li>
+<li class="chapter" data-level="9.3" data-path="data-appendix.html"><a href="data-appendix.html#data-votes"><i class="fa fa-check"></i><b>9.3</b> Participation in Swiss federal votes</a></li>
+<li class="chapter" data-level="9.4" data-path="data-appendix.html"><a href="data-appendix.html#data-credit"><i class="fa fa-check"></i><b>9.4</b> Credit-card payment defaults</a></li>
+<li class="chapter" data-level="9.5" data-path="data-appendix.html"><a href="data-appendix.html#data-electricity"><i class="fa fa-check"></i><b>9.5</b> Residential electricity in Switzerland</a></li>
+<li class="chapter" data-level="9.6" data-path="data-appendix.html"><a href="data-appendix.html#data-us-recession"><i class="fa fa-check"></i><b>9.6</b> US recessions and Treasury yields</a></li>
+<li class="chapter" data-level="9.7" data-path="data-appendix.html"><a href="data-appendix.html#data-hydro"><i class="fa fa-check"></i><b>9.7</b> Swiss hydropower and wholesale electricity prices</a></li>
+<li class="chapter" data-level="9.8" data-path="data-appendix.html"><a href="data-appendix.html#data-radars"><i class="fa fa-check"></i><b>9.8</b> Speed cameras and injury crashes in France</a></li>
+<li class="chapter" data-level="9.9" data-path="data-appendix.html"><a href="data-appendix.html#data-apples"><i class="fa fa-check"></i><b>9.9</b> Additional data: Swiss apples and spring frost</a></li>
+<li class="chapter" data-level="9.10" data-path="data-appendix.html"><a href="data-appendix.html#data-micro"><i class="fa fa-check"></i><b>9.10</b> Additional microeconometric applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li class="book-license">© 2026 Jean-Paul Renne</li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
 </ul>
 
-        <div class="book-extra">
-          
-        </div>
       </nav>
-</div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="multiple-choice-models" class="section level1" number="5">
-<h1>
-<span class="header-section-number">5</span> Multiple Choice Models<a class="anchor" aria-label="anchor" href="#multiple-choice-models"><i class="fas fa-link"></i></a>
-</h1>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Micro-Econometrics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="multiple-choice-models" class="section level1 hasAnchor" number="5">
+<h1><span class="header-section-number">Chapter 5</span> Multiple Choice Models<a href="multiple-choice-models.html#multiple-choice-models" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><strong>Prerequisites.</strong> Linear regression, conditional probability, and maximum likelihood (Chapters <a href="ChapterLS.html#ChapterLS">1</a> and <a href="estimation-methods.html#estimation-methods">3</a>).</p>
+<p><strong>Learning objectives.</strong> Distinguish ordered categories from unranked alternatives; identify location and scale normalizations; derive multinomial logit probabilities; assess IIA and the role of nests.</p>
 <p>We will now consider cases where the number of possible outcomes (or alternatives) is larger than two. Let us denote by <span class="math inline">\(J\)</span> this number. We have <span class="math inline">\(y_j \in \{1,\dots,J\}\)</span>. This situation arise for instance when the outcome variable reflects:</p>
 <ul>
 <li>Opinions: strongly opposed / opposed / neutral / support (ranked choices),</li>
@@ -106,10 +351,8 @@ J &amp; \mbox{ with probability } g_J(\mathbf{x}_i;\boldsymbol\theta).
 \right.\tag{5.1}
 \end{equation}\]</span></p>
 <p>(Of course, for all entities (<span class="math inline">\(i\)</span>), we must have <span class="math inline">\(\sum_{j=1}^J g_j(\mathbf{x}_i;\boldsymbol\theta)=1\)</span>.) Our objective is to estimate the vector of population parameters <span class="math inline">\(\boldsymbol\theta\)</span> given functional forms for the <span class="math inline">\(g_j\)</span>’s.</p>
-<div id="ordered-case" class="section level2" number="5.1">
-<h2>
-<span class="header-section-number">5.1</span> Ordered case<a class="anchor" aria-label="anchor" href="#ordered-case"><i class="fas fa-link"></i></a>
-</h2>
+<div id="ordered-case" class="section level2 hasAnchor" number="5.1">
+<h2><span class="header-section-number">5.1</span> Ordered case<a href="multiple-choice-models.html#ordered-case" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Sometimes, there exists a natural order for the different alternatives. This is typically the case where respondents have to choose a level of agreement to a statement, e.g.: (1) Strongly disagree; (2) Disagree; (3) Neither agree nor disagree; (4) Agree; (5) Strongly agree. Another standard case is that of ratings (from A to F, say).</p>
 <p>The ordered probit model consists in extending the binary case, considering the latent-variable view of the latter (see Section <a href="binary-choice-models.html#latent">4.1</a>). Formally, the model is as follows:
 <span class="math display" id="eq:Pordered">\[\begin{equation}
@@ -117,187 +360,582 @@ J &amp; \mbox{ with probability } g_J(\mathbf{x}_i;\boldsymbol\theta).
 \end{equation}\]</span>
 where
 <span class="math display">\[
-y_{i}^* = \boldsymbol\theta'\mathbf{x}_i + \varepsilon_i,
+y_{i}^* = \boldsymbol\theta&#39;\mathbf{x}_i + \varepsilon_i,
 \]</span>
 with <span class="math inline">\(\varepsilon_i \sim \,i.i.d.\,\mathcal{N}(0,1)\)</span>. The <span class="math inline">\(\alpha_j\)</span>’s, <span class="math inline">\(j \in \{1,\dots,J-1\}\)</span>, are (new) parameters that have to be estimated, on top of <span class="math inline">\(\boldsymbol\theta\)</span>. Naturally, we have <span class="math inline">\(\alpha_1&lt;\alpha_2&lt;\dots&lt;\alpha_{J-1}\)</span>. Moreover <span class="math inline">\(\alpha_0\)</span> is <span class="math inline">\(- \infty\)</span> and <span class="math inline">\(\alpha_J\)</span> is <span class="math inline">\(+ \infty\)</span>, so that Eq. <a href="multiple-choice-models.html#eq:Pordered">(5.2)</a> is valid for any <span class="math inline">\(j \in \{1,\dots,J\}\)</span> (including <span class="math inline">\(1\)</span> and <span class="math inline">\(J\)</span>).</p>
 <p>We have:
 <span class="math display">\[\begin{eqnarray*}
 g_j(\mathbf{x}_i;\boldsymbol\theta,\boldsymbol\alpha) = \mathbb{P}(y_i = j | \mathbf{x}_i) &amp;=&amp; \mathbb{P}(\alpha_{j-1} &lt;y^*_i &lt; \alpha_{j} |\mathbf{x}_i) \\
-&amp;=&amp; \mathbb{P}(\alpha_{j-1} - \boldsymbol\theta'\mathbf{x}_i  &lt;\varepsilon_i &lt; \alpha_{j} - \boldsymbol\theta'\mathbf{x}_i) \\
-&amp;=&amp; \Phi(\alpha_{j} - \boldsymbol\theta'\mathbf{x}_i) - \Phi(\alpha_{j-1} - \boldsymbol\theta'\mathbf{x}_i),
+&amp;=&amp; \mathbb{P}(\alpha_{j-1} - \boldsymbol\theta&#39;\mathbf{x}_i  &lt;\varepsilon_i &lt; \alpha_{j} - \boldsymbol\theta&#39;\mathbf{x}_i) \\
+&amp;=&amp; \Phi(\alpha_{j} - \boldsymbol\theta&#39;\mathbf{x}_i) - \Phi(\alpha_{j-1} - \boldsymbol\theta&#39;\mathbf{x}_i),
 \end{eqnarray*}\]</span>
 where <span class="math inline">\(\Phi\)</span> is the c.d.f. of <span class="math inline">\(\mathcal{N}(0,1)\)</span>.</p>
 <p>If, for all <span class="math inline">\(i\)</span>, one of the components of <span class="math inline">\(\mathbf{x}_i\)</span> is equal to 1 (which is what is done in linear regression to introduce an intercept in the specification), then one of the <span class="math inline">\(\alpha_j\)</span> (<span class="math inline">\(j\in\{1,\dots,J-1\}\)</span>) is not identified. One can then arbitrarily set <span class="math inline">\(\alpha_1=0\)</span>. This is what is done in the binary logit/probit cases.</p>
 <p>This model can be estimated by maximizing the likelihood function (see Section <a href="estimation-methods.html#secMLE">3.2</a>). This function is given by:
-<span class="math display" id="eq:multipleLogLik">\[\begin{equation}
+<span class="math display" id="eq:orderedLogLik">\[\begin{equation}
 \log \mathcal{L}(\boldsymbol\theta,\boldsymbol\alpha;\mathbf{y},\mathbf{X}) = \sum_{i=1}^n  \sum_{j=1}^J \mathbb{I}_{\{y_i=j\}} \log \left(g_j(\mathbf{x}_i;\boldsymbol\theta,\boldsymbol\alpha)\right). \tag{5.3}
 \end{equation}\]</span></p>
+<p>The latent error variance is normalized to one. With freely estimated thresholds, an intercept in the latent index is not separately identified; omit it or impose an equivalent location normalization.</p>
 <p>Let us stress that we have two types of parameters to estimate: those included in vector <span class="math inline">\(\boldsymbol\theta\)</span>, and the <span class="math inline">\(\alpha_j\)</span>’s, gathered in vector <span class="math inline">\(\boldsymbol\alpha\)</span>.</p>
 <p>The estimated values of the <span class="math inline">\(\theta_j\)</span>’s are slightly more complicated to interpret (at least in term of sign) than in the binary case. Indeed, we have:
 <span class="math display">\[
-\mathbb{P}(y_i \le j | \mathbf{x}_i) = \Phi(\alpha_{j} - \boldsymbol\theta'\mathbf{x}_i) \Rightarrow \frac{\partial \mathbb{P}(y_i \le j | \mathbf{x}_i)}{\partial\mathbf{x}_i} =- \underbrace{\Phi'(\alpha_{j} - \boldsymbol\theta'\mathbf{x}_i)}_{&gt;0}\boldsymbol\theta.
+\mathbb{P}(y_i \le j | \mathbf{x}_i) = \Phi(\alpha_{j} - \boldsymbol\theta&#39;\mathbf{x}_i) \Rightarrow \frac{\partial \mathbb{P}(y_i \le j | \mathbf{x}_i)}{\partial\mathbf{x}_i} =- \underbrace{\Phi&#39;(\alpha_{j} - \boldsymbol\theta&#39;\mathbf{x}_i)}_{&gt;0}\boldsymbol\theta.
 \]</span>
 Hence the sign of <span class="math inline">\(\theta_k\)</span> indicates whether <span class="math inline">\(\mathbb{P}(y_i \le j | \mathbf{x}_i)\)</span> increases or decreases w.r.t. <span class="math inline">\(x_{i,k}\)</span> (the <span class="math inline">\(k^{th}\)</span> component of <span class="math inline">\(\mathbf{x}_i\)</span>). By contrast:
 <span class="math display">\[
-\frac{\partial \mathbb{P}(y_i = j | \mathbf{x}_i)}{\partial\mathbf{x}_i} = \underbrace{\left(-\Phi'(\alpha_{j} + \boldsymbol\theta'\mathbf{x}_i)+\Phi'(\alpha_{j-1} + \boldsymbol\theta'\mathbf{x}_i)\right)}_{A}\boldsymbol\theta.
+\frac{\partial \mathbb{P}(y_i = j | \mathbf{x}_i)}{\partial\mathbf{x}_i} = \underbrace{\left(-\Phi&#39;(\alpha_{j} - \boldsymbol\theta&#39;\mathbf{x}_i)+\Phi&#39;(\alpha_{j-1} - \boldsymbol\theta&#39;\mathbf{x}_i)\right)}_{A}\boldsymbol\theta.
 \]</span>
 Therefore the signs of the components of <span class="math inline">\(\boldsymbol\theta\)</span> are not necessarily those of the marginal effects. (For the sign of <span class="math inline">\(A\)</span> is a priori unknown.)</p>
 <div class="example">
-<p><span id="exm:orderedCredit" class="example"><strong>Example 5.1  (Predicting credit ratings (Lending-club dataset)) </strong></span>Let us use credit dataset again (see Example <a href="binary-choice-models.html#exm:creditProbit">4.3</a>), and let use try and model the ratings attributed by the lending-club:</p>
-<div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">AEC</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
-<span><span class="va">credit</span><span class="op">$</span><span class="va">emp_length_low5y</span>   <span class="op">&lt;-</span> <span class="va">credit</span><span class="op">$</span><span class="va">emp_length</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"&lt; 1 year"</span>,<span class="st">"1 year"</span>,<span class="st">"2 years"</span>,<span class="st">"3 years"</span>,<span class="st">"4 years"</span><span class="op">)</span></span>
-<span><span class="va">credit</span><span class="op">$</span><span class="va">emp_length_high10y</span> <span class="op">&lt;-</span> <span class="va">credit</span><span class="op">$</span><span class="va">emp_length</span><span class="op">==</span><span class="st">"10+ years"</span></span>
-<span><span class="va">credit</span><span class="op">$</span><span class="va">annual_inc</span> <span class="op">&lt;-</span> <span class="va">credit</span><span class="op">$</span><span class="va">annual_inc</span><span class="op">/</span><span class="fl">1000</span></span>
-<span><span class="va">credit</span><span class="op">$</span><span class="va">loan_amnt</span>  <span class="op">&lt;-</span> <span class="va">credit</span><span class="op">$</span><span class="va">loan_amnt</span><span class="op">/</span><span class="fl">1000</span></span>
-<span><span class="va">credit</span><span class="op">$</span><span class="va">income2loan</span> <span class="op">&lt;-</span> <span class="va">credit</span><span class="op">$</span><span class="va">annual_inc</span><span class="op">/</span><span class="va">credit</span><span class="op">$</span><span class="va">loan_amnt</span></span>
-<span><span class="va">training</span> <span class="op">&lt;-</span> <span class="va">credit</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">20000</span>,<span class="op">]</span> <span class="co"># sample is reduced</span></span>
-<span><span class="va">training</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">training</span>,<span class="va">grade</span><span class="op">!=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"E"</span>,<span class="st">"F"</span>,<span class="st">"G"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">training</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/droplevels.html">droplevels</a></span><span class="op">(</span><span class="va">training</span><span class="op">)</span></span>
-<span><span class="va">training</span><span class="op">$</span><span class="va">grade.ordered</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">training</span><span class="op">$</span><span class="va">grade</span>,ordered<span class="op">=</span><span class="cn">TRUE</span>,</span>
-<span>                                 levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"D"</span>,<span class="st">"C"</span>,<span class="st">"B"</span>,<span class="st">"A"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">model1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/polr.html">polr</a></span><span class="op">(</span><span class="va">grade.ordered</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">loan_amnt</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">income2loan</span><span class="op">)</span> <span class="op">+</span> <span class="va">delinq_2yrs</span>,</span>
-<span>               data<span class="op">=</span><span class="va">training</span>, Hess<span class="op">=</span><span class="cn">TRUE</span>, method<span class="op">=</span><span class="st">"probit"</span><span class="op">)</span></span>
-<span><span class="va">model2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/polr.html">polr</a></span><span class="op">(</span><span class="va">grade.ordered</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">loan_amnt</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">income2loan</span><span class="op">)</span> <span class="op">+</span> <span class="va">delinq_2yrs</span> <span class="op">+</span></span>
-<span>                 <span class="va">emp_length_low5y</span> <span class="op">+</span> <span class="va">emp_length_high10y</span>,</span>
-<span>               data<span class="op">=</span><span class="va">training</span>, Hess<span class="op">=</span><span class="cn">TRUE</span>, method<span class="op">=</span><span class="st">"probit"</span><span class="op">)</span></span>
-<span><span class="fu">stargazer</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/stargazer/man/stargazer.html">stargazer</a></span><span class="op">(</span><span class="va">model1</span>,<span class="va">model2</span>,ord.intercepts <span class="op">=</span> <span class="cn">TRUE</span>,type<span class="op">=</span><span class="st">"text"</span>,</span>
-<span>                     no.space <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## 
-## ===============================================
-##                        Dependent variable:     
-##                    ----------------------------
-##                           grade.ordered        
-##                         (1)            (2)     
-## -----------------------------------------------
-## log(loan_amnt)         -0.014        -0.040*   
-##                       (0.022)        (0.022)   
-## log(income2loan)      0.115***      0.092***   
-##                       (0.022)        (0.022)   
-## delinq_2yrs          -0.399***      -0.404***  
-##                       (0.025)        (0.025)   
-## emp_length_low5y                    -0.096***  
-##                                      (0.027)   
-## emp_length_high10y                   0.088**   
-##                                      (0.035)   
-## D| C                 -0.937***      -1.073***  
-##                       (0.082)        (0.086)   
-## C| B                  -0.160**      -0.295***  
-##                       (0.082)        (0.085)   
-## B| A                  0.696***      0.564***   
-##                       (0.082)        (0.086)   
-## -----------------------------------------------
-## Observations           8,695          8,695    
-## ===============================================
-## Note:               *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</code></pre>
-<p>Predicted ratings (and probabilties of being given a given rating) can be computed as follows:</p>
-<div class="sourceCode" id="cb124"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">pred.grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model1</span>,newdata <span class="op">=</span> <span class="va">training</span><span class="op">)</span></span>
-<span><span class="co"># pred.grade = predicted grade, defined as the most likely according model</span></span>
-<span><span class="va">pred.proba</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model1</span>,newdata <span class="op">=</span> <span class="va">training</span>, type<span class="op">=</span><span class="st">"probs"</span><span class="op">)</span></span></code></pre></div>
+<p><span id="exm:orderedCredit" class="example"><strong>Example 5.1  (Ordered outcomes in a controlled simulation) </strong></span>We simulate four ordered categories, rather than treating unranked alternatives as ordered. The latent error is standard normal; an intercept is omitted because free thresholds already determine location. We know the generating slope (0.8) and thresholds (-0.5, 0.5, 1.5), so fitted probabilities can be compared with the data-generating model. This is a simulation, not an empirical credit-rating dataset.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="multiple-choice-models.html#cb71-1" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb71-2"><a href="multiple-choice-models.html#cb71-2" tabindex="-1"></a>ordered_sample <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x=</span><span class="fu">rnorm</span>(<span class="dv">3000</span>))</span>
+<span id="cb71-3"><a href="multiple-choice-models.html#cb71-3" tabindex="-1"></a>ordered_sample<span class="sc">$</span>latent <span class="ot">&lt;-</span> .<span class="dv">8</span><span class="sc">*</span>ordered_sample<span class="sc">$</span>x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">3000</span>)</span>
+<span id="cb71-4"><a href="multiple-choice-models.html#cb71-4" tabindex="-1"></a>ordered_sample<span class="sc">$</span>rating <span class="ot">&lt;-</span> <span class="fu">cut</span>(ordered_sample<span class="sc">$</span>latent,</span>
+<span id="cb71-5"><a href="multiple-choice-models.html#cb71-5" tabindex="-1"></a>  <span class="at">breaks=</span><span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>,<span class="sc">-</span>.<span class="dv">5</span>,.<span class="dv">5</span>,<span class="fl">1.5</span>,<span class="cn">Inf</span>), <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;Low&quot;</span>,<span class="st">&quot;Medium&quot;</span>,<span class="st">&quot;High&quot;</span>,<span class="st">&quot;Very high&quot;</span>), <span class="at">ordered_result=</span><span class="cn">TRUE</span>)</span>
+<span id="cb71-6"><a href="multiple-choice-models.html#cb71-6" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> <span class="fu">polr</span>(rating <span class="sc">~</span> x, <span class="at">data=</span>ordered_sample, <span class="at">method=</span><span class="st">&quot;probit&quot;</span>, <span class="at">Hess=</span><span class="cn">TRUE</span>)</span>
+<span id="cb71-7"><a href="multiple-choice-models.html#cb71-7" tabindex="-1"></a><span class="fu">model_table</span>(model1, <span class="at">ord.intercepts=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="1" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+rating
+</td>
+</tr>
+<tr>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+x
+</td>
+<td>
+0.834<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.024)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Low| Medium
+</td>
+<td>
+-0.483<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.026)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Medium| High
+</td>
+<td>
+0.514<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.026)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+High| Very high
+</td>
+<td>
+1.522<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.036)
+</td>
+</tr>
+<tr>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+3,000
+</td>
+</tr>
+<tr>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
 </div>
-<!-- \begin{exerc}[Political information] -->
-<!-- Using the data available \href{https://vincentarelbundock.github.io/Rdatasets/csv/pscl/politicalInformation.csv}{here} and documented \href{https://vincentarelbundock.github.io/Rdatasets/doc/pscl/politicalInformation.html}{here}, propose a model for the political information level. -->
-<!-- \end{exerc} -->
-<!-- \vspace{.5cm} -->
-<!-- \begin{exerc}[Wine quality] -->
-<!-- Using the data available \href{https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv}{here} and documented \href{https://archive.ics.uci.edu/ml/datasets/Wine+Quality}{here}, propose a model for wine quality. -->
-<!-- \end{exerc} -->
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="multiple-choice-models.html#cb72-1" tabindex="-1"></a>pred.proba <span class="ot">&lt;-</span> <span class="fu">predict</span>(model1, <span class="at">newdata=</span><span class="fu">data.frame</span>(<span class="at">x=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>)), <span class="at">type=</span><span class="st">&quot;probs&quot;</span>)</span>
+<span id="cb72-2"><a href="multiple-choice-models.html#cb72-2" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(pred.proba)<span class="sc">-</span><span class="dv">1</span>))<span class="sc">&lt;</span><span class="fl">1e-10</span>)</span>
+<span id="cb72-3"><a href="multiple-choice-models.html#cb72-3" tabindex="-1"></a>pred.proba</span></code></pre></div>
+</details>
+<pre><code>##          Low    Medium       High   Very high
+## 1 0.63730102 0.2738550 0.07960085 0.009243119
+## 2 0.31469130 0.3817031 0.23958635 0.064019273
+## 3 0.09401222 0.2805510 0.37972069 0.245716128</code></pre>
+<p>A positive slope shifts probability toward higher categories; the probability of an interior category need not move monotonically.</p>
 </div>
-<div id="MNL" class="section level2" number="5.2">
-<h2>
-<span class="header-section-number">5.2</span> General multinomial logit model<a class="anchor" aria-label="anchor" href="#MNL"><i class="fas fa-link"></i></a>
-</h2>
+</div>
+<div id="MNL" class="section level2 hasAnchor" number="5.2">
+<h2><span class="header-section-number">5.2</span> General multinomial logit model<a href="multiple-choice-models.html#MNL" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>This section introduces the general multinomial logit model, which is the natural extension of the binary logit model (see Table <a href="binary-choice-models.html#tab:foo">4.1</a>). Its general formulation is as follows:
 <span class="math display" id="eq:GeneralMNL">\[\begin{equation}
-g_j(\mathbf{x}_i;\boldsymbol\theta) = \frac{\exp(\theta_j'\mathbf{x}_i)}{\sum_{k=1}^J \exp(\theta_k'\mathbf{x}_i)}.\tag{5.4}
+g_j(\mathbf{x}_i;\boldsymbol\theta) = \frac{\exp(\theta_j&#39;\mathbf{x}_i)}{\sum_{k=1}^J \exp(\theta_k&#39;\mathbf{x}_i)}.\tag{5.4}
 \end{equation}\]</span></p>
 <p>Note that, by construction, <span class="math inline">\(g_j(\mathbf{x}_i;\boldsymbol\theta) \in [0,1]\)</span> and <span class="math inline">\(\sum_{j}g_j(\mathbf{x}_i;\boldsymbol\theta)=1\)</span>.</p>
 <p>The components of <span class="math inline">\(\mathbf{x}_i\)</span> (regressors, or covariates) may be <em>alternative-specific</em> or <em>alternative invariant</em> (see also Section <a href="binary-choice-models.html#Avregressors">4.2</a>). We may, e.g., organize <span class="math inline">\(\mathbf{x}_i\)</span> as follows:
 <span class="math display" id="eq:xorganiz">\[\begin{equation}
-\mathbf{x}_i = [\mathbf{u}_{i,1}',\dots,\mathbf{u}_{i,J}',\mathbf{v}_{i}']',\tag{5.5}
+\mathbf{x}_i = [\mathbf{u}_{i,1}&#39;,\dots,\mathbf{u}_{i,J}&#39;,\mathbf{v}_{i}&#39;]&#39;,\tag{5.5}
 \end{equation}\]</span>
 where the notations are as in Section <a href="binary-choice-models.html#Avregressors">4.2</a>, that is:</p>
 <ul>
-<li>
-<span class="math inline">\(\mathbf{u}_{i,j}\)</span> (<span class="math inline">\(j \in \{1,\dots,J\}\)</span>): vector of variables associated with agent <span class="math inline">\(i\)</span> and alternative <span class="math inline">\(j\)</span> (alternative-specific regressors). Examples: Travel time per type of transportation (transportation choice), wage per type of work, cost per type of car.</li>
-<li>
-<span class="math inline">\(\mathbf{v}_{i}\)</span>: vector of variables associated with agent <span class="math inline">\(i\)</span> but alternative-invariant. Examples: age or gender of agent <span class="math inline">\(i\)</span>,</li>
+<li><span class="math inline">\(\mathbf{u}_{i,j}\)</span> (<span class="math inline">\(j \in \{1,\dots,J\}\)</span>): vector of variables associated with agent <span class="math inline">\(i\)</span> and alternative <span class="math inline">\(j\)</span> (alternative-specific regressors). Examples: Travel time per type of transportation (transportation choice), wage per type of work, cost per type of car.</li>
+<li><span class="math inline">\(\mathbf{v}_{i}\)</span>: vector of variables associated with agent <span class="math inline">\(i\)</span> but alternative-invariant. Examples: age or gender of agent <span class="math inline">\(i\)</span>,</li>
 </ul>
 <p>When <span class="math inline">\(\mathbf{x}_i\)</span> is as in Eq. <a href="multiple-choice-models.html#eq:xorganiz">(5.5)</a>, with obvious notations, <span class="math inline">\(\theta_j\)</span> is of the form:
 <span class="math display" id="eq:thetaOrganiz">\[\begin{equation}
-\theta_j = [{\theta^{(u)}_{1,j}}',\dots,{\theta^{(u)}_{J,j}}',{\theta_j^{(v)}}']',\tag{5.6}
+\theta_j = [{\theta^{(u)}_{1,j}}&#39;,\dots,{\theta^{(u)}_{J,j}}&#39;,{\theta_j^{(v)}}&#39;]&#39;,\tag{5.6}
 \end{equation}\]</span>
-and <span class="math inline">\(\boldsymbol\theta=[\theta_1',\dots,\theta_J']'\)</span>.</p>
-<p>The literature has considered different specific cases of the general multinomial logit model:<a class="footnote-ref" tabindex="0" data-toggle="popover" data-content='&lt;p&gt;The labelling “CL” and “MNL” —used in the literature— are relatively &lt;em&gt;ad hoc&lt;/em&gt; (see 15.4.1 in &lt;span class="citation"&gt;Cameron and Trivedi (&lt;a href="references.html#ref-Cameron_Trivedi_2005"&gt;2005&lt;/a&gt;)&lt;/span&gt;).&lt;/p&gt;'><sup>14</sup></a></p>
+and <span class="math inline">\(\boldsymbol\theta=[\theta_1&#39;,\dots,\theta_J&#39;]&#39;\)</span>.</p>
+<p>The literature has considered different specific cases of the general multinomial logit model:<a href="#fn9" class="footnote-ref" id="fnref9"><sup>9</sup></a></p>
 <ul>
-<li>
-<strong>Conditional logit (CL)</strong> with alternative-varying regressors:
-<span class="math display" id="eq:thetaOrganizCL">\[\begin{equation}
-\theta_j = [\mathbf{0}',\dots,\mathbf{0}',\underbrace{\boldsymbol\beta'}_{\mbox{j$^{th}$ position}},\mathbf{0}',\dots]',\tag{5.7}
+<li><strong>Conditional logit (CL)</strong> with alternative-varying regressors:
+<span class="math display" id="eq:thetaOrganizConditional">\[\begin{equation}
+\theta_j = [\mathbf{0}&#39;,\dots,\mathbf{0}&#39;,\underbrace{\boldsymbol\beta&#39;}_{\mbox{j$^{th}$ position}},\mathbf{0}&#39;,\dots]&#39;,\tag{5.7}
 \end{equation}\]</span>
 i.e., we have <span class="math inline">\(\boldsymbol\beta=\theta^{(u)}_{1,1}=\dots=\theta^{(u)}_{J,J}\)</span> and <span class="math inline">\(\theta^{(u)}_{i,j}=\mathbf{0}\)</span> for <span class="math inline">\(i \ne j\)</span>.</li>
-<li>
-<strong>Multinomial logit (MNL)</strong> with alternative-invariant regressors:
+<li><strong>Multinomial logit (MNL)</strong> with alternative-invariant regressors:
 <span class="math display" id="eq:thetaOrganizML">\[\begin{equation}
-\theta_j = \left[\mathbf{0}',\dots,\mathbf{0}',{\theta_j^{(v)}}'\right]'.\tag{5.8}
-\end{equation}\]</span>
-</li>
-<li>
-<strong>Mixed logit:</strong>
+\theta_j = \left[\mathbf{0}&#39;,\dots,\mathbf{0}&#39;,{\theta_j^{(v)}}&#39;\right]&#39;.\tag{5.8}
+\end{equation}\]</span></li>
+<li><strong>Mixed logit:</strong>
 <span class="math display" id="eq:thetaOrganizCL">\[\begin{equation}
-\theta_j = \left[\mathbf{0}',\dots,\mathbf{0}',\boldsymbol\beta',\mathbf{0}',\dots,\mathbf{0}',{\theta_j^{(v)}}'\right]'.\tag{5.7}
-\end{equation}\]</span>
-</li>
+\theta_j = \left[\mathbf{0}&#39;,\dots,\mathbf{0}&#39;,\boldsymbol\beta&#39;,\mathbf{0}&#39;,\dots,\mathbf{0}&#39;,{\theta_j^{(v)}}&#39;\right]&#39;.\tag{5.9}
+\end{equation}\]</span></li>
 </ul>
 <div class="example">
-<p><span id="exm:FishingGeneralLogit" class="example"><strong>Example 5.2  (CL and MNL with the fishing-mode dataset) </strong></span>The following lines replicate Table 15.2 in <span class="citation">Cameron and Trivedi (<a href="references.html#ref-Cameron_Trivedi_2005">2005</a>)</span> (see also Examples <a href="binary-choice-models.html#exm:FishingTable">4.2</a> and <a href="binary-choice-models.html#exm:Fisch142">4.4</a>):</p>
-<div class="sourceCode" id="cb125"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Specify data organization:</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://cran.r-project.org/package=mlogit">mlogit</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">stargazer</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"Fishing"</span>,package<span class="op">=</span><span class="st">"mlogit"</span><span class="op">)</span></span>
-<span><span class="va">Fish</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit-deprecated.html">mlogit.data</a></span><span class="op">(</span><span class="va">Fishing</span>,</span>
-<span>                    varying <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span>,</span>
-<span>                    choice <span class="op">=</span> <span class="st">"mode"</span>,</span>
-<span>                    shape <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
-<span><span class="va">MNL1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">mode</span> <span class="op">~</span> <span class="va">price</span> <span class="op">+</span> <span class="va">catch</span>, data <span class="op">=</span> <span class="va">Fish</span><span class="op">)</span></span>
-<span><span class="va">MNL2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">mode</span> <span class="op">~</span> <span class="va">price</span> <span class="op">+</span> <span class="va">catch</span> <span class="op">-</span> <span class="fl">1</span>, data <span class="op">=</span> <span class="va">Fish</span><span class="op">)</span></span>
-<span><span class="va">MNL3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">mode</span> <span class="op">~</span> <span class="fl">0</span> <span class="op">|</span> <span class="va">income</span>, data <span class="op">=</span> <span class="va">Fish</span><span class="op">)</span></span>
-<span><span class="va">MNL4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">mode</span> <span class="op">~</span> <span class="va">price</span> <span class="op">+</span> <span class="va">catch</span> <span class="op">|</span> <span class="va">income</span>, data <span class="op">=</span> <span class="va">Fish</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/stargazer/man/stargazer.html">stargazer</a></span><span class="op">(</span><span class="va">MNL1</span>,<span class="va">MNL2</span>,<span class="va">MNL3</span>,<span class="va">MNL4</span>,type<span class="op">=</span><span class="st">"text"</span>,no.space <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>          omit.stat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"lr"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## 
-## ===============================================================
-##                                 Dependent variable:            
-##                     -------------------------------------------
-##                                        mode                    
-##                        (1)        (2)        (3)        (4)    
-## ---------------------------------------------------------------
-## (Intercept):boat     0.871***              0.739***   0.527**  
-##                      (0.114)               (0.197)    (0.223)  
-## (Intercept):charter  1.499***              1.341***   1.694*** 
-##                      (0.133)               (0.195)    (0.224)  
-## (Intercept):pier     0.307***              0.814***   0.778*** 
-##                      (0.115)               (0.229)    (0.220)  
-## price               -0.025***  -0.020***             -0.025*** 
-##                      (0.002)    (0.001)               (0.002)  
-## catch                0.377***   0.953***              0.358*** 
-##                      (0.110)    (0.089)               (0.110)  
-## income:boat                                0.0001**   0.0001*  
-##                                           (0.00004)   (0.0001) 
-## income:charter                             -0.00003   -0.00003 
-##                                           (0.00004)   (0.0001) 
-## income:pier                               -0.0001*** -0.0001** 
-##                                            (0.0001)   (0.0001) 
-## ---------------------------------------------------------------
-## Observations          1,182      1,182      1,182      1,182   
-## R2                    0.178      0.014      0.189              
-## Log Likelihood      -1,230.784 -1,311.980 -1,477.151 -1,215.138
-## ===============================================================
-## Note:                               *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</code></pre>
+<p><span id="exm:FishingGeneralLogit" class="example"><strong>Example 5.2  (CL and MNL with the fishing-mode dataset) </strong></span>The following lines replicate Table 15.2 in <span class="citation">Cameron and Trivedi (<a href="#ref-Cameron_Trivedi_2005">2005</a>)</span> (see also Examples <a href="binary-choice-models.html#exm:FishingTable">4.7</a> and <a href="binary-choice-models.html#exm:Fisch142">4.8</a>):</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="multiple-choice-models.html#cb74-1" tabindex="-1"></a><span class="co"># Specify data organization:</span></span>
+<span id="cb74-2"><a href="multiple-choice-models.html#cb74-2" tabindex="-1"></a><span class="fu">library</span>(mlogit)</span>
+<span id="cb74-3"><a href="multiple-choice-models.html#cb74-3" tabindex="-1"></a><span class="fu">library</span>(stargazer)</span>
+<span id="cb74-4"><a href="multiple-choice-models.html#cb74-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;Fishing&quot;</span>,<span class="at">package=</span><span class="st">&quot;mlogit&quot;</span>)</span>
+<span id="cb74-5"><a href="multiple-choice-models.html#cb74-5" tabindex="-1"></a>Fish <span class="ot">&lt;-</span> <span class="fu">mlogit.data</span>(Fishing,</span>
+<span id="cb74-6"><a href="multiple-choice-models.html#cb74-6" tabindex="-1"></a>                    <span class="at">varying =</span> <span class="fu">c</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">9</span>),</span>
+<span id="cb74-7"><a href="multiple-choice-models.html#cb74-7" tabindex="-1"></a>                    <span class="at">choice =</span> <span class="st">&quot;mode&quot;</span>,</span>
+<span id="cb74-8"><a href="multiple-choice-models.html#cb74-8" tabindex="-1"></a>                    <span class="at">shape =</span> <span class="st">&quot;wide&quot;</span>)</span>
+<span id="cb74-9"><a href="multiple-choice-models.html#cb74-9" tabindex="-1"></a>MNL1 <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(mode <span class="sc">~</span> price <span class="sc">+</span> catch, <span class="at">data =</span> Fish)</span>
+<span id="cb74-10"><a href="multiple-choice-models.html#cb74-10" tabindex="-1"></a>MNL2 <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(mode <span class="sc">~</span> price <span class="sc">+</span> catch <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> Fish)</span>
+<span id="cb74-11"><a href="multiple-choice-models.html#cb74-11" tabindex="-1"></a>MNL3 <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(mode <span class="sc">~</span> <span class="dv">0</span> <span class="sc">|</span> income, <span class="at">data =</span> Fish)</span>
+<span id="cb74-12"><a href="multiple-choice-models.html#cb74-12" tabindex="-1"></a>MNL4 <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(mode <span class="sc">~</span> price <span class="sc">+</span> catch <span class="sc">|</span> income, <span class="at">data =</span> Fish)</span>
+<span id="cb74-13"><a href="multiple-choice-models.html#cb74-13" tabindex="-1"></a><span class="fu">model_table</span>(MNL1,MNL2,MNL3,MNL4,<span class="at">no.space =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb74-14"><a href="multiple-choice-models.html#cb74-14" tabindex="-1"></a>          <span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">&quot;lr&quot;</span>))</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+mode
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+<td>
+(3)
+</td>
+<td>
+(4)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+(Intercept):boat
+</td>
+<td>
+0.871<sup>***</sup>
+</td>
+<td>
+</td>
+<td>
+0.739<sup>***</sup>
+</td>
+<td>
+0.527<sup>**</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.114)
+</td>
+<td>
+</td>
+<td>
+(0.197)
+</td>
+<td>
+(0.223)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+(Intercept):charter
+</td>
+<td>
+1.499<sup>***</sup>
+</td>
+<td>
+</td>
+<td>
+1.341<sup>***</sup>
+</td>
+<td>
+1.694<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.133)
+</td>
+<td>
+</td>
+<td>
+(0.195)
+</td>
+<td>
+(0.224)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+(Intercept):pier
+</td>
+<td>
+0.307<sup>***</sup>
+</td>
+<td>
+</td>
+<td>
+0.814<sup>***</sup>
+</td>
+<td>
+0.778<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.115)
+</td>
+<td>
+</td>
+<td>
+(0.229)
+</td>
+<td>
+(0.220)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+price
+</td>
+<td>
+-0.025<sup>***</sup>
+</td>
+<td>
+-0.020<sup>***</sup>
+</td>
+<td>
+</td>
+<td>
+-0.025<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.002)
+</td>
+<td>
+(0.001)
+</td>
+<td>
+</td>
+<td>
+(0.002)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+catch
+</td>
+<td>
+0.377<sup>***</sup>
+</td>
+<td>
+0.953<sup>***</sup>
+</td>
+<td>
+</td>
+<td>
+0.358<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.110)
+</td>
+<td>
+(0.089)
+</td>
+<td>
+</td>
+<td>
+(0.110)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+income:boat
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.0001<sup>**</sup>
+</td>
+<td>
+0.0001<sup>*</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+(0.00004)
+</td>
+<td>
+(0.0001)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+income:charter
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+-0.00003
+</td>
+<td>
+-0.00003
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+(0.00004)
+</td>
+<td>
+(0.0001)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+income:pier
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+-0.0001<sup>***</sup>
+</td>
+<td>
+-0.0001<sup>**</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+(0.0001)
+</td>
+<td>
+(0.0001)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+1,182
+</td>
+<td>
+1,182
+</td>
+<td>
+1,182
+</td>
+<td>
+1,182
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+R<sup>2</sup>
+</td>
+<td>
+0.178
+</td>
+<td>
+0.014
+</td>
+<td>
+0.189
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+-1,230.784
+</td>
+<td>
+-1,311.980
+</td>
+<td>
+-1,477.151
+</td>
+<td>
+-1,215.138
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="4" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
 </div>
 <p><strong>ML estimation</strong></p>
 <p>General multinomial logit models can be estimated by Maximum Likelihood techniques (see Section <a href="estimation-methods.html#secMLE">3.2</a>). Consider the general model described in Eq. <a href="multiple-choice-models.html#eq:generalMultiNom">(5.1)</a>. It can be noted that:
@@ -310,14 +948,14 @@ which leads to
 \]</span>
 The log-likelihood function is therefore given by:
 <span class="math display" id="eq:multipleLogLik">\[\begin{equation}
-\log \mathcal{L}(\boldsymbol\theta;\mathbf{y},\mathbf{X}) = \sum_{i=1}^n  \sum_{j=1}^J \mathbb{I}_{\{y_i=j\}} \log \left(g_j(\mathbf{x}_i;\boldsymbol\theta)\right).\tag{5.3}
+\log \mathcal{L}(\boldsymbol\theta;\mathbf{y},\mathbf{X}) = \sum_{i=1}^n  \sum_{j=1}^J \mathbb{I}_{\{y_i=j\}} \log \left(g_j(\mathbf{x}_i;\boldsymbol\theta)\right).\tag{5.10}
 \end{equation}\]</span>
 Numerical methods have to be employed in order to find the maximum-likelihood estimate of <span class="math inline">\(\boldsymbol\theta\)</span>. (Standard packages contain fast algorithms.)</p>
 <p><strong>Marginal Effects</strong></p>
 <p>Let us consider the computation of marginal effects in the general multinomial logit model (Eq. <a href="multiple-choice-models.html#eq:GeneralMNL">(5.4)</a>). Using the notation <span class="math inline">\(p_{i,j} \equiv \mathbb{P}(y_i=j|\mathbf{x}_i;\boldsymbol\theta)\)</span>, we have:
 <span class="math display">\[\begin{eqnarray*}
-\frac{\partial p_{i,j}}{\partial x_{i,s}} &amp;=&amp; \frac{\theta_{j,s}\exp(\theta_j'\mathbf{x}_i)\sum_{k=1}^J \exp(\theta_k'\mathbf{x}_i)}{(\sum_{k=1}^J \exp(\theta_k'\mathbf{x}_i))^2} \\
-&amp;&amp; - \frac{\exp(\theta_j'\mathbf{x}_i)\sum_{k=1}^J \theta_{k,s} \exp(\theta_k'\mathbf{x}_i)}{(\sum_{k=1}^J \exp(\theta_k'\mathbf{x}_i))^2}\\
+\frac{\partial p_{i,j}}{\partial x_{i,s}} &amp;=&amp; \frac{\theta_{j,s}\exp(\theta_j&#39;\mathbf{x}_i)\sum_{k=1}^J \exp(\theta_k&#39;\mathbf{x}_i)}{(\sum_{k=1}^J \exp(\theta_k&#39;\mathbf{x}_i))^2} \\
+&amp;&amp; - \frac{\exp(\theta_j&#39;\mathbf{x}_i)\sum_{k=1}^J \theta_{k,s} \exp(\theta_k&#39;\mathbf{x}_i)}{(\sum_{k=1}^J \exp(\theta_k&#39;\mathbf{x}_i))^2}\\
 &amp;=&amp; \theta_{j,s} p_{i,j} - \sum_{k=1}^J \theta_{k,s} p_{i,j}p_{i,k}\\
 &amp;=&amp;  p_{i,j} \times \Big(\theta_{j,s} - \underbrace{\sum_{k=1}^J \theta_{k,s} p_{i,k}}_{=\overline{\boldsymbol{\theta}}^{(i)}_{s}}\Big),
 \end{eqnarray*}\]</span>
@@ -337,10 +975,10 @@ where <span class="math inline">\(\overline{\boldsymbol\theta}^{(i)}_{s}\)</span
 F(u) = \exp(-\exp(-u)), \qquad f(u)=\exp(-u-\exp(u)).
 \]</span></p>
 </div>
-<p>Remark: if <span class="math inline">\(X\sim\mathcal{W}\)</span>, then <span class="math inline">\(\mathbb{E}(X)=0.577\)</span> (Euler constant)<a class="footnote-ref" tabindex="0" data-toggle="popover" data-content='&lt;p&gt;The Euler constant &lt;span class="math inline"&gt;\(\gamma\)&lt;/span&gt; satisfies &lt;span class="math inline"&gt;\(\gamma = \lim_{n\rightarrow \infty} \left(- \ln(n) + \sum_{k=1}^n \frac{1}{k}\right)\)&lt;/span&gt;.&lt;/p&gt;'><sup>15</sup></a> and <span class="math inline">\(\mathbb{V}ar(X)=\pi^2/6\)</span>.</p>
-<div class="figure" style="text-align: left-aligned">
-<span style="display:block;" id="fig:Gumbel"></span>
-<img src="MicroEc_files/figure-html/Gumbel-1.png" alt="C.d.f. of the Gumbel distribution ($F(x)=\exp(-\exp(-x))$)." width="95%"><p class="caption">
+<p>Remark: if <span class="math inline">\(X\sim\mathcal{W}\)</span>, then <span class="math inline">\(\mathbb{E}(X)=0.577\)</span> (Euler constant)<a href="#fn10" class="footnote-ref" id="fnref10"><sup>10</sup></a> and <span class="math inline">\(\mathbb{V}ar(X)=\pi^2/6\)</span>.</p>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:Gumbel"></span>
+<img src="MicroEc_files/figure-html/Gumbel-1.png" alt="C.d.f. of the Gumbel distribution ($F(x)=\exp(-\exp(-x))$)." width="95%" />
+<p class="caption">
 Figure 5.1: C.d.f. of the Gumbel distribution (<span class="math inline">\(F(x)=\exp(-\exp(-x))\)</span>).
 </p>
 </div>
@@ -373,20 +1011,20 @@ which leads to the result.</p>
 <span class="math display">\[\begin{eqnarray*}
 \mathbb{P}(y=j) &amp;=&amp; \frac{\exp(V_j)}{\sum_{k=1}^J \exp(V_k)}= \frac{\exp(V^*_j)}{1 + \sum_{k=2}^J \exp(V^*_k)},
 \end{eqnarray*}\]</span>
-where <span class="math inline">\(V^*_j = V_j - V_1\)</span>. We can therefore always assume that <span class="math inline">\(V_{1}=0\)</span>. In the case where <span class="math inline">\(V_{i,j} = \theta_j'\mathbf{x}_i = \boldsymbol\beta'\mathbf{u}_{i,j}+{\theta_j^{(v)}}'\mathbf{v}_i\)</span> (see Eqs. <a href="multiple-choice-models.html#eq:xorganiz">(5.5)</a> and <a href="multiple-choice-models.html#eq:thetaOrganizCL">(5.7)</a>), we can for instance assume that:
+where <span class="math inline">\(V^*_j = V_j - V_1\)</span>. We can therefore always assume that <span class="math inline">\(V_{1}=0\)</span>. In the case where <span class="math inline">\(V_{i,j} = \theta_j&#39;\mathbf{x}_i = \boldsymbol\beta&#39;\mathbf{u}_{i,j}+{\theta_j^{(v)}}&#39;\mathbf{v}_i\)</span> (see Eqs. <a href="multiple-choice-models.html#eq:xorganiz">(5.5)</a> and <a href="multiple-choice-models.html#eq:thetaOrganizCL">(5.9)</a>), we can for instance assume that:
 <span class="math display">\[\begin{eqnarray*}
 &amp;(A)&amp; \mathbf{u}_{i,1}=0,\\
 &amp;(B)&amp; \theta_1^{(v)} = 0.
 \end{eqnarray*}\]</span>
 If (A) does not hold, we can replace <span class="math inline">\(\mathbf{u}_{i,j}\)</span> with <span class="math inline">\(\mathbf{u}_{i,j}-\mathbf{u}_{i,1}\)</span>.</li>
-<li>If <span class="math inline">\(J=2\)</span> and <span class="math inline">\(j \in \{0,1\}\)</span> (shift by one unit), we have <span class="math inline">\(\mathbb{P}(y=1|\mathbf{x})=\dfrac{\exp(\boldsymbol\theta'\mathbf{x})}{1+\exp(\boldsymbol\theta'\mathbf{x})}\)</span>, this is the logit model (Table <a href="binary-choice-models.html#tab:foo">4.1</a>).</li>
+<li>If <span class="math inline">\(J=2\)</span> and <span class="math inline">\(j \in \{0,1\}\)</span> (shift by one unit), we have <span class="math inline">\(\mathbb{P}(y=1|\mathbf{x})=\dfrac{\exp(\boldsymbol\theta&#39;\mathbf{x})}{1+\exp(\boldsymbol\theta&#39;\mathbf{x})}\)</span>, this is the logit model (Table <a href="binary-choice-models.html#tab:foo">4.1</a>).</li>
 </ol>
 <p><strong>Limitations of logit models</strong></p>
 <p>In a Logit model, we have:
 <span class="math display" id="eq:condiProba">\[\begin{equation}
-\mathbb{P}(y=j|y \in \{k,j\}) = \frac{\exp(\theta_j'\mathbf{x})}{\exp(\theta_j'\mathbf{x}) + \exp(\theta_k'\mathbf{x})}.\tag{5.9}
+\mathbb{P}(y=j|y \in \{k,j\}) = \frac{\exp(\theta_j&#39;\mathbf{x})}{\exp(\theta_j&#39;\mathbf{x}) + \exp(\theta_k&#39;\mathbf{x})}.\tag{5.11}
 \end{equation}\]</span>
-This conditional probability does not depend on other alternatives (i.e., it does not depend on <span class="math inline">\(\theta_m\)</span>, <span class="math inline">\(m \ne j,k\)</span>). In particular, if <span class="math inline">\(\mathbf{x} = [\mathbf{u}_1',\dots,\mathbf{u}_J',\mathbf{v}']'\)</span>, then changes in <span class="math inline">\(\mathbf{u}_m\)</span> (<span class="math inline">\(m \ne j,\,k\)</span>) have no impact on the object shown in Eq. <a href="multiple-choice-models.html#eq:condiProba">(5.9)</a>.</p>
+This conditional probability does not depend on other alternatives (i.e., it does not depend on <span class="math inline">\(\theta_m\)</span>, <span class="math inline">\(m \ne j,k\)</span>). In particular, if <span class="math inline">\(\mathbf{x} = [\mathbf{u}_1&#39;,\dots,\mathbf{u}_J&#39;,\mathbf{v}&#39;]&#39;\)</span>, then changes in <span class="math inline">\(\mathbf{u}_m\)</span> (<span class="math inline">\(m \ne j,\,k\)</span>) have no impact on the object shown in Eq. <a href="multiple-choice-models.html#eq:condiProba">(5.11)</a>.</p>
 <p>That is, a Multinomial Logit can be seen as a series of pairwise comparisons that are unaffected by the characteristics of alternatives. Such a model is said to satisfy the <strong>independence from irrelevant alternatives (IIA)</strong> property. That is, in these models, for any individual, the ratio of probabilities of choosing two alternatives is independent of the availability or attributes of any other alternatives. While this may not sound alarming, there are situations where you would like it not to be the case, this is for instance the case when you want to extrapolate the results of your estimated model to a situation where there is a novel outcome that is highly susbstitutable to one of the previous ones. This can be illustrated with the famous “red-blue bus” example:</p>
 <div class="example">
 <p><span id="exm:redbluebus" class="example"><strong>Example 5.3  (Red-blue bus and IIA) </strong></span>Assume one has a logit model capturing the decision to travel using either a car (<span class="math inline">\(y=1\)</span>) or a (red) bus (<span class="math inline">\(y=2\)</span>). Assume you want to augment this model to allow for a third choice (<span class="math inline">\(y=3\)</span>): travel with a blue bus. If a blue bus (<span class="math inline">\(y=3\)</span>) is exactly as a red bus, except for the color, then one would expect to have:
@@ -396,32 +1034,10 @@ This conditional probability does not depend on other alternatives (i.e., it doe
 i.e. <span class="math inline">\(\theta_2 = \theta_3\)</span>.</p>
 <p>Assume we had <span class="math inline">\(V_1=V_2\)</span>. We expect to have <span class="math inline">\(V_2=V_3\)</span> (hence <span class="math inline">\(p_2=p_3\)</span>). A multinomial logit model would then imply <span class="math inline">\(p_1=p_2=p_3=0.33\)</span>. It would however seem more reasonable to have <span class="math inline">\(p_1 = p_2 + p_3 = 0.5\)</span> and <span class="math inline">\(p_2=p_3=0.25\)</span>.</p>
 </div>
-<!-- **Sequential models** -->
-<!-- Naturally, other possible ad-hoc modelling strategy are possible, e.g. sequential modelling: -->
-<!-- \begin{eqnarray*} -->
-<!-- \mathbb{P}(y=1|\bv{x}) &=& F(\theta_1'\bv{x}) \\ -->
-<!-- \mathbb{P}(y=2|\bv{x}) &=& (1-F(\theta_1'\bv{x})) \times F(\theta_2'\bv{x}) \\ -->
-<!-- \mathbb{P}(y=3|\bv{x}) &=& (1-F(\theta_1'\bv{x})) \times (1 - F(\theta_2'\bv{x})). -->
-<!-- \end{eqnarray*} -->
-<!-- Easily checked that $\sum_j \mathbb{P}(y=j|\bv{x})=1$. -->
-<!-- Example: car purchase; 1st choice = brand, 2nd choice = color. -->
-<!-- Likelihood function: -->
-<!-- \begin{eqnarray*} -->
-<!-- \mathcal{L}(\theta_1,\theta_2;\bv{y},\bv{X}) &=& \prod_{j \in \{1,2,3\}} \left( \prod_{i\,s.t.\,y_i=j} \mathbb{P}(y_i=j|\bv{x}_i)\right). -->
-<!-- \end{eqnarray*} -->
-<!-- The maximization of the log-likelihood can be performed sequentially (w.r.t. to $\theta_1$ first, and next w.r.t. $\theta_2$). -->
-<!-- Weaknesses: results may depend on the chosen sequence + no clear mapping with utility framework. -->
-<!-- Alternative: nested logit model (see below) where utilities of alternatives 2 and 3 are affected by correlated shocks. -->
 </div>
-<div id="nested-logits" class="section level2" number="5.3">
-<h2>
-<span class="header-section-number">5.3</span> Nested logits<a class="anchor" aria-label="anchor" href="#nested-logits"><i class="fas fa-link"></i></a>
-</h2>
+<div id="nested-logits" class="section level2 hasAnchor" number="5.3">
+<h2><span class="header-section-number">5.3</span> Nested logits<a href="multiple-choice-models.html#nested-logits" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Nested Logits are natural extensions of logit models when choices feature a nesting structure. This approach is relevant when it makes sense to group some choices into the same <em>nest</em>, also called <em>limbs</em>. Intuitively, this framework is consistent with the idea according to which, for each agent, there exist unobserved nest-specific variables.</p>
-<!-- %  \item Choice of selecting $j_1 \in \{1,\dots,J_1\}$ and then $j_2 \in \{1,\dots,J_2\}$ is given by: -->
-<!-- %  $$ -->
-<!-- %  \mathbb{P}(y_1 = j_1,y_2=j_2) = \underbrace{\mathbb{P}(y_2=j_2|y_1 = j_1)}_{\mbox{2$^{nd}$ logit}}\underbrace{\mathbb{P}(y_1 = j_1)}_{\mbox{1$^{st}$ logit}}. -->
-<!-- %  $$ -->
 <p>The setup is as follows: we consider <span class="math inline">\(J\)</span> <em>limbs</em>. For each limb <span class="math inline">\(j\)</span>, we have <span class="math inline">\(K_j\)</span> <em>branches</em>. Let us denotes by <span class="math inline">\(y_1\)</span> the limb choice (i.e., <span class="math inline">\(y_1 \in \{1,\dots,J\}\)</span>) and by <span class="math inline">\(y_2\)</span> the branch choice (with <span class="math inline">\(y_2 \in \{1,\dots,K_j\}\)</span>). The utility associated with the pair of choices <span class="math inline">\((j,k)\)</span> is given by
 <span class="math display">\[
 U_{j,k} = V_{j,k} + \varepsilon_{j,k}.
@@ -432,35 +1048,34 @@ We have:
 \]</span></p>
 <p>One usually make the following two assumptions:</p>
 <ol style="list-style-type: lower-roman">
-<li><p>The deterministic part of the utility is given by <span class="math inline">\(V_{j,k} = \mathbf{u}_j'\boldsymbol\alpha + \mathbf{v}_{j,k}'\boldsymbol\beta_j\)</span>, where <span class="math inline">\(\boldsymbol\alpha\)</span> is common to all nests and the <span class="math inline">\(\boldsymbol\beta_j\)</span>’s are nest-specific.</p></li>
+<li><p>The deterministic part of the utility is given by <span class="math inline">\(V_{j,k} = \mathbf{u}_j&#39;\boldsymbol\alpha + \mathbf{v}_{j,k}&#39;\boldsymbol\beta_j\)</span>, where <span class="math inline">\(\boldsymbol\alpha\)</span> is common to all nests and the <span class="math inline">\(\boldsymbol\beta_j\)</span>’s are nest-specific.</p></li>
 <li><p>The disturbances <span class="math inline">\(\boldsymbol\varepsilon\)</span> follow the Generalized Extreme Value (GEV) distribution (see Def. <a href="append.html#def:GEVdistri">8.15</a>).</p></li>
 </ol>
-<p>The following figure displays simulations of pairs <span class="math inline">\((\varepsilon_1,\varepsilon_2)\)</span> drawn from GEV distributions for different values of <span class="math inline">\(\rho\)</span>. The simulation approach is based on <a href="http://www.caee.utexas.edu/prof/bhat/ABSTRACTS/Supp_material.pdf">Bhat</a>. The code used to produce this chart is provided in Appendix <a href="append.html#App:GEV">8.5.1</a>.</p>
-<div class="figure" style="text-align: left-aligned">
-<span style="display:block;" id="fig:GEV"></span>
-<img src="images/Figure_GEV.png" alt="GEV simulations." width="95%"><p class="caption">
+<p>The following figure displays simulations of pairs <span class="math inline">\((\varepsilon_1,\varepsilon_2)\)</span> drawn from GEV distributions for different values of <span class="math inline">\(\rho\)</span>. The simulation approach is based on <a href="http://www.caee.utexas.edu/prof/bhat/ABSTRACTS/Supp_material.pdf">Bhat</a>. The code used to produce this chart is provided in Appendix <a href="append.html#App:GEV">8.7.1</a>.</p>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:GEV"></span>
+<img src="images/Figure_GEV.png" alt="GEV simulations." width="95%" />
+<p class="caption">
 Figure 5.2: GEV simulations.
 </p>
 </div>
 <p>Under (i) and (ii), we have:
 <span class="math display" id="eq:Nested">\[\begin{eqnarray}
-\mathbb{P}[(y_1,y_2) = (j,k)|\mathbf{x}] &amp;=&amp; \underbrace{\frac{\exp(\mathbf{u}_j'\boldsymbol\alpha + \rho_j I_j)}{\sum_{m=1}^J \exp(\mathbf{u}_m'\boldsymbol\alpha + \rho_m I_m)}}_{= \mathbb{P}[y_1 = j|\mathbf{x}]} \times \nonumber\\
-&amp;&amp; \underbrace{\frac{\exp(\mathbf{v}_{j,k}'\boldsymbol\beta_j/\rho_j)}{\sum_{l=1}^{K_j} \exp(\mathbf{v}_{j,l}'\boldsymbol\beta_j/\rho_j)}}_{= \mathbb{P}[y_2 = k|y_1=j,\mathbf{x}]}, \tag{5.10}
+\mathbb{P}[(y_1,y_2) = (j,k)|\mathbf{x}] &amp;=&amp; \underbrace{\frac{\exp(\mathbf{u}_j&#39;\boldsymbol\alpha + \rho_j I_j)}{\sum_{m=1}^J \exp(\mathbf{u}_m&#39;\boldsymbol\alpha + \rho_m I_m)}}_{= \mathbb{P}[y_1 = j|\mathbf{x}]} \times \nonumber\\
+&amp;&amp; \underbrace{\frac{\exp(\mathbf{v}_{j,k}&#39;\boldsymbol\beta_j/\rho_j)}{\sum_{l=1}^{K_j} \exp(\mathbf{v}_{j,l}&#39;\boldsymbol\beta_j/\rho_j)}}_{= \mathbb{P}[y_2 = k|y_1=j,\mathbf{x}]}, \tag{5.12}
 \end{eqnarray}\]</span>
 where <span class="math inline">\(I_j\)</span>’s are called inclusive values (or log sums), given by:
 <span class="math display">\[
-I_j = \log \left( \sum_{l=1}^{K_j} \exp(\mathbf{v}_{j,l}'\boldsymbol\beta_j/\rho_j)\right).
+I_j = \log \left( \sum_{l=1}^{K_j} \exp(\mathbf{v}_{j,l}&#39;\boldsymbol\beta_j/\rho_j)\right).
 \]</span></p>
 <p>Some remarks are in order:</p>
+<p>For the standard random-utility nested-logit specification, the dissimilarity parameters satisfy <span class="math inline">\(0&lt;\rho_j\leq1\)</span>. Estimates outside this range require reconsidering that interpretation and the nesting structure.</p>
 <ol style="list-style-type: lower-alpha">
 <li>It can be shown that <span class="math inline">\(\rho_j = \sqrt{1 - \mathbb{C}or(\varepsilon_{j,k},\varepsilon_{j,l})}\)</span>, for <span class="math inline">\(k \ne l\)</span>.</li>
-<li>
-<span class="math inline">\(\rho_j=1\)</span> implies that <span class="math inline">\(\varepsilon_{j,k}\)</span> and <span class="math inline">\(\varepsilon_{j,l}\)</span> are uncorrelated (we are then back to the multinomial logit case).</li>
+<li><span class="math inline">\(\rho_j=1\)</span> implies that <span class="math inline">\(\varepsilon_{j,k}\)</span> and <span class="math inline">\(\varepsilon_{j,l}\)</span> are uncorrelated (we are then back to the multinomial logit case).</li>
 <li>When <span class="math inline">\(J=1\)</span>:
 <span class="math display">\[
-F([\varepsilon_1,\dots,\varepsilon_K]',\rho) = \exp\left(-\left(\sum_{k=1}^{K} \exp(-\varepsilon_k/\rho)\right)^{\rho}\right).
-\]</span>
-</li>
+F([\varepsilon_1,\dots,\varepsilon_K]&#39;,\rho) = \exp\left(-\left(\sum_{k=1}^{K} \exp(-\varepsilon_k/\rho)\right)^{\rho}\right).
+\]</span></li>
 <li>We have:
 <span class="math display">\[\begin{eqnarray*}
 I_j = \mathbb{E}(\max_k(U_{j,k})) &amp;=&amp; \mathbb{E}(\max_k(V_{j,k} + \varepsilon_{j,k})),
@@ -471,125 +1086,483 @@ The inclusive values can therefore be seen as measures of the relative attractiv
 <p>Note that if the common component is reduced to zero (i.e. <span class="math inline">\(\rho_i=1\)</span>), the model boils down to the multinomial logit model with no covariance of error terms among the alternatives.</p>
 <p>Contrary to the general multinomial model, nested logits can solve the Red-Blue problem described in Section <a href="multiple-choice-models.html#MNL">5.2</a> (see Example <a href="multiple-choice-models.html#exm:redbluebus">5.3</a>). Assume you have estimated a model specifying <span class="math inline">\(U_{1} = V_{1} + \varepsilon_{1}\)</span> (car choice) and <span class="math inline">\(U_{2} = V_{2} + \varepsilon_{2}\)</span> (red bus choice). You can then assume that the blue-bus utility is of the form <span class="math inline">\(U_{3} = V_{2} + \varepsilon_{3}\)</span> where <span class="math inline">\(\varepsilon_{3}\)</span> is perfectly correlated to <span class="math inline">\(\varepsilon_{2}\)</span>. This is done by redefining the set of choices as follows:
 <span class="math display">\[\begin{eqnarray*}
-j=1 &amp;\Leftrightarrow&amp; (j'=1,k=1) \\
-j=2 &amp;\Leftrightarrow&amp; (j'=2,k=1) \\
-j=3 &amp;\Leftrightarrow&amp; (j'=2,k=2),
+j=1 &amp;\Leftrightarrow&amp; (j&#39;=1,k=1) \\
+j=2 &amp;\Leftrightarrow&amp; (j&#39;=2,k=1) \\
+j=3 &amp;\Leftrightarrow&amp; (j&#39;=2,k=2),
 \end{eqnarray*}\]</span>
 and by setting <span class="math inline">\(\rho_2 \rightarrow 0\)</span>.</p>
-<p>IIA holds within a nest, but not when considering alternatives in different nests. Indeed, using Eq. <a href="multiple-choice-models.html#eq:Nested">(5.10)</a>:
+<p>IIA holds within a nest, but not when considering alternatives in different nests. Indeed, using Eq. <a href="multiple-choice-models.html#eq:Nested">(5.12)</a>:
 <span class="math display">\[
-\frac{\mathbb{P}[y_1=j,y_2=k_A|\mathbf{x}] }{\mathbb{P}[y_1=j,y_2=k_B|\mathbf{x}]} = \frac{\exp(\mathbf{v}_{j,k_A}'\boldsymbol\beta_j/\rho_j)}{\exp(\mathbf{v}_{j,k_B}'\boldsymbol\beta_j/\rho_j)},
+\frac{\mathbb{P}[y_1=j,y_2=k_A|\mathbf{x}] }{\mathbb{P}[y_1=j,y_2=k_B|\mathbf{x}]} = \frac{\exp(\mathbf{v}_{j,k_A}&#39;\boldsymbol\beta_j/\rho_j)}{\exp(\mathbf{v}_{j,k_B}&#39;\boldsymbol\beta_j/\rho_j)},
 \]</span>
 i.e. we have IIA in nest <span class="math inline">\(j\)</span>.</p>
 <p>By contrast:
 <span class="math display">\[\begin{eqnarray*}
-\frac{\mathbb{P}[y_1=j_A,y_2=k_A|\mathbf{x}] }{\mathbb{P}[y_1=j_B,y_2=k_B|\mathbf{x}]} &amp;=&amp; \frac{\exp(\mathbf{u}_{j_A}'\boldsymbol\alpha + \rho_{j_A} I_{j_A})\exp(\mathbf{v}_{{j_A},{k_A}}'\boldsymbol\beta_{j_A}/\rho_{j_A})}{\exp(\mathbf{u}_{j_B}'\boldsymbol\alpha + \rho_{j_B} I_{j_B})\exp(\mathbf{v}_{{j_B},{k_B}}'\boldsymbol\beta_{j_B}/\rho_{j_B})}\times\\
-&amp;&amp; \frac{\sum_{l=1}^{K_{j_B}} \exp(\mathbf{v}_{{j_B},l}'\boldsymbol\beta_{j_B}/\rho_{j_B})}{\sum_{l=1}^{K_{j_A}} \exp(\mathbf{v}_{{j_A},l}'\boldsymbol\beta_{J_A}/\rho_{j_A})},
+\frac{\mathbb{P}[y_1=j_A,y_2=k_A|\mathbf{x}] }{\mathbb{P}[y_1=j_B,y_2=k_B|\mathbf{x}]} &amp;=&amp; \frac{\exp(\mathbf{u}_{j_A}&#39;\boldsymbol\alpha + \rho_{j_A} I_{j_A})\exp(\mathbf{v}_{{j_A},{k_A}}&#39;\boldsymbol\beta_{j_A}/\rho_{j_A})}{\exp(\mathbf{u}_{j_B}&#39;\boldsymbol\alpha + \rho_{j_B} I_{j_B})\exp(\mathbf{v}_{{j_B},{k_B}}&#39;\boldsymbol\beta_{j_B}/\rho_{j_B})}\times\\
+&amp;&amp; \frac{\sum_{l=1}^{K_{j_B}} \exp(\mathbf{v}_{{j_B},l}&#39;\boldsymbol\beta_{j_B}/\rho_{j_B})}{\sum_{l=1}^{K_{j_A}} \exp(\mathbf{v}_{{j_A},l}&#39;\boldsymbol\beta_{j_A}/\rho_{j_A})},
 \end{eqnarray*}\]</span>
 which depends on the expected utilities of all alternatives in nest <span class="math inline">\(j_A\)</span> and <span class="math inline">\(j_B\)</span>. So the IIA does not hold.</p>
 <div class="example">
-<p><span id="exm:nestedTravel" class="example"><strong>Example 5.4  (Travel-mode dataset) </strong></span>Let us illustrate nested logits on the travel-mode dataset used, e.g., by <span class="citation">Hensher and Greene (<a href="references.html#ref-Hensher_Greene_2002">2002</a>)</span> (see also <span class="citation">Heiss (<a href="references.html#ref-Heiss_2002">2002</a>)</span>).</p>
-<div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://cran.r-project.org/package=mlogit">mlogit</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">stargazer</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"TravelMode"</span>, package <span class="op">=</span> <span class="st">"AER"</span><span class="op">)</span></span>
-<span><span class="va">Prepared.TravelMode</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit-deprecated.html">mlogit.data</a></span><span class="op">(</span><span class="va">TravelMode</span>,chid.var <span class="op">=</span> <span class="st">"individual"</span>,</span>
-<span>                                   alt.var <span class="op">=</span> <span class="st">"mode"</span>,choice <span class="op">=</span> <span class="st">"choice"</span>,</span>
-<span>                                   shape <span class="op">=</span> <span class="st">"long"</span><span class="op">)</span></span>
-<span><span class="co"># Fit a multinomial model:</span></span>
-<span><span class="va">hl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">choice</span> <span class="op">~</span> <span class="va">wait</span> <span class="op">+</span> <span class="va">travel</span> <span class="op">+</span> <span class="va">vcost</span>, <span class="va">Prepared.TravelMode</span>,</span>
-<span>             method <span class="op">=</span> <span class="st">"bfgs"</span>, heterosc <span class="op">=</span> <span class="cn">TRUE</span>, tol <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">## Fit a nested logit model:</span></span>
-<span><span class="va">TravelMode</span><span class="op">$</span><span class="va">avincome</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">TravelMode</span>, <span class="va">income</span> <span class="op">*</span> <span class="op">(</span><span class="va">mode</span> <span class="op">==</span> <span class="st">"air"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">TravelMode</span><span class="op">$</span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">TravelMode</span>, <span class="va">travel</span> <span class="op">+</span> <span class="va">wait</span><span class="op">)</span><span class="op">/</span><span class="fl">60</span></span>
-<span><span class="va">TravelMode</span><span class="op">$</span><span class="va">timeair</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">TravelMode</span>, <span class="va">time</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">mode</span> <span class="op">==</span> <span class="st">"air"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">TravelMode</span><span class="op">$</span><span class="va">income</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">TravelMode</span>, <span class="va">income</span> <span class="op">/</span> <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co"># Hensher and Greene (2002), table 1 p.8-9 model 5</span></span>
-<span><span class="va">TravelMode</span><span class="op">$</span><span class="va">incomeother</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">TravelMode</span>,</span>
-<span>                               <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">mode</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">'air'</span>, <span class="st">'car'</span><span class="op">)</span>, <span class="va">income</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">nl1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">choice</span> <span class="op">~</span> <span class="va">gcost</span> <span class="op">+</span> <span class="va">wait</span> <span class="op">+</span> <span class="va">incomeother</span>, <span class="va">TravelMode</span>,</span>
-<span>              shape<span class="op">=</span><span class="st">'long'</span>, <span class="co"># Indicates how the dataset is organized</span></span>
-<span>              alt.var<span class="op">=</span><span class="st">'mode'</span>, <span class="co"># variable that defines the alternative choices.</span></span>
-<span>              nests<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>public<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">'train'</span>, <span class="st">'bus'</span><span class="op">)</span>,</span>
-<span>                         car<span class="op">=</span><span class="st">'car'</span>,air<span class="op">=</span><span class="st">'air'</span><span class="op">)</span>, <span class="co"># defines the "limbs".</span></span>
-<span>              un.nest.el <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">nl2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mlogit/man/mlogit.html">mlogit</a></span><span class="op">(</span><span class="va">choice</span> <span class="op">~</span> <span class="va">gcost</span> <span class="op">+</span> <span class="va">wait</span> <span class="op">+</span> <span class="va">time</span>, <span class="va">TravelMode</span>,</span>
-<span>              shape<span class="op">=</span><span class="st">'long'</span>, <span class="co"># Inidcates how the dataset is organized</span></span>
-<span>              alt.var<span class="op">=</span><span class="st">'mode'</span>, <span class="co"># variable that defines the alternative choices.</span></span>
-<span>              nests<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>public<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">'train'</span>, <span class="st">'bus'</span><span class="op">)</span>,</span>
-<span>                         car<span class="op">=</span><span class="st">'car'</span>,air<span class="op">=</span><span class="st">'air'</span><span class="op">)</span>, <span class="co"># defines the "limbs".</span></span>
-<span>              un.nest.el <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/stargazer/man/stargazer.html">stargazer</a></span><span class="op">(</span><span class="va">nl1</span>,<span class="va">nl2</span>,type<span class="op">=</span><span class="st">"text"</span>,no.space <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## 
-## ==============================================
-##                       Dependent variable:     
-##                   ----------------------------
-##                              choice           
-##                        (1)            (2)     
-## ----------------------------------------------
-## (Intercept):train     -0.211        -0.284    
-##                      (0.562)        (0.551)   
-## (Intercept):bus       -0.824        -0.712    
-##                      (0.708)        (0.690)   
-## (Intercept):car     -5.237***      -3.845***  
-##                      (0.785)        (0.844)   
-## gcost               -0.013***       -0.004    
-##                      (0.004)        (0.006)   
-## wait                -0.088***      -0.089***  
-##                      (0.011)        (0.011)   
-## incomeother          0.430***                 
-##                      (0.113)                  
-## time                               -0.202***  
-##                                     (0.060)   
-## iv                   0.835***      0.877***   
-##                      (0.192)        (0.198)   
-## ----------------------------------------------
-## Observations           210            210     
-## R2                    0.328          0.313    
-## Log Likelihood       -190.779      -194.841   
-## LR Test (df = 7)    185.959***    177.836***  
-## ==============================================
-## Note:              *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</code></pre>
+<p><span id="exm:nestedTravel" class="example"><strong>Example 5.4  (Travel-mode dataset) </strong></span>Let us illustrate nested logits on the travel-mode dataset used, e.g., by <span class="citation">Hensher and Greene (<a href="#ref-Hensher_Greene_2002">2002</a>)</span> (see also <span class="citation">Heiss (<a href="#ref-Heiss_2002">2002</a>)</span>).</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="multiple-choice-models.html#cb75-1" tabindex="-1"></a><span class="fu">library</span>(mlogit)</span>
+<span id="cb75-2"><a href="multiple-choice-models.html#cb75-2" tabindex="-1"></a><span class="fu">library</span>(stargazer)</span>
+<span id="cb75-3"><a href="multiple-choice-models.html#cb75-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;TravelMode&quot;</span>, <span class="at">package =</span> <span class="st">&quot;AER&quot;</span>)</span>
+<span id="cb75-4"><a href="multiple-choice-models.html#cb75-4" tabindex="-1"></a>Prepared.TravelMode <span class="ot">&lt;-</span> <span class="fu">mlogit.data</span>(TravelMode,<span class="at">chid.var =</span> <span class="st">&quot;individual&quot;</span>,</span>
+<span id="cb75-5"><a href="multiple-choice-models.html#cb75-5" tabindex="-1"></a>                                   <span class="at">alt.var =</span> <span class="st">&quot;mode&quot;</span>,<span class="at">choice =</span> <span class="st">&quot;choice&quot;</span>,</span>
+<span id="cb75-6"><a href="multiple-choice-models.html#cb75-6" tabindex="-1"></a>                                   <span class="at">shape =</span> <span class="st">&quot;long&quot;</span>)</span>
+<span id="cb75-7"><a href="multiple-choice-models.html#cb75-7" tabindex="-1"></a><span class="co"># Fit a multinomial model:</span></span>
+<span id="cb75-8"><a href="multiple-choice-models.html#cb75-8" tabindex="-1"></a>hl <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(choice <span class="sc">~</span> wait <span class="sc">+</span> travel <span class="sc">+</span> vcost, Prepared.TravelMode,</span>
+<span id="cb75-9"><a href="multiple-choice-models.html#cb75-9" tabindex="-1"></a>             <span class="at">method =</span> <span class="st">&quot;bfgs&quot;</span>, <span class="at">heterosc =</span> <span class="cn">TRUE</span>, <span class="at">tol =</span> <span class="dv">10</span>)</span>
+<span id="cb75-10"><a href="multiple-choice-models.html#cb75-10" tabindex="-1"></a><span class="do">## Fit a nested logit model:</span></span>
+<span id="cb75-11"><a href="multiple-choice-models.html#cb75-11" tabindex="-1"></a>TravelMode<span class="sc">$</span>avincome <span class="ot">&lt;-</span> <span class="fu">with</span>(TravelMode, income <span class="sc">*</span> (mode <span class="sc">==</span> <span class="st">&quot;air&quot;</span>))</span>
+<span id="cb75-12"><a href="multiple-choice-models.html#cb75-12" tabindex="-1"></a>TravelMode<span class="sc">$</span>time <span class="ot">&lt;-</span> <span class="fu">with</span>(TravelMode, travel <span class="sc">+</span> wait)<span class="sc">/</span><span class="dv">60</span></span>
+<span id="cb75-13"><a href="multiple-choice-models.html#cb75-13" tabindex="-1"></a>TravelMode<span class="sc">$</span>timeair <span class="ot">&lt;-</span> <span class="fu">with</span>(TravelMode, time <span class="sc">*</span> <span class="fu">I</span>(mode <span class="sc">==</span> <span class="st">&quot;air&quot;</span>))</span>
+<span id="cb75-14"><a href="multiple-choice-models.html#cb75-14" tabindex="-1"></a>TravelMode<span class="sc">$</span>income <span class="ot">&lt;-</span> <span class="fu">with</span>(TravelMode, income <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb75-15"><a href="multiple-choice-models.html#cb75-15" tabindex="-1"></a><span class="co"># Hensher and Greene (2002), table 1 p.8-9 model 5</span></span>
+<span id="cb75-16"><a href="multiple-choice-models.html#cb75-16" tabindex="-1"></a>TravelMode<span class="sc">$</span>incomeother <span class="ot">&lt;-</span> <span class="fu">with</span>(TravelMode,</span>
+<span id="cb75-17"><a href="multiple-choice-models.html#cb75-17" tabindex="-1"></a>                               <span class="fu">ifelse</span>(mode <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&#39;air&#39;</span>, <span class="st">&#39;car&#39;</span>), income, <span class="dv">0</span>))</span>
+<span id="cb75-18"><a href="multiple-choice-models.html#cb75-18" tabindex="-1"></a>nl1 <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(choice <span class="sc">~</span> gcost <span class="sc">+</span> wait <span class="sc">+</span> incomeother, TravelMode,</span>
+<span id="cb75-19"><a href="multiple-choice-models.html#cb75-19" tabindex="-1"></a>              <span class="at">shape=</span><span class="st">&#39;long&#39;</span>, <span class="co"># Indicates how the dataset is organized</span></span>
+<span id="cb75-20"><a href="multiple-choice-models.html#cb75-20" tabindex="-1"></a>              <span class="at">alt.var=</span><span class="st">&#39;mode&#39;</span>, <span class="co"># variable that defines the alternative choices.</span></span>
+<span id="cb75-21"><a href="multiple-choice-models.html#cb75-21" tabindex="-1"></a>              <span class="at">nests=</span><span class="fu">list</span>(<span class="at">public=</span><span class="fu">c</span>(<span class="st">&#39;train&#39;</span>, <span class="st">&#39;bus&#39;</span>),</span>
+<span id="cb75-22"><a href="multiple-choice-models.html#cb75-22" tabindex="-1"></a>                         <span class="at">car=</span><span class="st">&#39;car&#39;</span>,<span class="at">air=</span><span class="st">&#39;air&#39;</span>), <span class="co"># defines the &quot;limbs&quot;.</span></span>
+<span id="cb75-23"><a href="multiple-choice-models.html#cb75-23" tabindex="-1"></a>              <span class="at">un.nest.el =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb75-24"><a href="multiple-choice-models.html#cb75-24" tabindex="-1"></a>nl2 <span class="ot">&lt;-</span> <span class="fu">mlogit</span>(choice <span class="sc">~</span> gcost <span class="sc">+</span> wait <span class="sc">+</span> time, TravelMode,</span>
+<span id="cb75-25"><a href="multiple-choice-models.html#cb75-25" tabindex="-1"></a>              <span class="at">shape=</span><span class="st">&#39;long&#39;</span>, <span class="co"># Inidcates how the dataset is organized</span></span>
+<span id="cb75-26"><a href="multiple-choice-models.html#cb75-26" tabindex="-1"></a>              <span class="at">alt.var=</span><span class="st">&#39;mode&#39;</span>, <span class="co"># variable that defines the alternative choices.</span></span>
+<span id="cb75-27"><a href="multiple-choice-models.html#cb75-27" tabindex="-1"></a>              <span class="at">nests=</span><span class="fu">list</span>(<span class="at">public=</span><span class="fu">c</span>(<span class="st">&#39;train&#39;</span>, <span class="st">&#39;bus&#39;</span>),</span>
+<span id="cb75-28"><a href="multiple-choice-models.html#cb75-28" tabindex="-1"></a>                         <span class="at">car=</span><span class="st">&#39;car&#39;</span>,<span class="at">air=</span><span class="st">&#39;air&#39;</span>), <span class="co"># defines the &quot;limbs&quot;.</span></span>
+<span id="cb75-29"><a href="multiple-choice-models.html#cb75-29" tabindex="-1"></a>              <span class="at">un.nest.el =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb75-30"><a href="multiple-choice-models.html#cb75-30" tabindex="-1"></a><span class="fu">model_table</span>(nl1,nl2,<span class="at">no.space =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="2">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="2">
+choice
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+(Intercept):train
+</td>
+<td>
+-0.211
+</td>
+<td>
+-0.284
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.562)
+</td>
+<td>
+(0.551)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+(Intercept):bus
+</td>
+<td>
+-0.824
+</td>
+<td>
+-0.712
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.708)
+</td>
+<td>
+(0.690)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+(Intercept):car
+</td>
+<td>
+-5.237<sup>***</sup>
+</td>
+<td>
+-3.845<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.785)
+</td>
+<td>
+(0.844)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+gcost
+</td>
+<td>
+-0.013<sup>***</sup>
+</td>
+<td>
+-0.004
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.004)
+</td>
+<td>
+(0.006)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+wait
+</td>
+<td>
+-0.088<sup>***</sup>
+</td>
+<td>
+-0.089<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.011)
+</td>
+<td>
+(0.011)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+incomeother
+</td>
+<td>
+0.430<sup>***</sup>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.113)
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+time
+</td>
+<td>
+</td>
+<td>
+-0.202<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+(0.060)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+iv
+</td>
+<td>
+0.835<sup>***</sup>
+</td>
+<td>
+0.877<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.192)
+</td>
+<td>
+(0.198)
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+210
+</td>
+<td>
+210
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+R<sup>2</sup>
+</td>
+<td>
+0.328
+</td>
+<td>
+0.313
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+-190.779
+</td>
+<td>
+-194.841
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+LR Test (df = 7)
+</td>
+<td>
+185.959<sup>***</sup>
+</td>
+<td>
+177.836<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="2" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="recapbox">
+<p><strong>Chapter recap.</strong> Ordered models exploit a meaningful ranking. Multinomial logit uses relative utilities and a reference alternative. Nested models change substitution patterns subject to parameter restrictions.</p>
+</div>
+</div>
+<div id="multiple-exercises" class="section level2 hasAnchor" number="5.4">
+<h2><span class="header-section-number">5.4</span> Exercises<a href="multiple-choice-models.html#multiple-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-multiple-2022-q3" class="exercise"><strong>Exercise 5.1  (Multinomial logit probabilities) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="multiple-choice-models.html#MNL">5.2</a>.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>We consider a situation where the endogenous variable <span class="math inline">\(y_i\)</span> can take <span class="math inline">\(J\)</span> different values: <span class="math inline">\(1,2\dots,\)</span> or <span class="math inline">\(J\)</span>. The probabilities <span class="math inline">\(\mathbb{P}(y_i=j|**x**_i)\)</span> are given by <span class="math inline">\(g_j(**x**_i;\theta)\)</span>, with:</p>
+<p><span class="math display">\[
+g_j(**x**_i;\theta_j)=\frac{\exp(\theta_j&#39;**x**_i)}{\sum_{k=1}^J \exp(\theta_k&#39;**x**_i)}.
+\]</span></p>
+<p>Normalize one alternative-specific parameter vector to zero to identify the multinomial logit when applicable.</p>
+<ol style="list-style-type: decimal">
+<li><p>We have that <span class="math inline">\(\sum_{j=1}^J g_j(**x**_i;\theta_j)=1\)</span> for any <span class="math inline">\(**x**_i\)</span>.</p></li>
+<li><p>This model is called multinomial probit</p></li>
+<li><p>The ratio <span class="math inline">\(\mathbb{P}(y_i=j|**x**_i)/\mathbb{P}(y_i=k|**x**_i)\)</span> does not depend on <span class="math inline">\(\theta_p\)</span> (with <span class="math inline">\(p \ne j\)</span> and <span class="math inline">\(p \ne k\)</span>).</p></li>
+<li><p>The model mechanically implies that <span class="math inline">\(\mathbb{P}(y_i=j|**x**_i) &lt; \mathbb{P}(y_i=j+1|**x**_i)\)</span>.</p></li>
+<li><p>The specification of the <span class="math inline">\(g_j\)</span> functions can be obtained in a context where agent <span class="math inline">\(i\)</span> selects <span class="math inline">\(j\)</span> to get the highest utility <span class="math inline">\(U_{i,j}\)</span> among <span class="math inline">\(\{U_{i,1},\dots,U_{i,J}\}\)</span>, with
+<span class="math display">\[
+U_{i,j} = V_{i,j} + \varepsilon_{i,j},
+\]</span>
+where <span class="math inline">\(V_{i,j} = \theta_j&#39;**x**_i\)</span> and the <span class="math inline">\(\varepsilon_{i,j}\)</span> are independently drawn from Gumbel distributions.</p></li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-multiple-2025-q-ordered" class="exercise"><strong>Exercise 5.2  (Thresholds and ordered outcomes) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="multiple-choice-models.html#ordered-case">5.1</a>.</p>
+<p>Assume ordered thresholds, unit latent error variance, and no free latent intercept. Interpret job choice below as a choice between unranked occupations.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>We consider an ordered-probit model where, for <span class="math inline">\(j = 1,\dots,J\)</span>:
+<span class="math display">\[
+\mathbb{P}(y_{i}=j|\mathbf{x}_{i}) = \mathbb{P}(\alpha_{j-1}&lt;y_i^*&lt;\alpha_j),
+\]</span>
+with
+<span class="math display">\[
+y_i^* = \boldsymbol\theta&#39;\mathbf{x}_{i} + \varepsilon_i,\quad \varepsilon_i\sim i.i.d.\;\mathcal{N}(0,1).
+\]</span>
+and with <span class="math inline">\(\alpha_0 \rightarrow - \infty\)</span>, and <span class="math inline">\(\alpha_J \rightarrow + \infty\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li><p>We can estimate the model parameters (the entries of <span class="math inline">\(\boldsymbol\theta\)</span> and the <span class="math inline">\(\alpha_j\)</span>’s) by Maximum Likelihood Estimation (MLE).</p></li>
+<li><p>Everything else equal, an increase in <span class="math inline">\(y_i^*\)</span> results in a strict increase in the <span class="math inline">\(J\)</span> probabilities <span class="math inline">\(\mathbb{P}(y_{i}=j|\mathbf{x}_{i})\)</span> (i.e., for <span class="math inline">\(j = 1,\dots,J\)</span>).</p></li>
+<li><p>It is relevant to use this framework to model job choice.</p></li>
+<li><p>This model is valid only if <span class="math inline">\(J&gt;3\)</span>.</p></li>
+<li><p>We have <span class="math inline">\(\mathbb{P}(y_{i}=j|\mathbf{x}_{i})=\Phi(\alpha_j - \boldsymbol\theta&#39;\mathbf{x}_{i}) - \Phi(\alpha_{j-1}-\boldsymbol\theta&#39;\mathbf{x}_{i})\)</span>, where <span class="math inline">\(\Phi\)</span> is the cumulative distribution function (CDF) of <span class="math inline">\(\mathcal{N}(0,1)\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-multiple-2026-q-orderedprobit" class="exercise"><strong>Exercise 5.3  (Ordered probit probabilities) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="multiple-choice-models.html#ordered-case">5.1</a>.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>We consider an ordered probit model with four outcomes, <span class="math inline">\(y_i \in \{1,2,3,4\}\)</span>:
+<span class="math display">\[
+\mathbb{P}(y_i=j|\mathbf{x}_i)=\mathbb{P}(\alpha_{j-1}&lt;y_i^*&lt;\alpha_j),
+\]</span>
+where
+<span class="math display">\[
+y_i^*=\boldsymbol\beta&#39;\mathbf{x}_i+\varepsilon_i, \qquad \varepsilon_i\sim i.i.d.\;\mathcal{N}(0,1),
+\]</span>
+with <span class="math inline">\(\alpha_0=-\infty\)</span> and <span class="math inline">\(\alpha_4=+\infty\)</span>. Normalize the latent intercept to zero, since the thresholds are freely estimated. Consider changes in nonconstant regressors.</p>
+<ol style="list-style-type: decimal">
+<li><p>We necessarily have <span class="math inline">\(y_i = y_i^*\)</span> when <span class="math inline">\(y_i^*&gt;0\)</span>.</p></li>
+<li><p>If <span class="math inline">\(\beta_k&gt;0\)</span>, then an increase in <span class="math inline">\(x_{i,k}\)</span> decreases <span class="math inline">\(\mathbb{P}(y_i\le j|\mathbf{x}_i)\)</span> for every <span class="math inline">\(j \in \{1,2,3\}\)</span>.</p></li>
+<li><p>If <span class="math inline">\(\beta_k&gt;0\)</span>, then an increase in <span class="math inline">\(x_{i,k}\)</span> necessarily decreases <span class="math inline">\(\mathbb{P}(y_i=4|\mathbf{x}_i)\)</span>.</p></li>
+<li><p>This model is naturally suited to study transportation mode choice among car, train, bus, and bicycle when these alternatives have no natural ranking.</p></li>
+<li><p>The thresholds must satisfy <span class="math inline">\(\alpha_1&lt;\alpha_2&lt;\alpha_3\)</span>.</p></li>
+</ol>
+</div>
 </div>
 
 </div>
 </div>
-
-  <div class="chapter-nav">
-<div class="prev"><a href="binary-choice-models.html"><span class="header-section-number">4</span> Binary-choice models</a></div>
-<div class="next"><a href="tobit-and-sample-selection-models.html"><span class="header-section-number">6</span> Tobit and sample-selection models</a></div>
-</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
-    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
-      <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#multiple-choice-models"><span class="header-section-number">5</span> Multiple Choice Models</a></li>
-<li><a class="nav-link" href="#ordered-case"><span class="header-section-number">5.1</span> Ordered case</a></li>
-<li><a class="nav-link" href="#MNL"><span class="header-section-number">5.2</span> General multinomial logit model</a></li>
-<li><a class="nav-link" href="#nested-logits"><span class="header-section-number">5.3</span> Nested logits</a></li>
-</ul>
-
-      <div class="book-extra">
-        <ul class="list-unstyled">
-          
-        </ul>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Cameron_Trivedi_2005" class="csl-entry">
+Cameron, A. Colin, and Pravin K. Trivedi. 2005. <em>Microeconometrics: Methods and Applications</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511751967">https://doi.org/10.1017/CBO9780511751967</a>.
 </div>
-    </nav>
+<div id="ref-Heiss_2002" class="csl-entry">
+Heiss, F. 2002. <span>“Structural Choice Analysis with Nested Logit Models.”</span> <em>Stata Journal</em> 2 (3): 227–252(26). <a href="https://www.stata-journal.com/article.html?article=st0017">https://www.stata-journal.com/article.html?article=st0017</a>.
 </div>
-
+<div id="ref-Hensher_Greene_2002" class="csl-entry">
+Hensher, David, and William Greene. 2002. <span>“Specification and Estimation of the Nested Logit Model: Alternative Normalisations.”</span> <em>Transportation Research Part B: Methodological</em> 36 (1): 1–17. <a href="https://doi.org/10.1016/S0191-2615(00)00035-7">https://doi.org/10.1016/S0191-2615(00)00035-7</a>.
 </div>
-</div> <!-- .container -->
+</div>
+<div class="footnotes">
+<hr />
+<ol start="9">
+<li id="fn9"><p>The labelling “CL” and “MNL” —used in the literature— are relatively <em>ad hoc</em> (see 15.4.1 in <span class="citation">Cameron and Trivedi (<a href="#ref-Cameron_Trivedi_2005">2005</a>)</span>).<a href="multiple-choice-models.html#fnref9" class="footnote-back">↩︎</a></p></li>
+<li id="fn10"><p>The Euler constant <span class="math inline">\(\gamma\)</span> satisfies <span class="math inline">\(\gamma = \lim_{n\rightarrow \infty} \left(- \ln(n) + \sum_{k=1}^n \frac{1}{k}\right)\)</span>.<a href="multiple-choice-models.html#fnref10" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
 
-<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-
-  <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Micro-Econometrics</strong>" was written by Jean-Paul Renne. It was last built on 2025-02-21.</p>
+          </div>
+        </div>
+      </div>
+<a href="binary-choice-models.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="tobit-selection.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
   </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/jrenne/MicroEc_bookdown/edit/main/05-MultipleChoice.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["MicroEc.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
 
-  <div class="col-12 col-md-6 mt-3">
-    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
-  </div>
-
-</div></div>
-</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
   (function () {
     var script = document.createElement("script");
     script.type = "text/javascript";
@@ -601,22 +1574,7 @@ which depends on the expected utilities of all alternatives in nest <span class=
     script.src = src;
     document.getElementsByTagName("head")[0].appendChild(script);
   })();
-</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
-for (let popover of popovers) {
-  const div = document.createElement('div');
-  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
-  div.innerHTML = popover.getAttribute('data-content');
-
-  var has_math = div.querySelector("span.math");
-  if (has_math) {
-    document.body.appendChild(div);
-    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
-    MathJax.Hub.Queue(function() {
-      popover.setAttribute('data-content', div.innerHTML);
-      document.body.removeChild(div);
-    })
-  }
-}
 </script>
 </body>
+
 </html>

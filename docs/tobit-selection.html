@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 6 Tobit and sample-selection models | Micro-Econometrics</title>
+  <meta name="description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 6 Tobit and sample-selection models | Micro-Econometrics" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  <meta name="github-repo" content="jrenne/MicroEc_bookdown" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 6 Tobit and sample-selection models | Micro-Econometrics" />
+  
+  <meta name="twitter:description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  
+
+<meta name="author" content="Jean-Paul Renne" />
+
+
+<meta name="date" content="2026-11-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="multiple-choice-models.html"/>
+<link rel="next" href="count-data.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/codefolding-lua-1.1/codefolding-lua.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Micro-Econometrics</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="ChapterLS.html"><a href="ChapterLS.html"><i class="fa fa-check"></i><b>1</b> Linear regressions</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="ChapterLS.html"><a href="ChapterLS.html#linearHyp"><i class="fa fa-check"></i><b>1.1</b> Hypotheses</a></li>
+<li class="chapter" data-level="1.2" data-path="ChapterLS.html"><a href="ChapterLS.html#LSquares"><i class="fa fa-check"></i><b>1.2</b> Least-squares estimation</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="ChapterLS.html"><a href="ChapterLS.html#derivation-of-the-ols-formula"><i class="fa fa-check"></i><b>1.2.1</b> Derivation of the OLS formula</a></li>
+<li class="chapter" data-level="1.2.2" data-path="ChapterLS.html"><a href="ChapterLS.html#properties-of-the-ols-estimate-small-sample"><i class="fa fa-check"></i><b>1.2.2</b> Properties of the OLS estimate (small sample)</a></li>
+<li class="chapter" data-level="1.2.3" data-path="ChapterLS.html"><a href="ChapterLS.html#goodness-of-fit"><i class="fa fa-check"></i><b>1.2.3</b> Goodness of fit</a></li>
+<li class="chapter" data-level="1.2.4" data-path="ChapterLS.html"><a href="ChapterLS.html#inference-and-confidence-intervals-in-small-sample"><i class="fa fa-check"></i><b>1.2.4</b> Inference and confidence intervals (in small sample)</a></li>
+<li class="chapter" data-level="1.2.5" data-path="ChapterLS.html"><a href="ChapterLS.html#Ftest"><i class="fa fa-check"></i><b>1.2.5</b> Testing a set of linear restrictions</a></li>
+<li class="chapter" data-level="1.2.6" data-path="ChapterLS.html"><a href="ChapterLS.html#largeSample"><i class="fa fa-check"></i><b>1.2.6</b> Large-sample properties</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="ChapterLS.html"><a href="ChapterLS.html#CommonPitfalls"><i class="fa fa-check"></i><b>1.3</b> Common pitfalls in linear regressions</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="ChapterLS.html"><a href="ChapterLS.html#multicollinearity"><i class="fa fa-check"></i><b>1.3.1</b> Multicollinearity</a></li>
+<li class="chapter" data-level="1.3.2" data-path="ChapterLS.html"><a href="ChapterLS.html#Omitted"><i class="fa fa-check"></i><b>1.3.2</b> Omitted variables</a></li>
+<li class="chapter" data-level="1.3.3" data-path="ChapterLS.html"><a href="ChapterLS.html#irrelevant"><i class="fa fa-check"></i><b>1.3.3</b> Irrelevant variable</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="ChapterLS.html"><a href="ChapterLS.html#regression-prediction-intervals"><i class="fa fa-check"></i><b>1.4</b> Confidence and prediction intervals</a></li>
+<li class="chapter" data-level="1.5" data-path="ChapterLS.html"><a href="ChapterLS.html#IV"><i class="fa fa-check"></i><b>1.5</b> Instrumental Variables</a></li>
+<li class="chapter" data-level="1.6" data-path="ChapterLS.html"><a href="ChapterLS.html#regression-grm"><i class="fa fa-check"></i><b>1.6</b> General Regression Model (GRM) and robust covariance matrices</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="ChapterLS.html"><a href="ChapterLS.html#presentation-of-the-general-regression-model-grm"><i class="fa fa-check"></i><b>1.6.1</b> Presentation of the General Regression Model (GRM)</a></li>
+<li class="chapter" data-level="1.6.2" data-path="ChapterLS.html"><a href="ChapterLS.html#GLS"><i class="fa fa-check"></i><b>1.6.2</b> Generalized Least Squares</a></li>
+<li class="chapter" data-level="1.6.3" data-path="ChapterLS.html"><a href="ChapterLS.html#asymptotic-properties-of-the-ols-estimator-in-the-grm-framework"><i class="fa fa-check"></i><b>1.6.3</b> Asymptotic properties of the OLS estimator in the GRM framework</a></li>
+<li class="chapter" data-level="1.6.4" data-path="ChapterLS.html"><a href="ChapterLS.html#HAC"><i class="fa fa-check"></i><b>1.6.4</b> HAC-robust covariance matrices</a></li>
+<li class="chapter" data-level="1.6.5" data-path="ChapterLS.html"><a href="ChapterLS.html#Clusters"><i class="fa fa-check"></i><b>1.6.5</b> Cluster-robust covariance matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="ChapterLS.html"><a href="ChapterLS.html#shrinkage"><i class="fa fa-check"></i><b>1.7</b> Shrinkage methods</a></li>
+<li class="chapter" data-level="1.8" data-path="ChapterLS.html"><a href="ChapterLS.html#regressions-recap"><i class="fa fa-check"></i><b>1.8</b> Chapter recap</a></li>
+<li class="chapter" data-level="1.9" data-path="ChapterLS.html"><a href="ChapterLS.html#regressions-exercises"><i class="fa fa-check"></i><b>1.9</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="Panel.html"><a href="Panel.html"><i class="fa fa-check"></i><b>2</b> Panel regressions</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="Panel.html"><a href="Panel.html#specification-and-notation"><i class="fa fa-check"></i><b>2.1</b> Specification and notation</a></li>
+<li class="chapter" data-level="2.2" data-path="Panel.html"><a href="Panel.html#panel-cases"><i class="fa fa-check"></i><b>2.2</b> Three standard cases</a></li>
+<li class="chapter" data-level="2.3" data-path="Panel.html"><a href="Panel.html#FixedEffect"><i class="fa fa-check"></i><b>2.3</b> Estimation of fixed-effects models</a></li>
+<li class="chapter" data-level="2.4" data-path="Panel.html"><a href="Panel.html#RandomEffect"><i class="fa fa-check"></i><b>2.4</b> Estimation of random effects models</a></li>
+<li class="chapter" data-level="2.5" data-path="Panel.html"><a href="Panel.html#DynPanel"><i class="fa fa-check"></i><b>2.5</b> Dynamic panel regressions</a></li>
+<li class="chapter" data-level="2.6" data-path="Panel.html"><a href="Panel.html#program-evaluation"><i class="fa fa-check"></i><b>2.6</b> Introduction to program evaluation</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="Panel.html"><a href="Panel.html#presentation-of-the-problem"><i class="fa fa-check"></i><b>2.6.1</b> Presentation of the problem</a></li>
+<li class="chapter" data-level="2.6.2" data-path="Panel.html"><a href="Panel.html#randomized-controlled-trials-rcts"><i class="fa fa-check"></i><b>2.6.2</b> Randomized controlled trials (RCTs)</a></li>
+<li class="chapter" data-level="2.6.3" data-path="Panel.html"><a href="Panel.html#did"><i class="fa fa-check"></i><b>2.6.3</b> Difference-in-differences (DiD) approach</a></li>
+<li class="chapter" data-level="2.6.4" data-path="Panel.html"><a href="Panel.html#application-speed-cameras-and-injury-crashes-in-france"><i class="fa fa-check"></i><b>2.6.4</b> Application: speed cameras and injury crashes in France</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="Panel.html"><a href="Panel.html#panel-recap"><i class="fa fa-check"></i><b>2.7</b> Chapter recap</a></li>
+<li class="chapter" data-level="2.8" data-path="Panel.html"><a href="Panel.html#panel-exercises"><i class="fa fa-check"></i><b>2.8</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="estimation-methods.html"><a href="estimation-methods.html"><i class="fa fa-check"></i><b>3</b> Estimation methods</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="estimation-methods.html"><a href="estimation-methods.html#secGMM"><i class="fa fa-check"></i><b>3.1</b> Generalized Method of Moments (GMM)</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="estimation-methods.html"><a href="estimation-methods.html#definition-of-the-gmm-estimator"><i class="fa fa-check"></i><b>3.1.1</b> Definition of the GMM estimator</a></li>
+<li class="chapter" data-level="3.1.2" data-path="estimation-methods.html"><a href="estimation-methods.html#asymptotic-distribution-of-the-gmm-estimator"><i class="fa fa-check"></i><b>3.1.2</b> Asymptotic distribution of the GMM estimator</a></li>
+<li class="chapter" data-level="3.1.3" data-path="estimation-methods.html"><a href="estimation-methods.html#overidentif"><i class="fa fa-check"></i><b>3.1.3</b> Testing hypotheses in the GMM framework</a></li>
+<li class="chapter" data-level="3.1.4" data-path="estimation-methods.html"><a href="estimation-methods.html#application-wind-prices-and-swiss-hydropower"><i class="fa fa-check"></i><b>3.1.4</b> Application: wind, prices and Swiss hydropower</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="estimation-methods.html"><a href="estimation-methods.html#secMLE"><i class="fa fa-check"></i><b>3.2</b> Maximum likelihood estimation</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="estimation-methods.html"><a href="estimation-methods.html#intuition-waiting-times"><i class="fa fa-check"></i><b>3.2.1</b> Intuition: waiting times</a></li>
+<li class="chapter" data-level="3.2.2" data-path="estimation-methods.html"><a href="estimation-methods.html#definition-and-properties"><i class="fa fa-check"></i><b>3.2.2</b> Definition and properties</a></li>
+<li class="chapter" data-level="3.2.3" data-path="estimation-methods.html"><a href="estimation-methods.html#mle-in-practice"><i class="fa fa-check"></i><b>3.2.3</b> MLE in practice</a></li>
+<li class="chapter" data-level="3.2.4" data-path="estimation-methods.html"><a href="estimation-methods.html#application-a-default-payment-probability"><i class="fa fa-check"></i><b>3.2.4</b> Application: a default-payment probability</a></li>
+<li class="chapter" data-level="3.2.5" data-path="estimation-methods.html"><a href="estimation-methods.html#TestMLE"><i class="fa fa-check"></i><b>3.2.5</b> Test procedures</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="estimation-methods.html"><a href="estimation-methods.html#bayesian"><i class="fa fa-check"></i><b>3.3</b> Bayesian approach</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="estimation-methods.html"><a href="estimation-methods.html#from-prior-to-posterior"><i class="fa fa-check"></i><b>3.3.1</b> From prior to posterior</a></li>
+<li class="chapter" data-level="3.3.2" data-path="estimation-methods.html"><a href="estimation-methods.html#markov-chain-monte-carlo"><i class="fa fa-check"></i><b>3.3.2</b> Markov chain Monte Carlo</a></li>
+<li class="chapter" data-level="3.3.3" data-path="estimation-methods.html"><a href="estimation-methods.html#application-check-mcmc-against-the-exact-posterior"><i class="fa fa-check"></i><b>3.3.3</b> Application: check MCMC against the exact posterior</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="estimation-methods.html"><a href="estimation-methods.html#estimation-recap"><i class="fa fa-check"></i><b>3.4</b> Chapter recap</a></li>
+<li class="chapter" data-level="3.5" data-path="estimation-methods.html"><a href="estimation-methods.html#estimation-exercises"><i class="fa fa-check"></i><b>3.5</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="binary-choice-models.html"><a href="binary-choice-models.html"><i class="fa fa-check"></i><b>4</b> Binary-choice models</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="binary-choice-models.html"><a href="binary-choice-models.html#latent"><i class="fa fa-check"></i><b>4.1</b> Latent-variable and utility interpretations</a></li>
+<li class="chapter" data-level="4.2" data-path="binary-choice-models.html"><a href="binary-choice-models.html#Avregressors"><i class="fa fa-check"></i><b>4.2</b> Alternative-varying regressors</a></li>
+<li class="chapter" data-level="4.3" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-estimation"><i class="fa fa-check"></i><b>4.3</b> Estimation</a></li>
+<li class="chapter" data-level="4.4" data-path="binary-choice-models.html"><a href="binary-choice-models.html#marginalFX"><i class="fa fa-check"></i><b>4.4</b> Marginal effects</a></li>
+<li class="chapter" data-level="4.5" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-fit"><i class="fa fa-check"></i><b>4.5</b> Goodness of fit</a></li>
+<li class="chapter" data-level="4.6" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-predictions"><i class="fa fa-check"></i><b>4.6</b> Predictions and ROC curves</a></li>
+<li class="chapter" data-level="4.7" data-path="binary-choice-models.html"><a href="binary-choice-models.html#historical-fishing-mode-application"><i class="fa fa-check"></i><b>4.7</b> Historical fishing-mode application</a></li>
+<li class="chapter" data-level="4.8" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-recap"><i class="fa fa-check"></i><b>4.8</b> Chapter recap</a></li>
+<li class="chapter" data-level="4.9" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-exercises"><i class="fa fa-check"></i><b>4.9</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html"><i class="fa fa-check"></i><b>5</b> Multiple Choice Models</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#ordered-case"><i class="fa fa-check"></i><b>5.1</b> Ordered case</a></li>
+<li class="chapter" data-level="5.2" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#MNL"><i class="fa fa-check"></i><b>5.2</b> General multinomial logit model</a></li>
+<li class="chapter" data-level="5.3" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#nested-logits"><i class="fa fa-check"></i><b>5.3</b> Nested logits</a></li>
+<li class="chapter" data-level="5.4" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#multiple-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="tobit-selection.html"><a href="tobit-selection.html"><i class="fa fa-check"></i><b>6</b> Tobit and sample-selection models</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="tobit-selection.html"><a href="tobit-selection.html#tobit"><i class="fa fa-check"></i><b>6.1</b> Tobit models</a></li>
+<li class="chapter" data-level="6.2" data-path="tobit-selection.html"><a href="tobit-selection.html#SSM"><i class="fa fa-check"></i><b>6.2</b> Sample Selection Models</a></li>
+<li class="chapter" data-level="6.3" data-path="tobit-selection.html"><a href="tobit-selection.html#tobit-exercises"><i class="fa fa-check"></i><b>6.3</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="count-data.html"><a href="count-data.html"><i class="fa fa-check"></i><b>7</b> Models of Count Data</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="count-data.html"><a href="count-data.html#poisson-model"><i class="fa fa-check"></i><b>7.1</b> Poisson model</a></li>
+<li class="chapter" data-level="7.2" data-path="count-data.html"><a href="count-data.html#negative-binomial-model"><i class="fa fa-check"></i><b>7.2</b> Negative binomial model</a></li>
+<li class="chapter" data-level="7.3" data-path="count-data.html"><a href="count-data.html#hurdle-model"><i class="fa fa-check"></i><b>7.3</b> Hurdle model</a></li>
+<li class="chapter" data-level="7.4" data-path="count-data.html"><a href="count-data.html#zero-inflated-model"><i class="fa fa-check"></i><b>7.4</b> Zero-inflated model</a></li>
+<li class="chapter" data-level="7.5" data-path="count-data.html"><a href="count-data.html#count-exercises"><i class="fa fa-check"></i><b>7.5</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>8</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>8.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="8.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>8.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="8.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>8.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>8.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="8.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>8.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="8.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>8.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="8.3.4" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>8.3.4</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="append.html"><a href="append.html#GaussianVar"><i class="fa fa-check"></i><b>8.4</b> Some properties of Gaussian variables</a></li>
+<li class="chapter" data-level="8.5" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>8.5</b> Proofs</a></li>
+<li class="chapter" data-level="8.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>8.6</b> Statistical tables</a></li>
+<li class="chapter" data-level="8.7" data-path="append.html"><a href="append.html#additional-codes"><i class="fa fa-check"></i><b>8.7</b> Additional codes</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="append.html"><a href="append.html#App:GEV"><i class="fa fa-check"></i><b>8.7.1</b> Simulating GEV distributions</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="append.html"><a href="append.html#TS"><i class="fa fa-check"></i><b>8.8</b> Weak dependence and conditional prediction</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="data-appendix.html"><a href="data-appendix.html"><i class="fa fa-check"></i><b>9</b> Data appendix</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="data-appendix.html"><a href="data-appendix.html#data-accidents"><i class="fa fa-check"></i><b>9.1</b> Road accidents in Zurich</a></li>
+<li class="chapter" data-level="9.2" data-path="data-appendix.html"><a href="data-appendix.html#data-paris-weather"><i class="fa fa-check"></i><b>9.2</b> Daily accidents and rainfall in Paris</a></li>
+<li class="chapter" data-level="9.3" data-path="data-appendix.html"><a href="data-appendix.html#data-votes"><i class="fa fa-check"></i><b>9.3</b> Participation in Swiss federal votes</a></li>
+<li class="chapter" data-level="9.4" data-path="data-appendix.html"><a href="data-appendix.html#data-credit"><i class="fa fa-check"></i><b>9.4</b> Credit-card payment defaults</a></li>
+<li class="chapter" data-level="9.5" data-path="data-appendix.html"><a href="data-appendix.html#data-electricity"><i class="fa fa-check"></i><b>9.5</b> Residential electricity in Switzerland</a></li>
+<li class="chapter" data-level="9.6" data-path="data-appendix.html"><a href="data-appendix.html#data-us-recession"><i class="fa fa-check"></i><b>9.6</b> US recessions and Treasury yields</a></li>
+<li class="chapter" data-level="9.7" data-path="data-appendix.html"><a href="data-appendix.html#data-hydro"><i class="fa fa-check"></i><b>9.7</b> Swiss hydropower and wholesale electricity prices</a></li>
+<li class="chapter" data-level="9.8" data-path="data-appendix.html"><a href="data-appendix.html#data-radars"><i class="fa fa-check"></i><b>9.8</b> Speed cameras and injury crashes in France</a></li>
+<li class="chapter" data-level="9.9" data-path="data-appendix.html"><a href="data-appendix.html#data-apples"><i class="fa fa-check"></i><b>9.9</b> Additional data: Swiss apples and spring frost</a></li>
+<li class="chapter" data-level="9.10" data-path="data-appendix.html"><a href="data-appendix.html#data-micro"><i class="fa fa-check"></i><b>9.10</b> Additional microeconometric applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li class="book-license">© 2026 Jean-Paul Renne</li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Micro-Econometrics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="tobit-selection" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">Chapter 6</span> Tobit and sample-selection models<a href="tobit-selection.html#tobit-selection" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><strong>Prerequisites.</strong> Linear regression, conditional probability, and maximum likelihood (Chapters <a href="ChapterLS.html#ChapterLS">1</a> and <a href="estimation-methods.html#estimation-methods">3</a>).</p>
+<p><strong>Learning objectives.</strong> Distinguish censoring, truncation and selection; write their likelihood contributions; distinguish latent, observed and conditional marginal effects; explain the exclusion restriction in selection models.</p>
+<div id="tobit" class="section level2 hasAnchor" number="6.1">
+<h2><span class="header-section-number">6.1</span> Tobit models<a href="tobit-selection.html#tobit" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In some situations, the dependent variable is incompletely observed, which may result in a non-representative sample. Typically, in some cases, observations of the dependent variable can have a lower and/or an upper limit, while the “true”, underlying, dependent variable has not. In this case, OLS regression may lead to inconsistent parameter estimates.</p>
+<p>Tobit models have been designed to address some of these situations. This approach has been named after James Tobin, who developed this model in the late 50s (see <span class="citation">Tobin (<a href="#ref-Tobin_1956">1956</a>)</span>).</p>
+<p>Figure <a href="tobit-selection.html#fig:tobit1">6.1</a> illustrates the situation. The dots (white and black) represent the “true” observations. Now, assume that only the black are observed. If ones uses these observations in an OLS regression to estimate the relatonship between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, then one gets the red line. It is clear that the sensitivity of <span class="math inline">\(y\)</span> to <span class="math inline">\(x\)</span> is then underestimated. The blue line is the line one would obtain if white dots were also observed; the grey line represents the model used to genrate the data (<span class="math inline">\(y_i=x_i+\varepsilon_i\)</span>).</p>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:tobit1"></span>
+<img src="MicroEc_files/figure-html/tobit1-1.png" alt="Bias in the case of sample selection. The grey line represents the population regression line. The model is $y_i = x_i + \varepsilon_i$, with $\varepsilon_{i,t} \sim \mathcal{N}(0,1)$. The red line is the OLS regression line based on black dots only." width="672" />
+<p class="caption">
+Figure 6.1: Bias in the case of sample selection. The grey line represents the population regression line. The model is <span class="math inline">\(y_i = x_i + \varepsilon_i\)</span>, with <span class="math inline">\(\varepsilon_{i,t} \sim \mathcal{N}(0,1)\)</span>. The red line is the OLS regression line based on black dots only.
+</p>
+</div>
+<p>Assume that the (partially) observed dependent variable follows:
+<span class="math display">\[
+y^* = \boldsymbol\beta&#39;\mathbf{x} + \varepsilon,
+\]</span>
+with <span class="math inline">\(\varepsilon\)</span> is drawn from a distribution characterized by a p.d.f. denoted by <span class="math inline">\(f_{\boldsymbol\gamma}^*\)</span> and a c.d.f. denoted by <span class="math inline">\(F_{\boldsymbol\gamma}^*\)</span>; these functions depend on a vector of parameters <span class="math inline">\(\boldsymbol{\gamma}\)</span>.</p>
+<p>The observed dependent variable is:
+<span class="math display">\[\begin{eqnarray*}
+\mbox{Censored case:}&amp;&amp;y = \left\{
+\begin{array}{ccc}
+y^* &amp;if&amp; y^*&gt;L \\
+L &amp;if&amp; y^*\le L,
+\end{array}
+\right.\\
+\mbox{Truncated case:}&amp;&amp;y = \left\{
+\begin{array}{ccc}
+y^* &amp;if&amp; y^*&gt;L \\
+- &amp;if&amp; y^*\le L,
+\end{array}
+\right.
+\end{eqnarray*}\]</span>
+where “<span class="math inline">\(-\)</span>” stands for missing observations.</p>
+<p>This formulation is easily extended to censoring from above (<span class="math inline">\(L \rightarrow U\)</span>), or censoring from both below and above.</p>
+<p>The model parameters are gathered in vector <span class="math inline">\(\theta = [\boldsymbol\beta&#39;,\boldsymbol\gamma&#39;]&#39;\)</span>. Let us write the conditional p.d.f. of the observed variable:
+<span class="math display">\[\begin{eqnarray*}
+\mbox{Censored case:}&amp;&amp; f(y|\mathbf{x};\theta) = \left\{
+\begin{array}{ccc}
+f_{\boldsymbol\gamma}^*(y -  \boldsymbol\beta&#39;\mathbf{x}) &amp;if&amp; y&gt;L \\
+F_{\boldsymbol\gamma}^*(L-  \boldsymbol\beta&#39;\mathbf{x}) &amp;if&amp; y = L,
+\end{array}
+\right.\\
+\mbox{Truncated case:}&amp;&amp;  f(y|\mathbf{x};\theta) =
+\dfrac{f_{\boldsymbol\gamma}^*(y -  \boldsymbol\beta&#39;\mathbf{x})}{1 - F_{\boldsymbol\gamma}^*(L-  \boldsymbol\beta&#39;\mathbf{x})} \quad \mbox{with} \quad y&gt;L.
+\end{eqnarray*}\]</span></p>
+<p>The (conditional) log-likelihood function is then given by:
+<span class="math display">\[
+\log \mathcal{L}(\theta;\mathbf{y},\mathbf{X}) = \sum_{i=1}^n \log f(y_i|\mathbf{x}_i;\theta).
+\]</span>
+In the censored case, we have:
+<span class="math display">\[\begin{eqnarray*}
+\log \mathcal{L}(\theta;\mathbf{y},\mathbf{X}) &amp;=&amp; \sum_{i=1}^n \left\{
+\mathbb{I}_{\{y_i=L\}}\log\left[F_{\boldsymbol\gamma}^*(L-  \boldsymbol\beta&#39;\mathbf{x}_i)\right] + \right.\\
+&amp;&amp; \left. \mathbb{I}_{\{y_i&gt;0\}} \log \left[f_{\boldsymbol\gamma}^*(y_i -  \boldsymbol\beta&#39;\mathbf{x}_i)\right]\right\}.
+\end{eqnarray*}\]</span></p>
+<p>The Tobit, or censored/truncated normal regression model, corresponds to the case described above, but with Gaussian errors <span class="math inline">\(\varepsilon\)</span>. Specifically:
+<span class="math display">\[
+y^* = \boldsymbol\beta&#39;\mathbf{x} + \varepsilon,
+\]</span>
+with <span class="math inline">\(\varepsilon \sim \,i.i.d.\,\mathcal{N}(0,\sigma^2)\)</span> (<span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(\boldsymbol\gamma = \sigma^2\)</span>).</p>
+<p>Without loss of generality, we can assume that <span class="math inline">\(L=0\)</span>. (One can shift observed data if necessary.)</p>
+<ul>
+<li><p>The censored density (with <span class="math inline">\(L=0\)</span>) is given by:
+<span class="math display">\[
+f(y) = \left[
+\frac{1}{\sqrt{2 \pi \sigma^2}}\exp\left(-\frac{1}{2 \sigma^2}(y - \boldsymbol\beta&#39;\mathbf{x})^2\right)
+\right]^{\mathbb{I}_{\{y&gt;0\}}}
+\left[
+1 - \Phi\left(\frac{\boldsymbol\beta&#39;\mathbf{x}}{\sigma}\right)
+\right]^{\mathbb{I}_{\{y=0\}}}.
+\]</span></p></li>
+<li><p>The truncated density (with <span class="math inline">\(L=0\)</span>) is given by:
+<span class="math display">\[
+f(y) = \frac{1}{\Phi(\boldsymbol\beta&#39;\mathbf{x})}
+\frac{1}{\sqrt{2 \pi \sigma^2}}\exp\left(-\frac{1}{2 \sigma^2}(y - \boldsymbol\beta&#39;\mathbf{x})^2\right).
+\]</span></p></li>
+</ul>
+<p>Results usually heavily rely on distributional assumptions (more than in uncensored/untruncated case). The framework is easy to extend to an heteroskedastic case, for instance by setting <span class="math inline">\(\sigma_i^2=\exp(\alpha&#39;\mathbf{x}_i)\)</span>. Such a situation is illustrated by Figure <a href="tobit-selection.html#fig:tobit2">6.2</a>.</p>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:tobit2"></span>
+<img src="MicroEc_files/figure-html/tobit2-1.png" alt="Censored dataset with heteroskedasticitiy. The model is $y_i = x_i + \varepsilon_i$, with $\varepsilon_{i,t} \sim \mathcal{N}(0,\sigma_i^2)$ where $\sigma_i = \exp(-1 + x_i)$." width="672" />
+<p class="caption">
+Figure 6.2: Censored dataset with heteroskedasticitiy. The model is <span class="math inline">\(y_i = x_i + \varepsilon_i\)</span>, with <span class="math inline">\(\varepsilon_{i,t} \sim \mathcal{N}(0,\sigma_i^2)\)</span> where <span class="math inline">\(\sigma_i = \exp(-1 + x_i)\)</span>.
+</p>
+</div>
+<p>Let us consider the conditional means of <span class="math inline">\(y\)</span> in the general case, i.e., for any <span class="math inline">\(\varepsilon\)</span> distribution. Assume <span class="math inline">\(\mathbf{x}\)</span> is observed, such that expectations are conditional on <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<ul>
+<li><p>For data that are left-truncated at 0, we have:
+<span class="math display">\[\begin{eqnarray*}
+\mathbb{E}(y) &amp;=&amp; \mathbb{E}(y^*|y^*&gt;0) = \underbrace{\boldsymbol\beta&#39;\mathbf{x}}_{=\mathbb{E}(y^*)} + \underbrace{\mathbb{E}(\varepsilon|\varepsilon&gt;-\boldsymbol\beta&#39;\mathbf{x})}_{&gt;0} &gt; \mathbb{E}(y^*).
+\end{eqnarray*}\]</span></p></li>
+<li><p>Consider data that are left-censored at 0. By Bayes, we have:
+<span class="math display">\[
+f_{y^*|y^*&gt;0}(u) = \frac{f_{y^*}(u)}{\mathbb{P}(y^*&gt;0)}\mathbb{I}_{\{u&gt;0\}}.
+\]</span>
+Therefore:
+<span class="math display">\[\begin{eqnarray*}
+\mathbb{E}(y^*|y^*&gt;0) &amp;=&amp; \frac{1}{\mathbb{P}(y^*&gt;0)} \int_{-\infty}^\infty u\, f_{y^*}(u)\mathbb{I}_{\{u&gt;0\}} du \\
+&amp;=&amp;  \frac{1}{\mathbb{P}(y^*&gt;0)} \mathbb{E}(\underbrace{y^*\mathbb{I}_{\{y^*&gt;0\}}}_{=y}),
+\end{eqnarray*}\]</span>
+and, further:
+<span class="math display">\[\begin{eqnarray*}
+\mathbb{E}(y) &amp;=&amp;  \mathbb{P}(y^*&gt;0)\mathbb{E}(y^*|y^*&gt;0)\\
+&amp;&gt;&amp;  \mathbb{E}(y^*) =  \mathbb{P}(y^*&gt;0)\mathbb{E}(y^*|y^*&gt;0) +  \mathbb{P}(y^*&lt;0)\underbrace{\mathbb{E}(y^*|y^*&lt;0)}_{&lt;0}.
+\end{eqnarray*}\]</span></p></li>
+</ul>
+<p>Now, let us come back to the Tobit (i.e., Gaussian case) case.</p>
+<ul>
+<li><p>For data that are left-truncated at 0:
+<span class="math display" id="eq:Econdtruncated">\[\begin{eqnarray}
+\mathbb{E}(y) &amp;=&amp; \boldsymbol\beta&#39;\mathbf{x} + \mathbb{E}(\varepsilon|\varepsilon&gt;-\boldsymbol\beta&#39;\mathbf{x}) \nonumber\\
+&amp;=&amp;  \boldsymbol\beta&#39;\mathbf{x} + \sigma \underbrace{\frac{\phi(\boldsymbol\beta&#39;\mathbf{x}/\sigma)}{\Phi(\boldsymbol\beta&#39;\mathbf{x}/\sigma)}}_{=: \lambda(\boldsymbol\beta&#39;\mathbf{x}/\sigma)} = \sigma \left( \frac{\boldsymbol\beta&#39;\mathbf{x}}{\sigma} + \lambda\left(\frac{\boldsymbol\beta&#39;\mathbf{x}}{\sigma}\right)\right). \tag{6.1}
+\end{eqnarray}\]</span>
+where the penultimate line is obtained by using Eq. <a href="append.html#eq:Etrunc">(8.5)</a>.</p></li>
+<li><p>For data that are left-censored at 0:
+<span class="math display">\[\begin{eqnarray*}
+\mathbb{E}(y) &amp;=&amp;  \mathbb{P}(y^*&gt;0)\mathbb{E}(y^*|y^*&gt;0)\\
+&amp;=&amp;  \Phi\left( \frac{\boldsymbol\beta&#39;\mathbf{x}}{\sigma}\right) \sigma \left(
+\frac{\boldsymbol\beta&#39;\mathbf{x}}{\sigma} +   \lambda\left(\frac{\boldsymbol\beta&#39;\mathbf{x}}{\sigma}\right)
+\right).
+\end{eqnarray*}\]</span></p></li>
+</ul>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:tobit3"></span>
+<img src="MicroEc_files/figure-html/tobit3-1.png" alt="Conditional means of $y$ in Tobit models. The model is $y_i = x_i + \varepsilon_i$, with $\varepsilon_i \sim \mathcal{N}(0,1)$." width="672" />
+<p class="caption">
+Figure 6.3: Conditional means of <span class="math inline">\(y\)</span> in Tobit models. The model is <span class="math inline">\(y_i = x_i + \varepsilon_i\)</span>, with <span class="math inline">\(\varepsilon_i \sim \mathcal{N}(0,1)\)</span>.
+</p>
+</div>
+<p><strong>Heckit regression</strong></p>
+<p>The previous formula (Eq. <a href="tobit-selection.html#eq:Econdtruncated">(6.1)</a>) can in particular be used in an alternative estimation approach, namely the Heckman two-step estimation. This approach is based on two steps:<a href="#fn11" class="footnote-ref" id="fnref11"><sup>11</sup></a></p>
+<ol style="list-style-type: decimal">
+<li><p>Using the complete sample, fit a Probit model of <span class="math inline">\(\mathbb{I}_{\{y_i&gt;0\}}\)</span> on <span class="math inline">\(\mathbf{x}\)</span>. This provides a consistent estimate of <span class="math inline">\(\frac{\boldsymbol\beta}{\sigma}\)</span>, and therefore of <span class="math inline">\(\lambda(\boldsymbol\beta&#39;\mathbf{x}/\sigma)\)</span>. (Indeed, if <span class="math inline">\(z_i \equiv \mathbb{I}_{\{y_i&gt;0\}}\)</span>, then <span class="math inline">\(\mathbb{P}(z_i=1|\mathbf{x}_i;\boldsymbol\beta/\sigma)=\Phi(\boldsymbol\beta&#39;\mathbf{x}_i/\sigma)\)</span>.)</p></li>
+<li><p>Using the truncated sample only: run an OLS regression of <span class="math inline">\(\mathbf{y}\)</span> on <span class="math inline">\(\left\{\mathbf{x},\lambda(\boldsymbol\beta&#39;\mathbf{x}/\sigma)\right\}\)</span> (having Eq. <a href="tobit-selection.html#eq:Econdtruncated">(6.1)</a> in mind). This provides a consistent estimate of <span class="math inline">\((\boldsymbol\beta,\sigma)\)</span>.</p></li>
+</ol>
+<p>The underlying specification is of the form:
+<span class="math display">\[
+\mbox{Conditional mean} + \mbox{disturbance}.
+\]</span>
+where “Conditional mean” comes from Eq. <a href="tobit-selection.html#eq:Econdtruncated">(6.1)</a> and “disturbance” is an error with zero conditional mean.</p>
+<p>This approach is also applied to the case of <strong>sample selection models</strong> (Section <a href="tobit-selection.html#SSM">6.2</a>).</p>
+<div class="example">
+<p><span id="exm:WageMroz1" class="example"><strong>Example 6.1  (Censoring a simulated continuous outcome) </strong></span>A known censoring mechanism makes the distinction between latent and recorded outcomes explicit. We simulate <span class="math inline">\(y_i^*=1+0.8x_i+\varepsilon_i\)</span> with independent standard normal <span class="math inline">\(x_i\)</span> and <span class="math inline">\(\varepsilon_i\)</span>, then record <span class="math inline">\(y_i=\max(0,y_i^*)\)</span>. OLS on the recorded outcome and Gaussian Tobit target different objects. The Tobit coefficients describe the latent mean; the recorded conditional mean is <span class="math inline">\(\mu_i\Phi(\mu_i)+\phi(\mu_i)\)</span> because the error standard deviation is one.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="tobit-selection.html#cb76-1" tabindex="-1"></a><span class="fu">library</span>(AER)</span>
+<span id="cb76-2"><a href="tobit-selection.html#cb76-2" tabindex="-1"></a>censored_sample <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x=</span><span class="fu">rnorm</span>(<span class="dv">3000</span>))</span>
+<span id="cb76-3"><a href="tobit-selection.html#cb76-3" tabindex="-1"></a>censored_sample<span class="sc">$</span>latent <span class="ot">&lt;-</span> <span class="dv">1</span><span class="fl">+.8</span><span class="sc">*</span>censored_sample<span class="sc">$</span>x<span class="sc">+</span><span class="fu">rnorm</span>(<span class="dv">3000</span>)</span>
+<span id="cb76-4"><a href="tobit-selection.html#cb76-4" tabindex="-1"></a>censored_sample<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>,censored_sample<span class="sc">$</span>latent)</span>
+<span id="cb76-5"><a href="tobit-selection.html#cb76-5" tabindex="-1"></a>ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(y<span class="sc">~</span>x,<span class="at">data=</span>censored_sample)</span>
+<span id="cb76-6"><a href="tobit-selection.html#cb76-6" tabindex="-1"></a>tobit <span class="ot">&lt;-</span> AER<span class="sc">::</span><span class="fu">tobit</span>(y<span class="sc">~</span>x,<span class="at">left=</span><span class="dv">0</span>,<span class="at">data=</span>censored_sample)</span>
+<span id="cb76-7"><a href="tobit-selection.html#cb76-7" tabindex="-1"></a><span class="fu">model_table</span>(ols,tobit,<span class="at">omit.stat=</span><span class="st">&quot;f&quot;</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<p>% Error: Unrecognized object type.</p>
+</div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:tobit5"></span>
+<img src="MicroEc_files/figure-html/tobit5-1.png" alt="A controlled censoring experiment: recorded outcomes, the true recorded conditional mean, and fitted OLS and Tobit recorded means." width="672" />
+<p class="caption">
+Figure 6.4: A controlled censoring experiment: recorded outcomes, the true recorded conditional mean, and fitted OLS and Tobit recorded means.
+</p>
+</div>
+</div>
+<p><strong>Two-part model</strong></p>
+<p>In the standard Tobit framework, the model determining censored —or truncated— data <em>censoring mechanism</em> is the same as the one determining non-censored —or observed— data <em>outcome mechanism</em>. A two-part model adds flexibility by permitting the zeros and non-zeros to be generated by different densities. The second model characterizes the outcome <em>conditional on</em> the outcome being observed.</p>
+<p>In a seminal paper, <span class="citation">Duan et al. (<a href="#ref-Duan_et_al_1983">1983</a>)</span> employ this methodology to account for individual annual hospital expenses. The two models are then as follows:</p>
+<ul>
+<li><span class="math inline">\(1^{st}\)</span> model: <span class="math inline">\(\mathbb{P}(hosp=1|\mathbf{x}) =  \Phi(\mathbf{x}_1&#39;\boldsymbol\beta_1)\)</span>,</li>
+<li><span class="math inline">\(2^{nd}\)</span> model: <span class="math inline">\(Expense = \exp(\mathbf{x}_2&#39;\boldsymbol\beta_2 + \eta)\)</span>, with <span class="math inline">\(\eta \sim\,i.i.d.\, \mathcal{N}(0,\sigma_2^2)\)</span>.</li>
+</ul>
+<p>Specifically:
+<span class="math display">\[
+\mathbb{E}(Expense|\mathbf{x}_1,\mathbf{x}_2) = \Phi(\mathbf{x}_1&#39;\boldsymbol\beta_1)\exp\left(\mathbf{x}_2&#39;\boldsymbol\beta_2+ \frac{\sigma_2^2}{2}\right).
+\]</span></p>
+<p>In sample-selection models, studied in the next section, one specifies the joint distribution for the censoring and outcome mechanisms (while the two parts are independent here).</p>
+</div>
+<div id="SSM" class="section level2 hasAnchor" number="6.2">
+<h2><span class="header-section-number">6.2</span> Sample Selection Models<a href="tobit-selection.html#SSM" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The situation tackled by sample-selection models is the following. The dependent variable of interest, denoted by <span class="math inline">\(y_2\)</span>, depends on observed variables <span class="math inline">\(\mathbf{x}_2\)</span>. Observing <span class="math inline">\(y_2\)</span>, or not, depends on the value of a latent variable (<span class="math inline">\(y_1^*\)</span>) that is correlated to observed variables <span class="math inline">\(\mathbf{x}_1\)</span>. The difference w.r.t. the two-part model skethed above is that, even conditionally on <span class="math inline">\((\mathbf{x}_1,\mathbf{x}_2)\)</span>, <span class="math inline">\(y_1^*\)</span> and <span class="math inline">\(y_2\)</span> may be correlated.</p>
+<p>As in the Tobit case, even in the simplest case of population conditional mean linear in regressors (i.e. <span class="math inline">\(y_2 = \mathbf{x}_2&#39;\boldsymbol\beta_2 + \varepsilon_2\)</span>), OLS regression leads to inconsistent parameter estimates because the sample is not representative of the population.</p>
+<p>There are two latent variables: <span class="math inline">\(y_1^*\)</span> and <span class="math inline">\(y_2^*\)</span>. We observe <span class="math inline">\(y_1\)</span> and, if the considered entity “participates”, we also observe <span class="math inline">\(y_2\)</span>. More specifically:
+<span class="math display">\[\begin{eqnarray*}
+y_1 &amp;=&amp; \left\{
+\begin{array}{ccc}
+1 &amp;\mbox{if}&amp; y_1^* &gt; 0 \\
+0 &amp;\mbox{if}&amp; y_1^* \le 0
+\end{array}
+\right. \quad \mbox{(participation equation)}\\
+y_2 &amp;=&amp; \left\{
+\begin{array}{ccc}
+y_2^* &amp;\mbox{if}&amp; y_1 = 1 \\
+- &amp;\mbox{if}&amp; y_1 = 0
+\end{array}
+\right. \quad \mbox{(outcome equation).}
+\end{eqnarray*}\]</span></p>
+<p>Moreover:
+<span class="math display">\[\begin{eqnarray*}
+y_1^* &amp;=&amp; \mathbf{x}_1&#39;\boldsymbol\beta_1 + \varepsilon_1 \\
+y_2^* &amp;=&amp; \mathbf{x}_2&#39;\boldsymbol\beta_2 + \varepsilon_2.
+\end{eqnarray*}\]</span></p>
+<p>Note that the Tobit model (Section <a href="tobit-selection.html#tobit">6.1</a>) is the special case where <span class="math inline">\(y_1^*=y_2^*\)</span>.</p>
+<p>Usually:
+<span class="math display">\[
+\left[\begin{array}{c}\varepsilon_1\\\varepsilon_2\end{array}\right] \sim \mathcal{N}\left(\mathbf{0},
+\left[
+\begin{array}{cc}
+1 &amp; \rho  \sigma_2 \\
+\rho  \sigma_2 &amp; \sigma_2^2
+\end{array}
+\right]
+\right).
+\]</span>
+Let us derive the likelihood associated with this model. We have:
+<span class="math display" id="eq:probaPP1">\[\begin{equation}
+f(0,-\mid\mathbf{x};\theta)=\Phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1). \tag{6.2}
+\end{equation}\]</span>
+<span class="math display" id="eq:probaPP2">\[\begin{equation}
+f(1,y_2\mid\mathbf{x};\theta)=\frac{1}{\sigma_2}\phi\left(\frac{y_2-\mathbf{x}_2&#39;\boldsymbol\beta_2}{\sigma_2}\right)\mathbb{P}(y_1^*&gt;0\mid y_2,\mathbf{x};\theta). \tag{6.3}
+\end{equation}\]</span></p>
+<p>Let us compute <span class="math inline">\(\mathbb{P}(y_1^*&gt;0|y_2,\mathbf{x};\theta)\)</span>. By Prop. <a href="append.html#prp:update">8.16</a> (in Appendix <a href="append.html#GaussianVar">8.4</a>), applied to (<span class="math inline">\(\varepsilon_1,\varepsilon_2\)</span>), we have:
+<span class="math display">\[
+y_1^*|y_2 \sim \mathcal{N}\left(\mathbf{x}_1&#39;\boldsymbol\beta_1 + \frac{\rho}{\sigma_2}(y_2-\mathbf{x}_2&#39;\boldsymbol\beta_2),1-\rho^2\right).
+\]</span>
+which leads to
+<span class="math display" id="eq:probaPP3">\[\begin{equation}
+\mathbb{P}(y_1^*&gt;0|y_2,\mathbf{x};\theta) = \Phi\left( \frac{\mathbf{x}_1&#39;\boldsymbol\beta_1 + \dfrac{\rho}{\sigma_2}(y_2-\mathbf{x}_2&#39;\boldsymbol\beta_2)}{\sqrt{1-\rho^2}}\right).\tag{6.4}
+\end{equation}\]</span></p>
+<p>Figure <a href="tobit-selection.html#fig:SampleSelec">6.5</a> displays <span class="math inline">\(\mathbb{P}(y_1^*&gt;0|y_2,\mathbf{x};\theta)\)</span> for different values of <span class="math inline">\(y_2\)</span> and of <span class="math inline">\(\rho\)</span>, in the case where <span class="math inline">\(\boldsymbol\beta_1=\boldsymbol\beta_2=0\)</span>.</p>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:SampleSelec"></span>
+<img src="MicroEc_files/figure-html/SampleSelec-1.png" alt="Probability of observing $y_2$ depending on its value, for different values of conditional correlation between $y_2$ and $y_1^*$." width="672" />
+<p class="caption">
+Figure 6.5: Probability of observing <span class="math inline">\(y_2\)</span> depending on its value, for different values of conditional correlation between <span class="math inline">\(y_2\)</span> and <span class="math inline">\(y_1^*\)</span>.
+</p>
+</div>
+<p>Using Eqs. <a href="tobit-selection.html#eq:probaPP1">(6.2)</a>, <a href="tobit-selection.html#eq:probaPP2">(6.3)</a> and <a href="tobit-selection.html#eq:probaPP3">(6.4)</a>, one gets the log-likelihood function:
+<span class="math display">\[\begin{eqnarray*}
+\log \mathcal{L}(\theta;\mathbf{y},\mathbf{X}) &amp;=&amp; \sum_{i=1}^n  (1 - y_{1,i})\log \Phi(-\mathbf{x}_{1,i}&#39;\boldsymbol\beta_1) + \\
+&amp;&amp;  \sum_{i=1}^n y_{1,i} \log \left(  \frac{1}{\sigma_2}\phi\left(\frac{y_{2,i} - \mathbf{x}_{2,i}&#39;\boldsymbol\beta_2}{\sigma_2}\right)\right) + \\
+&amp;&amp;  \sum_{i=1}^n y_{1,i} \log \left(\Phi\left( \frac{\mathbf{x}_{1,i}&#39;\boldsymbol\beta_1 + \dfrac{\rho}{\sigma_2}(y_{2,i}-\mathbf{x}_{2,i}&#39;\boldsymbol\beta_2)}{\sqrt{1-\rho^2}}\right)\right).
+\end{eqnarray*}\]</span></p>
+<p>We can also compute conditional expectations:
+<span class="math display" id="eq:y2y11">\[\begin{eqnarray}
+\mathbb{E}(y_2^*|y_1=1,\mathbf{x}) &amp;=&amp; \mathbb{E}(\mathbb{E}(y_2^*|y_1^*,\mathbf{x})|y_1=1,\mathbf{x})\nonumber\\
+&amp;=&amp; \mathbb{E}(\mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2(y_1^*-\mathbf{x}_1&#39;\boldsymbol\beta_1)|y_1=1,\mathbf{x})\nonumber\\
+&amp;=&amp; \mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2\mathbb{E}( \underbrace{y_1^*-\mathbf{x}_1&#39;\boldsymbol\beta_1}_{=\varepsilon_1 \sim\mathcal{N}(0,1)}|\varepsilon_1&gt;-\mathbf{x}_1&#39;\boldsymbol\beta_1,\mathbf{x})\nonumber\\
+&amp;=&amp; \mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2\frac{\phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1)}{1 - \Phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1)}\nonumber\\
+&amp;=&amp; \mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2\frac{\phi(\mathbf{x}_1&#39;\boldsymbol\beta_1)}{\Phi(\mathbf{x}_1&#39;\boldsymbol\beta_1)}=\mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2\lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1),\tag{6.5}
+\end{eqnarray}\]</span>
+and:
+<span class="math display">\[\begin{eqnarray*}
+\mathbb{E}(y_2^*|y_1=0,\mathbf{x}) &amp;=&amp;  \mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2\mathbb{E}(y_1^*-\mathbf{x}_1&#39;\boldsymbol\beta_1|\varepsilon_1\le-\mathbf{x}_1&#39;\boldsymbol\beta_1,\mathbf{x})\\
+&amp;=&amp; \mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho\sigma_2\frac{\phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1)}{1 - \Phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1)}\\
+&amp;=&amp; \mathbf{x}_2&#39;\boldsymbol\beta_2 - \rho\sigma_2\frac{\phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1)}{\Phi(-\mathbf{x}_1&#39;\boldsymbol\beta_1)}=\mathbf{x}_2&#39;\boldsymbol\beta_2 - \rho\sigma_2\lambda(-\mathbf{x}_1&#39;\boldsymbol\beta_1).
+\end{eqnarray*}\]</span></p>
+<p><strong>Heckman procedure</strong></p>
+<p>As for tobit models (Section <a href="tobit-selection.html#tobit">6.1</a>), we can use the Heckman procedure to estimate this model. Eq. <a href="tobit-selection.html#eq:y2y11">(6.5)</a> shows that <span class="math inline">\(\mathbb{E}(y_2^*|y_1=1,\mathbf{x}) \ne  \mathbf{x}_2&#39;\boldsymbol\beta_2\)</span> when <span class="math inline">\(\rho \ne 0\)</span>. Therefore, the OLS approach yields biased estimates based when it is employed only on the sub-sample where <span class="math inline">\(y_1=1\)</span>.</p>
+<p>The Heckman two-step procedure (or “Heckit”) consists in replacing <span class="math inline">\(\lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1)\)</span> appearing in Eq. <a href="tobit-selection.html#eq:y2y11">(6.5)</a> with a consistent estimate of it. More precisely:</p>
+<ol style="list-style-type: decimal">
+<li>Get an estimate <span class="math inline">\(\widehat{\boldsymbol\beta_1}\)</span> of <span class="math inline">\(\boldsymbol\beta_1\)</span> (probit regression of <span class="math inline">\(y_1\)</span> on <span class="math inline">\(\mathbf{x}_1\)</span>).</li>
+<li>Run the OLS regression (using only data associated with <span class="math inline">\(y_1=1\)</span>):
+<span class="math display" id="eq:OLSregHecki\tag{6.6}on}(#eq:OLSregHeckit)
+y_2  = \mathbf{x}_2&#39;\boldsymbol\beta_2 + \rho \sigma_2 \lambda(\mathbf{x}_1&#39;\widehat{\boldsymbol\beta_1}) + \varepsilon_2,
+\end{equation}\]</span>
+considering <span class="math inline">\(\lambda(\mathbf{x}_1&#39;\widehat{\boldsymbol\beta_1})\)</span> as a regressor.</li>
+</ol>
+<p>How to estimate <span class="math inline">\(\sigma_2^2\)</span>? By Eq. <a href="append.html#eq:Vtrunc">(8.6)</a>, we have:
+<span class="math display">\[
+\mathbb{V}ar(y_2|y_1^*&gt;0,\mathbf{x}) = \mathbb{V}ar(\varepsilon_2|\varepsilon_1&gt;-\mathbf{x}_1&#39;\boldsymbol\beta_1,\mathbf{x}).
+\]</span>
+Using that <span class="math inline">\(\varepsilon_2\)</span> can be decomposed as <span class="math inline">\(\rho\sigma_2\varepsilon_1 + \xi\)</span>, where <span class="math inline">\(\xi \sim \mathcal{N}(0,\sigma_2^2(1-\rho^2))\)</span> is independent from <span class="math inline">\(\varepsilon_1\)</span>, we get:
+<span class="math display">\[
+\mathbb{V}ar(y_2|y_1^*&gt;0,\mathbf{x}) = \sigma_2^2(1-\rho^2) + \rho^2\sigma_2^2 \mathbb{V}ar(\varepsilon_1|\varepsilon_1&gt;-\mathbf{x}_1&#39;\boldsymbol\beta_1,\mathbf{x}).
+\]</span>
+Using Eq. <a href="append.html#eq:Vtrunc2">(8.7)</a>, we get:
+<span class="math display">\[
+\mathbb{V}ar(\varepsilon_1|\varepsilon_1&gt;-\mathbf{x}_1&#39;\boldsymbol\beta_1,\mathbf{x}) = 1 - \mathbf{x}_1&#39;\boldsymbol\beta_1 \lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1) - \lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1)^2,
+\]</span>
+which gives
+<span class="math display">\[\begin{eqnarray*}
+\mathbb{V}ar(y_2|y_1^*&gt;0,\mathbf{x}) &amp;=&amp; \sigma_2^2(1-\rho^2) + \rho^2\sigma_2^2 (1 - \mathbf{x}_1&#39;\boldsymbol\beta_1 \lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1) - \lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1)^2)\\
+&amp;=&amp; \sigma_2^2 - \rho^2\sigma_2^2 \left(\mathbf{x}_1&#39;\boldsymbol\beta_1 \lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1) + \lambda(\mathbf{x}_1&#39;\boldsymbol\beta_1)^2\right),
+\end{eqnarray*}\]</span>
+and, finally:
+<span class="math display">\[
+\sigma_2^2 \approx \widehat{\mathbb{V}ar}(y_2|y_1^*&gt;0,\mathbf{x}) + \widehat{\rho \sigma_2}^2 \left(\mathbf{x}_1&#39;\widehat{\boldsymbol\beta_1} \lambda(\mathbf{x}_1&#39;\widehat{\boldsymbol\beta_1}) + \lambda(\mathbf{x}_1&#39;\widehat{\boldsymbol\beta_1})^2\right).
+\]</span></p>
+<p>The Heckman procedure is computationally simple. Although computational costs are no longer an issue, the two-step solution allows certain generalisations more easily than ML, and is more robust in certain circumstances. The computation of parameter standard errors is fairly complicated because of the two steps (see <span class="citation">Cameron and Trivedi (<a href="#ref-Cameron_Trivedi_2005">2005</a>)</span>, Subsection 16.10.2). Bootstrap can be resorted to.</p>
+<div class="example">
+<p><span id="exm:WageSample" class="example"><strong>Example 6.2  (Wage prediction) </strong></span>We now use the historical <span class="citation">Mroz (<a href="#ref-Mroz_1987">1987</a>)</span> dataset to model wages observed for labour-force participants. Nonparticipation is a selection event, rather than evidence that a latent wage was censored at zero. Age, young children and husband’s wage enter the participation equation but are excluded from the wage equation; these are substantive exclusion assumptions, not facts established by the estimator.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="tobit-selection.html#cb77-1" tabindex="-1"></a><span class="fu">library</span>(sampleSelection)</span>
+<span id="cb77-2"><a href="tobit-selection.html#cb77-2" tabindex="-1"></a><span class="fu">library</span>(AER)</span>
+<span id="cb77-3"><a href="tobit-selection.html#cb77-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;Mroz87&quot;</span>)</span>
+<span id="cb77-4"><a href="tobit-selection.html#cb77-4" tabindex="-1"></a>Mroz87<span class="sc">$</span>lfp.yesno <span class="ot">&lt;-</span> <span class="cn">NaN</span></span>
+<span id="cb77-5"><a href="tobit-selection.html#cb77-5" tabindex="-1"></a>Mroz87<span class="sc">$</span>lfp.yesno[Mroz87<span class="sc">$</span>lfp<span class="sc">==</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">&quot;yes&quot;</span></span>
+<span id="cb77-6"><a href="tobit-selection.html#cb77-6" tabindex="-1"></a>Mroz87<span class="sc">$</span>lfp.yesno[Mroz87<span class="sc">$</span>lfp<span class="sc">==</span><span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="st">&quot;no&quot;</span></span>
+<span id="cb77-7"><a href="tobit-selection.html#cb77-7" tabindex="-1"></a>Mroz87<span class="sc">$</span>lfp.yesno <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(Mroz87<span class="sc">$</span>lfp.yesno)</span>
+<span id="cb77-8"><a href="tobit-selection.html#cb77-8" tabindex="-1"></a><span class="co">#Logit &amp; Probit (selection equation)</span></span>
+<span id="cb77-9"><a href="tobit-selection.html#cb77-9" tabindex="-1"></a>logitW <span class="ot">&lt;-</span> <span class="fu">glm</span>(lfp <span class="sc">~</span> age <span class="sc">+</span> <span class="fu">I</span>( age<span class="sc">^</span><span class="dv">2</span> ) <span class="sc">+</span> kids5 <span class="sc">+</span> huswage <span class="sc">+</span> educ,</span>
+<span id="cb77-10"><a href="tobit-selection.html#cb77-10" tabindex="-1"></a>              <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">&quot;logit&quot;</span>), <span class="at">data =</span> Mroz87) </span>
+<span id="cb77-11"><a href="tobit-selection.html#cb77-11" tabindex="-1"></a>probitW <span class="ot">&lt;-</span> <span class="fu">glm</span>(lfp <span class="sc">~</span> age <span class="sc">+</span> <span class="fu">I</span>( age<span class="sc">^</span><span class="dv">2</span> ) <span class="sc">+</span> kids5 <span class="sc">+</span> huswage <span class="sc">+</span> educ,</span>
+<span id="cb77-12"><a href="tobit-selection.html#cb77-12" tabindex="-1"></a>               <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">&quot;probit&quot;</span>), <span class="at">data =</span> Mroz87) </span>
+<span id="cb77-13"><a href="tobit-selection.html#cb77-13" tabindex="-1"></a><span class="co"># OLS for outcome:</span></span>
+<span id="cb77-14"><a href="tobit-selection.html#cb77-14" tabindex="-1"></a>ols1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(wage) <span class="sc">~</span> educ<span class="sc">+</span>exper<span class="sc">+</span><span class="fu">I</span>( exper<span class="sc">^</span><span class="dv">2</span> )<span class="sc">+</span>city,<span class="at">data=</span><span class="fu">subset</span>(Mroz87,lfp<span class="sc">==</span><span class="dv">1</span>))</span>
+<span id="cb77-15"><a href="tobit-selection.html#cb77-15" tabindex="-1"></a><span class="co"># Two-step Heckman estimation</span></span>
+<span id="cb77-16"><a href="tobit-selection.html#cb77-16" tabindex="-1"></a>heckvan <span class="ot">&lt;-</span> </span>
+<span id="cb77-17"><a href="tobit-selection.html#cb77-17" tabindex="-1"></a>  <span class="fu">heckit</span>( lfp <span class="sc">~</span> age <span class="sc">+</span> <span class="fu">I</span>( age<span class="sc">^</span><span class="dv">2</span> ) <span class="sc">+</span> kids5 <span class="sc">+</span> huswage <span class="sc">+</span> educ, <span class="co"># selection equation</span></span>
+<span id="cb77-18"><a href="tobit-selection.html#cb77-18" tabindex="-1"></a>          <span class="fu">log</span>(wage) <span class="sc">~</span> educ <span class="sc">+</span> exper <span class="sc">+</span> <span class="fu">I</span>( exper<span class="sc">^</span><span class="dv">2</span> ) <span class="sc">+</span> city, <span class="co"># outcome equation</span></span>
+<span id="cb77-19"><a href="tobit-selection.html#cb77-19" tabindex="-1"></a>          <span class="at">data=</span>Mroz87 )</span>
+<span id="cb77-20"><a href="tobit-selection.html#cb77-20" tabindex="-1"></a><span class="co"># Maximun likelihood estimation of selection model:</span></span>
+<span id="cb77-21"><a href="tobit-selection.html#cb77-21" tabindex="-1"></a>ml <span class="ot">&lt;-</span> <span class="fu">selection</span>(lfp<span class="sc">~</span>age<span class="sc">+</span><span class="fu">I</span>(age<span class="sc">^</span><span class="dv">2</span>)<span class="sc">+</span>kids5<span class="sc">+</span>huswage<span class="sc">+</span>educ, </span>
+<span id="cb77-22"><a href="tobit-selection.html#cb77-22" tabindex="-1"></a>                <span class="fu">log</span>(wage)<span class="sc">~</span>educ<span class="sc">+</span>exper<span class="sc">+</span><span class="fu">I</span>(exper<span class="sc">^</span><span class="dv">2</span>)<span class="sc">+</span>city, <span class="at">data =</span> Mroz87)</span>
+<span id="cb77-23"><a href="tobit-selection.html#cb77-23" tabindex="-1"></a><span class="co"># Print selection-equation estimates:</span></span>
+<span id="cb77-24"><a href="tobit-selection.html#cb77-24" tabindex="-1"></a><span class="fu">model_table</span>(logitW,probitW,heckvan,ml,<span class="at">no.space =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb77-25"><a href="tobit-selection.html#cb77-25" tabindex="-1"></a>          <span class="at">selection.equation =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+lfp
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em>logistic</em>
+</td>
+<td>
+<em>probit</em>
+</td>
+<td>
+<em>Heckman</em>
+</td>
+<td>
+<em>selection</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em></em>
+</td>
+<td>
+<em></em>
+</td>
+<td>
+<em>selection</em>
+</td>
+<td>
+<em></em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+<td>
+(3)
+</td>
+<td>
+(4)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+age
+</td>
+<td>
+0.012
+</td>
+<td>
+0.010
+</td>
+<td>
+0.010
+</td>
+<td>
+0.010
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.114)
+</td>
+<td>
+(0.069)
+</td>
+<td>
+(0.069)
+</td>
+<td>
+(0.069)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+I(age2)
+</td>
+<td>
+-0.001
+</td>
+<td>
+-0.0005
+</td>
+<td>
+-0.0005
+</td>
+<td>
+-0.0005
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.001)
+</td>
+<td>
+(0.001)
+</td>
+<td>
+(0.001)
+</td>
+<td>
+(0.001)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+kids5
+</td>
+<td>
+-1.409<sup>***</sup>
+</td>
+<td>
+-0.855<sup>***</sup>
+</td>
+<td>
+-0.855<sup>***</sup>
+</td>
+<td>
+-0.854<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.198)
+</td>
+<td>
+(0.116)
+</td>
+<td>
+(0.115)
+</td>
+<td>
+(0.116)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+huswage
+</td>
+<td>
+-0.069<sup>***</sup>
+</td>
+<td>
+-0.042<sup>***</sup>
+</td>
+<td>
+-0.042<sup>***</sup>
+</td>
+<td>
+-0.042<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.020)
+</td>
+<td>
+(0.012)
+</td>
+<td>
+(0.012)
+</td>
+<td>
+(0.013)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+educ
+</td>
+<td>
+0.244<sup>***</sup>
+</td>
+<td>
+0.148<sup>***</sup>
+</td>
+<td>
+0.148<sup>***</sup>
+</td>
+<td>
+0.148<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.040)
+</td>
+<td>
+(0.024)
+</td>
+<td>
+(0.023)
+</td>
+<td>
+(0.024)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Constant
+</td>
+<td>
+-0.938
+</td>
+<td>
+-0.620
+</td>
+<td>
+-0.620
+</td>
+<td>
+-0.615
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(2.508)
+</td>
+<td>
+(1.506)
+</td>
+<td>
+(1.516)
+</td>
+<td>
+(1.518)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+753
+</td>
+<td>
+753
+</td>
+<td>
+753
+</td>
+<td>
+753
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+R<sup>2</sup>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.158
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Adjusted R<sup>2</sup>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.148
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+-459.955
+</td>
+<td>
+-459.901
+</td>
+<td>
+</td>
+<td>
+-891.177
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Akaike Inf. Crit.
+</td>
+<td>
+931.910
+</td>
+<td>
+931.802
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+rho
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.018
+</td>
+<td>
+0.014 (0.203)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Inverse Mills Ratio
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.012 (0.152)
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="4" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="tobit-selection.html#cb78-1" tabindex="-1"></a><span class="co"># Print outcome-equation estimates:</span></span>
+<span id="cb78-2"><a href="tobit-selection.html#cb78-2" tabindex="-1"></a><span class="fu">model_table</span>(ols1,heckvan,ml,<span class="at">no.space =</span> <span class="cn">TRUE</span>,<span class="at">omit.stat =</span> <span class="st">&quot;f&quot;</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="3">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="3">
+log(wage)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em>OLS</em>
+</td>
+<td>
+<em>Heckman</em>
+</td>
+<td>
+<em>selection</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em></em>
+</td>
+<td>
+<em>selection</em>
+</td>
+<td>
+<em></em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+<td>
+(3)
+</td>
+</tr>
+<tr>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+educ
+</td>
+<td>
+0.106<sup>***</sup>
+</td>
+<td>
+0.106<sup>***</sup>
+</td>
+<td>
+0.106<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.014)
+</td>
+<td>
+(0.017)
+</td>
+<td>
+(0.017)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+exper
+</td>
+<td>
+0.041<sup>***</sup>
+</td>
+<td>
+0.041<sup>***</sup>
+</td>
+<td>
+0.041<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.013)
+</td>
+<td>
+(0.013)
+</td>
+<td>
+(0.013)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+I(exper2)
+</td>
+<td>
+-0.001<sup>**</sup>
+</td>
+<td>
+-0.001<sup>**</sup>
+</td>
+<td>
+-0.001<sup>**</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.0004)
+</td>
+<td>
+(0.0004)
+</td>
+<td>
+(0.0004)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+city
+</td>
+<td>
+0.054
+</td>
+<td>
+0.053
+</td>
+<td>
+0.053
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.068)
+</td>
+<td>
+(0.069)
+</td>
+<td>
+(0.069)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Constant
+</td>
+<td>
+-0.531<sup>***</sup>
+</td>
+<td>
+-0.547<sup>*</sup>
+</td>
+<td>
+-0.544<sup>**</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.199)
+</td>
+<td>
+(0.289)
+</td>
+<td>
+(0.272)
+</td>
+</tr>
+<tr>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+428
+</td>
+<td>
+753
+</td>
+<td>
+753
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+R<sup>2</sup>
+</td>
+<td>
+0.158
+</td>
+<td>
+0.158
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Adjusted R<sup>2</sup>
+</td>
+<td>
+0.150
+</td>
+<td>
+0.148
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+-891.177
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+rho
+</td>
+<td>
+</td>
+<td>
+0.018
+</td>
+<td>
+0.014 (0.203)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Inverse Mills Ratio
+</td>
+<td>
+</td>
+<td>
+0.012 (0.152)
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Residual Std. Error
+</td>
+<td>
+0.667 (df = 423)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="3" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="recapbox">
+<p><strong>Chapter recap.</strong> Censoring retains boundary observations; truncation omits them. Selection can correlate the observation rule with the outcome disturbance. Functional-form identification should be distinguished from a credible excluded selection variable.</p>
+</div>
+</div>
+<div id="tobit-exercises" class="section level2 hasAnchor" number="6.3">
+<h2><span class="header-section-number">6.3</span> Exercises<a href="tobit-selection.html#tobit-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-tobit-2025-q-tobit" class="exercise"><strong>Exercise 6.1  (Latent and observed outcomes) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="tobit-selection.html#tobit">6.1</a>.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>We consider a tobit model where the observed variable is denoted by <span class="math inline">\(y_i\)</span> (for entity <span class="math inline">\(i\)</span>) and the associated latent variable is given by:
+<span class="math display">\[
+y_i^* = \boldsymbol\beta&#39;**x**_i + \varepsilon_i,
+\]</span>
+where <span class="math inline">\(\varepsilon_i \sim \,i.i.d.\,\mathcal{N}(0,\sigma^2)\)</span>.</p>
+<p>Data are censored from below at 0. That is, <span class="math inline">\(y_i = y_i^*\)</span> if <span class="math inline">\(y_i^*&gt;0\)</span> and <span class="math inline">\(y_i = 0\)</span> otherwise.</p>
+<ol style="list-style-type: decimal">
+<li><p>We have <span class="math inline">\(\mathbb{P}(y_i \ge y_i^*|**x**_i)=1\)</span>.</p></li>
+<li><p>Under correct specification, identification, independent sampling and standard regularity conditions, the MLE of <span class="math inline">\(\boldsymbol\beta\)</span> is consistent.</p></li>
+<li><p>If the estimation sample was infinite, the OLS estimate in the regression of <span class="math inline">\(y_i\)</span> on <span class="math inline">\(**x**_i\)</span> would be equal to <span class="math inline">\(\boldsymbol\beta\)</span>.</p></li>
+<li><p>We have <span class="math inline">\(\mathbb{E}(y_i|**x**_i) &lt; \beta&#39;**x**_i\)</span>.</p></li>
+<li><p>In a hypothetical survey, the recording rule is exactly <span class="math inline">\(y_i=\max(0,y_i^*)\)</span>, with a correctly specified Gaussian latent income equation and no additional nonresponse. A Gaussian Tobit likelihood can represent this recording rule.</p></li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-tobit-2026-q-censoringselection" class="exercise"><strong>Exercise 6.2  (Censoring and truncation) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="tobit-selection.html#tobit">6.1</a>.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>Consider the latent-variable model
+<span class="math display">\[
+y_i^* = \mathbf{x}_i&#39;\boldsymbol\beta + \varepsilon_i,
+\]</span>
+with <span class="math inline">\(\varepsilon_i \sim i.i.d.\;\mathcal{N}(0,\sigma^2)\)</span>. We distinguish two cases:</p>
+<ol style="list-style-type: decimal">
+<li><p>left-censoring at 0: <span class="math inline">\(y_i=y_i^*\)</span> if <span class="math inline">\(y_i^*&gt;0\)</span> and <span class="math inline">\(y_i=0\)</span> otherwise;</p></li>
+<li><p>left-truncation at 0: <span class="math inline">\(y_i=y_i^*\)</span> if <span class="math inline">\(y_i^*&gt;0\)</span> and the observation is missing otherwise.</p></li>
+<li><p>In the Gaussian Tobit model, the error term <span class="math inline">\(\varepsilon_i\)</span> is assumed to be normally distributed.</p></li>
+<li><p>In the censored Gaussian Tobit model, increasing <span class="math inline">\(\mathbf{x}_i&#39;\boldsymbol\beta\)</span> increases the probability that the observed outcome is strictly positive.</p></li>
+<li><p>Under left truncation at 0, the conditional mean of the observed outcomes is generally smaller than <span class="math inline">\(\mathbf{x}_i&#39;\boldsymbol\beta\)</span>.</p></li>
+<li><p>Tobit censoring and sample-selection problems are conceptually identical, so the same model should always be used.</p></li>
+<li><p>In the censored Gaussian Tobit model, OLS regression of the observed <span class="math inline">\(y_i\)</span> on <span class="math inline">\(\mathbf{x}_i\)</span> is always consistent for <span class="math inline">\(\boldsymbol\beta\)</span>.</p></li>
+</ol>
+</div>
+</div>
+
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Cameron_Trivedi_2005" class="csl-entry">
+Cameron, A. Colin, and Pravin K. Trivedi. 2005. <em>Microeconometrics: Methods and Applications</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511751967">https://doi.org/10.1017/CBO9780511751967</a>.
+</div>
+<div id="ref-Duan_et_al_1983" class="csl-entry">
+Duan, Naihua, Willard G. Manning, Carl N. Morris, and Joseph P. Newhouse. 1983. <span>“A Comparison of Alternative Models for the Demand for Medical Care.”</span> <em>Journal of Business &amp; Economic Statistics</em> 1 (2): 115–26. <a href="http://www.jstor.org/stable/1391852">http://www.jstor.org/stable/1391852</a>.
+</div>
+<div id="ref-Mroz_1987" class="csl-entry">
+Mroz, Thomas A. 1987. <span>“The Sensitivity of an Empirical Model of Married Women’s Hours of Work to Economic and Statistical Assumptions.”</span> <em>Econometrica</em> 55 (4): 765–99. <a href="http://www.jstor.org/stable/1911029">http://www.jstor.org/stable/1911029</a>.
+</div>
+<div id="ref-Tobin_1956" class="csl-entry">
+Tobin, James. 1956. <span>“Estimation of Relationships for Limited Dependent Variables.”</span> Cowles Foundation Discussion Papers 3R. Cowles Foundation for Research in Economics, Yale University. <a href="https://EconPapers.repec.org/RePEc:cwl:cwldpp:3r">https://EconPapers.repec.org/RePEc:cwl:cwldpp:3r</a>.
+</div>
+</div>
+<div class="footnotes">
+<hr />
+<ol start="11">
+<li id="fn11"><p>See 16.10.2 of <span class="citation">Cameron and Trivedi (<a href="#ref-Cameron_Trivedi_2005">2005</a>)</span> for the derivation of asymptotic standard errors of <span class="math inline">\(\boldsymbol\beta\)</span>.<a href="tobit-selection.html#fnref11" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="multiple-choice-models.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="count-data.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/jrenne/MicroEc_bookdown/edit/main/06-TobitSampleSelect.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["MicroEc.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 7 Models of Count Data | Micro-Econometrics</title>
+  <meta name="description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 7 Models of Count Data | Micro-Econometrics" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  <meta name="github-repo" content="jrenne/MicroEc_bookdown" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 7 Models of Count Data | Micro-Econometrics" />
+  
+  <meta name="twitter:description" content="Microeconometric methods for regression, panels, discrete choices, selection and counts, with simulations, applications and exercises." />
+  
+
+<meta name="author" content="Jean-Paul Renne" />
+
+
+<meta name="date" content="2026-11-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="tobit-selection.html"/>
+<link rel="next" href="append.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/codefolding-lua-1.1/codefolding-lua.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Micro-Econometrics</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="ChapterLS.html"><a href="ChapterLS.html"><i class="fa fa-check"></i><b>1</b> Linear regressions</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="ChapterLS.html"><a href="ChapterLS.html#linearHyp"><i class="fa fa-check"></i><b>1.1</b> Hypotheses</a></li>
+<li class="chapter" data-level="1.2" data-path="ChapterLS.html"><a href="ChapterLS.html#LSquares"><i class="fa fa-check"></i><b>1.2</b> Least-squares estimation</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="ChapterLS.html"><a href="ChapterLS.html#derivation-of-the-ols-formula"><i class="fa fa-check"></i><b>1.2.1</b> Derivation of the OLS formula</a></li>
+<li class="chapter" data-level="1.2.2" data-path="ChapterLS.html"><a href="ChapterLS.html#properties-of-the-ols-estimate-small-sample"><i class="fa fa-check"></i><b>1.2.2</b> Properties of the OLS estimate (small sample)</a></li>
+<li class="chapter" data-level="1.2.3" data-path="ChapterLS.html"><a href="ChapterLS.html#goodness-of-fit"><i class="fa fa-check"></i><b>1.2.3</b> Goodness of fit</a></li>
+<li class="chapter" data-level="1.2.4" data-path="ChapterLS.html"><a href="ChapterLS.html#inference-and-confidence-intervals-in-small-sample"><i class="fa fa-check"></i><b>1.2.4</b> Inference and confidence intervals (in small sample)</a></li>
+<li class="chapter" data-level="1.2.5" data-path="ChapterLS.html"><a href="ChapterLS.html#Ftest"><i class="fa fa-check"></i><b>1.2.5</b> Testing a set of linear restrictions</a></li>
+<li class="chapter" data-level="1.2.6" data-path="ChapterLS.html"><a href="ChapterLS.html#largeSample"><i class="fa fa-check"></i><b>1.2.6</b> Large-sample properties</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="ChapterLS.html"><a href="ChapterLS.html#CommonPitfalls"><i class="fa fa-check"></i><b>1.3</b> Common pitfalls in linear regressions</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="ChapterLS.html"><a href="ChapterLS.html#multicollinearity"><i class="fa fa-check"></i><b>1.3.1</b> Multicollinearity</a></li>
+<li class="chapter" data-level="1.3.2" data-path="ChapterLS.html"><a href="ChapterLS.html#Omitted"><i class="fa fa-check"></i><b>1.3.2</b> Omitted variables</a></li>
+<li class="chapter" data-level="1.3.3" data-path="ChapterLS.html"><a href="ChapterLS.html#irrelevant"><i class="fa fa-check"></i><b>1.3.3</b> Irrelevant variable</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="ChapterLS.html"><a href="ChapterLS.html#regression-prediction-intervals"><i class="fa fa-check"></i><b>1.4</b> Confidence and prediction intervals</a></li>
+<li class="chapter" data-level="1.5" data-path="ChapterLS.html"><a href="ChapterLS.html#IV"><i class="fa fa-check"></i><b>1.5</b> Instrumental Variables</a></li>
+<li class="chapter" data-level="1.6" data-path="ChapterLS.html"><a href="ChapterLS.html#regression-grm"><i class="fa fa-check"></i><b>1.6</b> General Regression Model (GRM) and robust covariance matrices</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="ChapterLS.html"><a href="ChapterLS.html#presentation-of-the-general-regression-model-grm"><i class="fa fa-check"></i><b>1.6.1</b> Presentation of the General Regression Model (GRM)</a></li>
+<li class="chapter" data-level="1.6.2" data-path="ChapterLS.html"><a href="ChapterLS.html#GLS"><i class="fa fa-check"></i><b>1.6.2</b> Generalized Least Squares</a></li>
+<li class="chapter" data-level="1.6.3" data-path="ChapterLS.html"><a href="ChapterLS.html#asymptotic-properties-of-the-ols-estimator-in-the-grm-framework"><i class="fa fa-check"></i><b>1.6.3</b> Asymptotic properties of the OLS estimator in the GRM framework</a></li>
+<li class="chapter" data-level="1.6.4" data-path="ChapterLS.html"><a href="ChapterLS.html#HAC"><i class="fa fa-check"></i><b>1.6.4</b> HAC-robust covariance matrices</a></li>
+<li class="chapter" data-level="1.6.5" data-path="ChapterLS.html"><a href="ChapterLS.html#Clusters"><i class="fa fa-check"></i><b>1.6.5</b> Cluster-robust covariance matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="ChapterLS.html"><a href="ChapterLS.html#shrinkage"><i class="fa fa-check"></i><b>1.7</b> Shrinkage methods</a></li>
+<li class="chapter" data-level="1.8" data-path="ChapterLS.html"><a href="ChapterLS.html#regressions-recap"><i class="fa fa-check"></i><b>1.8</b> Chapter recap</a></li>
+<li class="chapter" data-level="1.9" data-path="ChapterLS.html"><a href="ChapterLS.html#regressions-exercises"><i class="fa fa-check"></i><b>1.9</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="Panel.html"><a href="Panel.html"><i class="fa fa-check"></i><b>2</b> Panel regressions</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="Panel.html"><a href="Panel.html#specification-and-notation"><i class="fa fa-check"></i><b>2.1</b> Specification and notation</a></li>
+<li class="chapter" data-level="2.2" data-path="Panel.html"><a href="Panel.html#panel-cases"><i class="fa fa-check"></i><b>2.2</b> Three standard cases</a></li>
+<li class="chapter" data-level="2.3" data-path="Panel.html"><a href="Panel.html#FixedEffect"><i class="fa fa-check"></i><b>2.3</b> Estimation of fixed-effects models</a></li>
+<li class="chapter" data-level="2.4" data-path="Panel.html"><a href="Panel.html#RandomEffect"><i class="fa fa-check"></i><b>2.4</b> Estimation of random effects models</a></li>
+<li class="chapter" data-level="2.5" data-path="Panel.html"><a href="Panel.html#DynPanel"><i class="fa fa-check"></i><b>2.5</b> Dynamic panel regressions</a></li>
+<li class="chapter" data-level="2.6" data-path="Panel.html"><a href="Panel.html#program-evaluation"><i class="fa fa-check"></i><b>2.6</b> Introduction to program evaluation</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="Panel.html"><a href="Panel.html#presentation-of-the-problem"><i class="fa fa-check"></i><b>2.6.1</b> Presentation of the problem</a></li>
+<li class="chapter" data-level="2.6.2" data-path="Panel.html"><a href="Panel.html#randomized-controlled-trials-rcts"><i class="fa fa-check"></i><b>2.6.2</b> Randomized controlled trials (RCTs)</a></li>
+<li class="chapter" data-level="2.6.3" data-path="Panel.html"><a href="Panel.html#did"><i class="fa fa-check"></i><b>2.6.3</b> Difference-in-differences (DiD) approach</a></li>
+<li class="chapter" data-level="2.6.4" data-path="Panel.html"><a href="Panel.html#application-speed-cameras-and-injury-crashes-in-france"><i class="fa fa-check"></i><b>2.6.4</b> Application: speed cameras and injury crashes in France</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="Panel.html"><a href="Panel.html#panel-recap"><i class="fa fa-check"></i><b>2.7</b> Chapter recap</a></li>
+<li class="chapter" data-level="2.8" data-path="Panel.html"><a href="Panel.html#panel-exercises"><i class="fa fa-check"></i><b>2.8</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="estimation-methods.html"><a href="estimation-methods.html"><i class="fa fa-check"></i><b>3</b> Estimation methods</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="estimation-methods.html"><a href="estimation-methods.html#secGMM"><i class="fa fa-check"></i><b>3.1</b> Generalized Method of Moments (GMM)</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="estimation-methods.html"><a href="estimation-methods.html#definition-of-the-gmm-estimator"><i class="fa fa-check"></i><b>3.1.1</b> Definition of the GMM estimator</a></li>
+<li class="chapter" data-level="3.1.2" data-path="estimation-methods.html"><a href="estimation-methods.html#asymptotic-distribution-of-the-gmm-estimator"><i class="fa fa-check"></i><b>3.1.2</b> Asymptotic distribution of the GMM estimator</a></li>
+<li class="chapter" data-level="3.1.3" data-path="estimation-methods.html"><a href="estimation-methods.html#overidentif"><i class="fa fa-check"></i><b>3.1.3</b> Testing hypotheses in the GMM framework</a></li>
+<li class="chapter" data-level="3.1.4" data-path="estimation-methods.html"><a href="estimation-methods.html#application-wind-prices-and-swiss-hydropower"><i class="fa fa-check"></i><b>3.1.4</b> Application: wind, prices and Swiss hydropower</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="estimation-methods.html"><a href="estimation-methods.html#secMLE"><i class="fa fa-check"></i><b>3.2</b> Maximum likelihood estimation</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="estimation-methods.html"><a href="estimation-methods.html#intuition-waiting-times"><i class="fa fa-check"></i><b>3.2.1</b> Intuition: waiting times</a></li>
+<li class="chapter" data-level="3.2.2" data-path="estimation-methods.html"><a href="estimation-methods.html#definition-and-properties"><i class="fa fa-check"></i><b>3.2.2</b> Definition and properties</a></li>
+<li class="chapter" data-level="3.2.3" data-path="estimation-methods.html"><a href="estimation-methods.html#mle-in-practice"><i class="fa fa-check"></i><b>3.2.3</b> MLE in practice</a></li>
+<li class="chapter" data-level="3.2.4" data-path="estimation-methods.html"><a href="estimation-methods.html#application-a-default-payment-probability"><i class="fa fa-check"></i><b>3.2.4</b> Application: a default-payment probability</a></li>
+<li class="chapter" data-level="3.2.5" data-path="estimation-methods.html"><a href="estimation-methods.html#TestMLE"><i class="fa fa-check"></i><b>3.2.5</b> Test procedures</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="estimation-methods.html"><a href="estimation-methods.html#bayesian"><i class="fa fa-check"></i><b>3.3</b> Bayesian approach</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="estimation-methods.html"><a href="estimation-methods.html#from-prior-to-posterior"><i class="fa fa-check"></i><b>3.3.1</b> From prior to posterior</a></li>
+<li class="chapter" data-level="3.3.2" data-path="estimation-methods.html"><a href="estimation-methods.html#markov-chain-monte-carlo"><i class="fa fa-check"></i><b>3.3.2</b> Markov chain Monte Carlo</a></li>
+<li class="chapter" data-level="3.3.3" data-path="estimation-methods.html"><a href="estimation-methods.html#application-check-mcmc-against-the-exact-posterior"><i class="fa fa-check"></i><b>3.3.3</b> Application: check MCMC against the exact posterior</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="estimation-methods.html"><a href="estimation-methods.html#estimation-recap"><i class="fa fa-check"></i><b>3.4</b> Chapter recap</a></li>
+<li class="chapter" data-level="3.5" data-path="estimation-methods.html"><a href="estimation-methods.html#estimation-exercises"><i class="fa fa-check"></i><b>3.5</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="binary-choice-models.html"><a href="binary-choice-models.html"><i class="fa fa-check"></i><b>4</b> Binary-choice models</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="binary-choice-models.html"><a href="binary-choice-models.html#latent"><i class="fa fa-check"></i><b>4.1</b> Latent-variable and utility interpretations</a></li>
+<li class="chapter" data-level="4.2" data-path="binary-choice-models.html"><a href="binary-choice-models.html#Avregressors"><i class="fa fa-check"></i><b>4.2</b> Alternative-varying regressors</a></li>
+<li class="chapter" data-level="4.3" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-estimation"><i class="fa fa-check"></i><b>4.3</b> Estimation</a></li>
+<li class="chapter" data-level="4.4" data-path="binary-choice-models.html"><a href="binary-choice-models.html#marginalFX"><i class="fa fa-check"></i><b>4.4</b> Marginal effects</a></li>
+<li class="chapter" data-level="4.5" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-fit"><i class="fa fa-check"></i><b>4.5</b> Goodness of fit</a></li>
+<li class="chapter" data-level="4.6" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-predictions"><i class="fa fa-check"></i><b>4.6</b> Predictions and ROC curves</a></li>
+<li class="chapter" data-level="4.7" data-path="binary-choice-models.html"><a href="binary-choice-models.html#historical-fishing-mode-application"><i class="fa fa-check"></i><b>4.7</b> Historical fishing-mode application</a></li>
+<li class="chapter" data-level="4.8" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-recap"><i class="fa fa-check"></i><b>4.8</b> Chapter recap</a></li>
+<li class="chapter" data-level="4.9" data-path="binary-choice-models.html"><a href="binary-choice-models.html#binary-exercises"><i class="fa fa-check"></i><b>4.9</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html"><i class="fa fa-check"></i><b>5</b> Multiple Choice Models</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#ordered-case"><i class="fa fa-check"></i><b>5.1</b> Ordered case</a></li>
+<li class="chapter" data-level="5.2" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#MNL"><i class="fa fa-check"></i><b>5.2</b> General multinomial logit model</a></li>
+<li class="chapter" data-level="5.3" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#nested-logits"><i class="fa fa-check"></i><b>5.3</b> Nested logits</a></li>
+<li class="chapter" data-level="5.4" data-path="multiple-choice-models.html"><a href="multiple-choice-models.html#multiple-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="tobit-selection.html"><a href="tobit-selection.html"><i class="fa fa-check"></i><b>6</b> Tobit and sample-selection models</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="tobit-selection.html"><a href="tobit-selection.html#tobit"><i class="fa fa-check"></i><b>6.1</b> Tobit models</a></li>
+<li class="chapter" data-level="6.2" data-path="tobit-selection.html"><a href="tobit-selection.html#SSM"><i class="fa fa-check"></i><b>6.2</b> Sample Selection Models</a></li>
+<li class="chapter" data-level="6.3" data-path="tobit-selection.html"><a href="tobit-selection.html#tobit-exercises"><i class="fa fa-check"></i><b>6.3</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="count-data.html"><a href="count-data.html"><i class="fa fa-check"></i><b>7</b> Models of Count Data</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="count-data.html"><a href="count-data.html#poisson-model"><i class="fa fa-check"></i><b>7.1</b> Poisson model</a></li>
+<li class="chapter" data-level="7.2" data-path="count-data.html"><a href="count-data.html#negative-binomial-model"><i class="fa fa-check"></i><b>7.2</b> Negative binomial model</a></li>
+<li class="chapter" data-level="7.3" data-path="count-data.html"><a href="count-data.html#hurdle-model"><i class="fa fa-check"></i><b>7.3</b> Hurdle model</a></li>
+<li class="chapter" data-level="7.4" data-path="count-data.html"><a href="count-data.html#zero-inflated-model"><i class="fa fa-check"></i><b>7.4</b> Zero-inflated model</a></li>
+<li class="chapter" data-level="7.5" data-path="count-data.html"><a href="count-data.html#count-exercises"><i class="fa fa-check"></i><b>7.5</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>8</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>8.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="8.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>8.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="8.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>8.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>8.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="8.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>8.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="8.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>8.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="8.3.4" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>8.3.4</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="append.html"><a href="append.html#GaussianVar"><i class="fa fa-check"></i><b>8.4</b> Some properties of Gaussian variables</a></li>
+<li class="chapter" data-level="8.5" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>8.5</b> Proofs</a></li>
+<li class="chapter" data-level="8.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>8.6</b> Statistical tables</a></li>
+<li class="chapter" data-level="8.7" data-path="append.html"><a href="append.html#additional-codes"><i class="fa fa-check"></i><b>8.7</b> Additional codes</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="append.html"><a href="append.html#App:GEV"><i class="fa fa-check"></i><b>8.7.1</b> Simulating GEV distributions</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="append.html"><a href="append.html#TS"><i class="fa fa-check"></i><b>8.8</b> Weak dependence and conditional prediction</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="data-appendix.html"><a href="data-appendix.html"><i class="fa fa-check"></i><b>9</b> Data appendix</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="data-appendix.html"><a href="data-appendix.html#data-accidents"><i class="fa fa-check"></i><b>9.1</b> Road accidents in Zurich</a></li>
+<li class="chapter" data-level="9.2" data-path="data-appendix.html"><a href="data-appendix.html#data-paris-weather"><i class="fa fa-check"></i><b>9.2</b> Daily accidents and rainfall in Paris</a></li>
+<li class="chapter" data-level="9.3" data-path="data-appendix.html"><a href="data-appendix.html#data-votes"><i class="fa fa-check"></i><b>9.3</b> Participation in Swiss federal votes</a></li>
+<li class="chapter" data-level="9.4" data-path="data-appendix.html"><a href="data-appendix.html#data-credit"><i class="fa fa-check"></i><b>9.4</b> Credit-card payment defaults</a></li>
+<li class="chapter" data-level="9.5" data-path="data-appendix.html"><a href="data-appendix.html#data-electricity"><i class="fa fa-check"></i><b>9.5</b> Residential electricity in Switzerland</a></li>
+<li class="chapter" data-level="9.6" data-path="data-appendix.html"><a href="data-appendix.html#data-us-recession"><i class="fa fa-check"></i><b>9.6</b> US recessions and Treasury yields</a></li>
+<li class="chapter" data-level="9.7" data-path="data-appendix.html"><a href="data-appendix.html#data-hydro"><i class="fa fa-check"></i><b>9.7</b> Swiss hydropower and wholesale electricity prices</a></li>
+<li class="chapter" data-level="9.8" data-path="data-appendix.html"><a href="data-appendix.html#data-radars"><i class="fa fa-check"></i><b>9.8</b> Speed cameras and injury crashes in France</a></li>
+<li class="chapter" data-level="9.9" data-path="data-appendix.html"><a href="data-appendix.html#data-apples"><i class="fa fa-check"></i><b>9.9</b> Additional data: Swiss apples and spring frost</a></li>
+<li class="chapter" data-level="9.10" data-path="data-appendix.html"><a href="data-appendix.html#data-micro"><i class="fa fa-check"></i><b>9.10</b> Additional microeconometric applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li class="book-license">© 2026 Jean-Paul Renne</li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Micro-Econometrics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="count-data" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">Chapter 7</span> Models of Count Data<a href="count-data.html#count-data" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><strong>Prerequisites.</strong> Linear regression, conditional probability, and maximum likelihood (Chapters <a href="ChapterLS.html#ChapterLS">1</a> and <a href="estimation-methods.html#estimation-methods">3</a>).</p>
+<p><strong>Learning objectives.</strong> Derive the Poisson score and marginal effects; distinguish conditional from unconditional dispersion; interpret NB2 heterogeneity; compare hurdle and zero-inflated probabilities.</p>
+<p>Count-data models aim at explaining dependent variables <span class="math inline">\(y_i\)</span> that take integer values. Typically, one may want to account for the number of doctor visits, of customers, of hospital stays, of borrowers’ defaults, of recreational trips, of accidents. Quite often, these data feature large proportion of zeros (see, e.g., Table 20.1 in <span class="citation">Cameron and Trivedi (<a href="#ref-Cameron_Trivedi_2005">2005</a>)</span>), and/or are skewed to the right.</p>
+<div id="poisson-model" class="section level2 hasAnchor" number="7.1">
+<h2><span class="header-section-number">7.1</span> Poisson model<a href="count-data.html#poisson-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The most basic count-data model is the Poisson model. In this model, we have <span class="math inline">\(y \sim \mathcal{P}(\mu)\)</span>, i.e.
+<span class="math display">\[
+\mathbb{P}(y=k) = \frac{\mu^k e^{-\mu}}{k!},
+\]</span>
+implying <span class="math inline">\(\mathbb{E}(y) = \mathbb{V}ar(y) = \mu\)</span>.</p>
+<p>the Poisson parameter, <span class="math inline">\(\mu\)</span>, is then assumed to depend on some observed variables, gathered in vector <span class="math inline">\(\mathbf{x}_i\)</span> for entity <span class="math inline">\(i\)</span>. To ensure that <span class="math inline">\(\mu_i \ge 0\)</span>, it is common to take <span class="math inline">\(\mu_i = \exp(\boldsymbol\beta&#39;\mathbf{x}_i)\)</span>, which gives:
+<span class="math display">\[
+y_i \sim \mathcal{P}(\exp[\boldsymbol\beta&#39;\mathbf{x}_i]).
+\]</span></p>
+<p>The Poisson regression is intrinsically heteroskedastic (since <span class="math inline">\(\mathbb{V}ar(y_i) = \mu_i = \exp(\boldsymbol\beta&#39;\mathbf{x}_i)\)</span>).</p>
+<p>Under the assumption of independence across entities, the log-likelihood is given by:
+<span class="math display">\[
+\log \mathcal{L}(\boldsymbol\beta;\mathbf{y},\mathbf{X}) = \sum_{i=1}^n (y_i \boldsymbol\beta&#39;\mathbf{x}_i - \exp[\boldsymbol\beta&#39;\mathbf{x}_i] - \ln[y_i!]).
+\]</span>
+The first-order condition to get the MLE is:
+<span class="math display" id="eq:FOCPoisson">\[\begin{equation}
+\sum_{i=1}^n (y_i - \exp[\boldsymbol\beta&#39;\mathbf{x}_i])\mathbf{x}_i = \underbrace{\mathbf{0}}_{K \times 1}. \tag{7.1}
+\end{equation}\]</span></p>
+<p>Equation <a href="count-data.html#eq:FOCPoisson">(7.1)</a> defines the Poisson pseudo-maximum-likelihood estimator even when the conditional distribution is not Poisson, provided the conditional mean is correctly specified and identification and regularity conditions hold. Robust covariance estimation is then required. By contrast, Gaussian maximum likelihood with constant variance minimizes squared residuals and has first-order condition <span class="math inline">\(\sum_i(y_i-\mu_i)\mu_i\mathbf{x}_i=0\)</span>; it is not generally the same estimator.</p>
+<p>Since <span class="math inline">\(\mathbb{E}(y_i|\mathbf{x}_i) = \exp(\boldsymbol\beta&#39;\mathbf{x}_i)\)</span>, we have:
+<span class="math display">\[
+y_i = \exp(\boldsymbol\beta&#39;\mathbf{x}_i) + \varepsilon_i,
+\]</span>
+with <span class="math inline">\(\mathbb{E}(\varepsilon_i|\mathbf{x}_i) = 0\)</span>. This notably implies that the (N)LS estimator of <span class="math inline">\(\boldsymbol\beta\)</span> is consistent.</p>
+<p>How to interpret regression coefficients (the components of <span class="math inline">\(\boldsymbol\beta\)</span>)? We have:
+<span class="math display">\[
+\frac{\partial \mathbb{E}(y_i|\mathbf{x}_i)}{\partial x_{i,j}} = \beta_j \exp(\boldsymbol\beta&#39;\mathbf{x}_i),
+\]</span>
+which depends on the considered individual.</p>
+<p>The average estimated response is:
+<span class="math display">\[
+\widehat{\beta}_j \frac{1}{n}\sum_{i=1}^n  \exp(\widehat{\boldsymbol\beta}&#39;\mathbf{x}_i),
+\]</span>
+which is equal to <span class="math inline">\(\widehat{\beta}_j \overline{y}\)</span> if the model includes a constant (e.g., if <span class="math inline">\(x_{1,i}=1\)</span> for all entities <span class="math inline">\(i\)</span>).</p>
+<p>The limitation of the standard Poisson model is that the distribution of <span class="math inline">\(y_i\)</span> conditional on <span class="math inline">\(\mathbf{x}_i\)</span> depends on a single parameter (<span class="math inline">\(\mu_i\)</span>). Besides, there is often a tension between fitting the fraction of zeros, i.e. <span class="math inline">\(\mathbb{P}(y_i=0|\mathbf{x}_i)=\exp[-\exp(\boldsymbol\beta&#39;\mathbf{x}_i)]\)</span>, and the distribution of <span class="math inline">\(y_i|\mathbf{x}_i,y_i&gt;0\)</span>. The following models (negative binomial, or NB model, the Hurdle model, and the Zero-Inflated model) have been designed to address these points.</p>
+</div>
+<div id="negative-binomial-model" class="section level2 hasAnchor" number="7.2">
+<h2><span class="header-section-number">7.2</span> Negative binomial model<a href="count-data.html#negative-binomial-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In the negative binomial model, we have:
+<span class="math display">\[
+y_i|\lambda_i \sim \mathcal{P}(\lambda_i),
+\]</span>
+but <span class="math inline">\(\lambda_i\)</span> is now random. Specifically, it takes the form:
+<span class="math display">\[
+\lambda_i = \nu_i \times \exp(\boldsymbol\beta&#39;\mathbf{x}_i),
+\]</span>
+where <span class="math inline">\(\nu_i \sim \,i.i.d.\,\Gamma(\underbrace{\delta}_{\mbox{shape}},\underbrace{1/\delta}_{\mbox{scale}})\)</span>. That is, the p.d.f. of <span class="math inline">\(\nu_i\)</span> is:
+<span class="math display">\[
+g(\nu) = \frac{\nu^{\delta - 1}e^{-\nu\delta}\delta^\delta}{\Gamma(\delta)},
+\]</span>
+where <span class="math inline">\(\Gamma:\,z \mapsto \int_0^{+\infty}t^{z-1}e^{-t}dt\)</span> (and <span class="math inline">\(\Gamma(k+1)=k!\)</span>).</p>
+<p>This notably implies that:
+<span class="math display">\[
+\mathbb{E}(\nu_i) = 1 \quad \mbox{and} \quad \mathbb{V}ar(\nu) = \frac{1}{\delta}.
+\]</span></p>
+<p>Hence, the p.d.f. of <span class="math inline">\(y_i\)</span> conditional on <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\delta\)</span> (with <span class="math inline">\(\mu=\exp(\boldsymbol\beta&#39;\mathbf{x}_i)\)</span>) is obtained as a mixture of densities:
+<span class="math display">\[
+\mathbb{P}(y_i=k|\exp(\boldsymbol\beta&#39;\mathbf{x}_i)=\mu;\delta)=\int_0^\infty \frac{e^{-\mu \nu}(\mu \nu)^k}{k!} \frac{\nu^{\delta - 1}e^{-\nu\delta}\delta^\delta}{\Gamma(\delta)} d \nu.
+\]</span></p>
+<p>It can be shown that:
+<span class="math display">\[
+\mathbb{E}(y|\mathbf{x}) = \mu \quad \mbox{and}\quad \mathbb{V}ar(y|\mathbf{x}) = \mu\left(1+\alpha \mu\right),
+\]</span>
+where <span class="math inline">\(\exp(\boldsymbol\beta&#39;\mathbf{x}_i)=\mu\)</span> and <span class="math inline">\(\alpha = 1/\delta\)</span>.</p>
+<p>We have one additional degree of freedom w.r.t. the Poisson model (<span class="math inline">\(\alpha\)</span>).</p>
+<p>Note that <span class="math inline">\(\mathbb{V}ar(y|\mathbf{x}) &gt; \mathbb{E}(y|\mathbf{x})\)</span> (which is often called for by the data). Moreover, the conditional variance is quadratic in the mean:
+<span class="math display">\[
+\mathbb{V}ar(y|\mathbf{x}) = \mu+\alpha \mu^2.
+\]</span>
+The previous expression is the basis of the so-called <strong>NB2</strong> specification. If <span class="math inline">\(\delta\)</span> is replaced with <span class="math inline">\(\mu/\gamma\)</span>, then we get the <strong>NB1</strong> model:
+<span class="math display">\[
+\mathbb{V}ar(y|\mathbf{x}) = \mu(1+\gamma).
+\]</span></p>
+<div class="example">
+<p><span id="exm:Doctorvisits" class="example"><strong>Example 7.1  (Number of doctor visits) </strong></span>We use <code>COUNT::badhealth</code>, a historical German health-survey extract for 1998 with 1,127 respondents aged 20–60. The outcome <code>numvisit</code> counts doctor visits; <code>badh</code> indicates self-reported poor health, and <code>age</code> is measured in years. We compare descriptive conditional count models, without interpreting health status as an exogenous intervention. Appendix <a href="data-appendix.html#data-micro">9.10</a> records the source.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="count-data.html#cb79-1" tabindex="-1"></a><span class="fu">library</span>(AEC)</span>
+<span id="cb79-2"><a href="count-data.html#cb79-2" tabindex="-1"></a><span class="fu">library</span>(COUNT)</span>
+<span id="cb79-3"><a href="count-data.html#cb79-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;badhealth&quot;</span>, <span class="at">package=</span><span class="st">&quot;COUNT&quot;</span>)</span>
+<span id="cb79-4"><a href="count-data.html#cb79-4" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb79-5"><a href="count-data.html#cb79-5" tabindex="-1"></a><span class="fu">library</span>(pscl) <span class="co"># for predprob function and hurdle model</span></span>
+<span id="cb79-6"><a href="count-data.html#cb79-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb79-7"><a href="count-data.html#cb79-7" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">table</span>(badhealth<span class="sc">$</span>numvisit))</span></code></pre></div>
+</details>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:countdata1"></span>
+<img src="MicroEc_files/figure-html/countdata1-1.png" alt="Distribution of the number of doctor visits." width="95%" />
+<p class="caption">
+Figure 7.1: Distribution of the number of doctor visits.
+</p>
+</div>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="count-data.html#cb80-1" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">mean</span>(badhealth<span class="sc">$</span>numvisit),<span class="fu">var</span>(badhealth<span class="sc">$</span>numvisit))</span></code></pre></div>
+</details>
+<pre><code>## [1]  2.35315 11.98175</code></pre>
+<p>The unconditional variance is much larger than the unconditional mean. This alone does not reject a conditional Poisson model: covariate-driven variation in the conditional mean also raises the unconditional variance. Conditional dispersion and model fit must be assessed after including covariates.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="count-data.html#cb82-1" tabindex="-1"></a>model.OLS <span class="ot">&lt;-</span> <span class="fu">lm</span>(numvisit <span class="sc">~</span> badh <span class="sc">+</span> age,<span class="at">data=</span>badhealth)</span>
+<span id="cb82-2"><a href="count-data.html#cb82-2" tabindex="-1"></a>model.poisson <span class="ot">&lt;-</span> <span class="fu">glm</span>(numvisit <span class="sc">~</span> badh <span class="sc">+</span> age,<span class="at">data=</span>badhealth,<span class="at">family =</span> poisson)</span>
+<span id="cb82-3"><a href="count-data.html#cb82-3" tabindex="-1"></a>model.neg.bin <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(numvisit <span class="sc">~</span> badh <span class="sc">+</span> age,<span class="at">data=</span>badhealth)</span>
+<span id="cb82-4"><a href="count-data.html#cb82-4" tabindex="-1"></a>model.neg.bin.quadratic <span class="ot">&lt;-</span> </span>
+<span id="cb82-5"><a href="count-data.html#cb82-5" tabindex="-1"></a>  <span class="fu">glm.nb</span>(numvisit <span class="sc">~</span> badh <span class="sc">+</span> age <span class="sc">+</span> <span class="fu">I</span>(age<span class="sc">^</span><span class="dv">2</span>),<span class="at">data=</span>badhealth)</span>
+<span id="cb82-6"><a href="count-data.html#cb82-6" tabindex="-1"></a><span class="fu">model_table</span>(model.OLS,model.poisson,model.neg.bin,</span>
+<span id="cb82-7"><a href="count-data.html#cb82-7" tabindex="-1"></a>                     model.neg.bin.quadratic,</span>
+<span id="cb82-8"><a href="count-data.html#cb82-8" tabindex="-1"></a>                     <span class="at">no.space =</span> <span class="cn">TRUE</span>,<span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">&quot;f&quot;</span>,<span class="st">&quot;ser&quot;</span>))</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="4" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="4">
+numvisit
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em>OLS</em>
+</td>
+<td>
+<em>Poisson</em>
+</td>
+<td colspan="2">
+<em>negative</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em></em>
+</td>
+<td>
+<em></em>
+</td>
+<td colspan="2">
+<em>binomial</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+<td>
+(3)
+</td>
+<td>
+(4)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+badh
+</td>
+<td>
+4.081<sup>***</sup>
+</td>
+<td>
+1.108<sup>***</sup>
+</td>
+<td>
+1.107<sup>***</sup>
+</td>
+<td>
+1.109<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.328)
+</td>
+<td>
+(0.046)
+</td>
+<td>
+(0.112)
+</td>
+<td>
+(0.112)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+age
+</td>
+<td>
+0.014
+</td>
+<td>
+0.006<sup>***</sup>
+</td>
+<td>
+0.007<sup>**</sup>
+</td>
+<td>
+-0.019
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.009)
+</td>
+<td>
+(0.002)
+</td>
+<td>
+(0.003)
+</td>
+<td>
+(0.026)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+I(age2)
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.0003
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+(0.0003)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Constant
+</td>
+<td>
+1.437<sup>***</sup>
+</td>
+<td>
+0.447<sup>***</sup>
+</td>
+<td>
+0.404<sup>***</sup>
+</td>
+<td>
+0.883<sup>*</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.346)
+</td>
+<td>
+(0.071)
+</td>
+<td>
+(0.131)
+</td>
+<td>
+(0.489)
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+1,127
+</td>
+<td>
+1,127
+</td>
+<td>
+1,127
+</td>
+<td>
+1,127
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+R<sup>2</sup>
+</td>
+<td>
+0.132
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Adjusted R<sup>2</sup>
+</td>
+<td>
+0.131
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+</td>
+<td>
+-2,816.276
+</td>
+<td>
+-2,234.642
+</td>
+<td>
+-2,234.141
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+theta
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+0.997<sup>***</sup> (0.069)
+</td>
+<td>
+0.999<sup>***</sup> (0.069)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Akaike Inf. Crit.
+</td>
+<td>
+</td>
+<td>
+5,638.552
+</td>
+<td>
+4,475.285
+</td>
+<td>
+4,476.282
+</td>
+</tr>
+<tr>
+<td colspan="5" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="4" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
+<p>In the previous table, The reported <span class="math inline">\(\theta\)</span> is the inverse of <span class="math inline">\(\alpha\)</span> appearing in <span class="math inline">\(\mathbb{V}ar(y|\mathbf{x}) = \mu+\alpha \mu^2\)</span> (NB2 specification). That is, the model implies that <span class="math inline">\(\mathbb{V}ar(y|\mathbf{x}) = \mu+\mu^2/\theta\)</span>.</p>
+<p>Models’ predictions can be obtained as follows:</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="count-data.html#cb83-1" tabindex="-1"></a><span class="co"># prediction of beta&#39;x, equivalent to &quot;model.poisson$fitted.values&quot;:</span></span>
+<span id="cb83-2"><a href="count-data.html#cb83-2" tabindex="-1"></a>predict_poisson.beta.x <span class="ot">&lt;-</span> <span class="fu">predict</span>(model.poisson)</span>
+<span id="cb83-3"><a href="count-data.html#cb83-3" tabindex="-1"></a><span class="co"># prediction of the number of events (exp(beta&#39;x)):</span></span>
+<span id="cb83-4"><a href="count-data.html#cb83-4" tabindex="-1"></a>predict_poisson <span class="ot">&lt;-</span> <span class="fu">predict</span>(model.poisson,<span class="at">type=</span><span class="st">&quot;response&quot;</span>)</span>
+<span id="cb83-5"><a href="count-data.html#cb83-5" tabindex="-1"></a>predict_NB <span class="ot">&lt;-</span> model.neg.bin<span class="sc">$</span>fitted.values</span></code></pre></div>
+</details>
+<p>Let us now compute the model-implied probabilities, and let’s compare them with the frequencies observed in the data.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="count-data.html#cb84-1" tabindex="-1"></a>prop.table.data  <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(badhealth<span class="sc">$</span>numvisit))</span>
+<span id="cb84-2"><a href="count-data.html#cb84-2" tabindex="-1"></a>predprob.poisson <span class="ot">&lt;-</span> <span class="fu">predprob</span>(model.poisson) <span class="co"># part of pscl package</span></span>
+<span id="cb84-3"><a href="count-data.html#cb84-3" tabindex="-1"></a>predprob.nb      <span class="ot">&lt;-</span> <span class="fu">predprob</span>(model.neg.bin)</span>
+<span id="cb84-4"><a href="count-data.html#cb84-4" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">rbind</span>(prop.table.data[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],</span>
+<span id="cb84-5"><a href="count-data.html#cb84-5" tabindex="-1"></a>            <span class="fu">apply</span>(predprob.poisson[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="dv">2</span>,mean),</span>
+<span id="cb84-6"><a href="count-data.html#cb84-6" tabindex="-1"></a>            <span class="fu">apply</span>(predprob.nb[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="dv">2</span>,mean)))</span></code></pre></div>
+</details>
+<pre><code>##              0         1         2          3          4          5
+## [1,] 0.3194321 0.1969831 0.1694765 0.11978705 0.04791482 0.04170364
+## [2,] 0.1308663 0.2526929 0.2468100 0.16519677 0.08903772 0.04532125
+## [3,] 0.3217527 0.2141118 0.1432830 0.09643523 0.06533841 0.04462049</code></pre>
+<p>The table compares fitted zero and low-count probabilities with observed shares. This is an in-sample fit diagnostic; it does not establish that one model will predict better on new observations. We next allow a separate zero mechanism.</p>
+</div>
+</div>
+<div id="hurdle-model" class="section level2 hasAnchor" number="7.3">
+<h2><span class="header-section-number">7.3</span> Hurdle model<a href="count-data.html#hurdle-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The main objective of this model, w.r.t. the Poisson model, is to generate more zeros in the data than predicted by the previous count models. The idea is to separate the modeling of the number of zeros and that of the number of non-zero counts. Specifically, the frequency of zeros is determined by <span class="math inline">\(f_1\)</span>, the (relative) frequencies of non-zero counts are determined by <span class="math inline">\(f_2\)</span>:
+<span class="math display">\[
+f(y) = \left\{
+\begin{array}{lll}
+f_1(0) &amp; \mbox{if $y=0$},\\
+\dfrac{1-f_1(0)}{1-f_2(0)}f_2(y) &amp; \mbox{if $y&gt;0$}.
+\end{array}
+\right.
+\]</span></p>
+<p>Note that we are back to the standard Poisson model if <span class="math inline">\(f_1 \equiv f_2\)</span>. This model is straightforwardly estimated by ML.</p>
+</div>
+<div id="zero-inflated-model" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> Zero-inflated model<a href="count-data.html#zero-inflated-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The objective is the same as for the Hurdle model, the modeling is slightly different. It is based on a mixture of a binary process <span class="math inline">\(B\)</span> (p.d.f. <span class="math inline">\(f_1\)</span>) and a process <span class="math inline">\(Z\)</span> (p.d.f. <span class="math inline">\(f_2\)</span>). <span class="math inline">\(B\)</span> and <span class="math inline">\(Z\)</span> are independent. Formally:
+<span class="math display">\[
+y = B Z,
+\]</span>
+implying:
+<span class="math display">\[
+f(y) = \left\{
+\begin{array}{lll}
+f_1(0) + (1-f_1(0))f_2(0) &amp; \mbox{if $y=0$},\\
+(1-f_1(0))f_2(y) &amp; \mbox{if $y&gt;0$}.
+\end{array}
+\right.
+\]</span>
+Typically, <span class="math inline">\(f_1\)</span> corresponds to a logit model and <span class="math inline">\(f_2\)</span> is Poisson or negative binomial density. This model is easily estimated by ML techniques.</p>
+<div class="example">
+<p><span id="exm:Doctorvisits2" class="example"><strong>Example 7.2  (Number of doctor visits) </strong></span>Let us come back to the data used in Example <a href="count-data.html#exm:Doctorvisits">7.1</a>, and estimate Hurdle and a zero-inflation models:</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="count-data.html#cb86-1" tabindex="-1"></a><span class="fu">library</span>(stargazer)</span>
+<span id="cb86-2"><a href="count-data.html#cb86-2" tabindex="-1"></a>model.hurdle <span class="ot">&lt;-</span> </span>
+<span id="cb86-3"><a href="count-data.html#cb86-3" tabindex="-1"></a>  <span class="fu">hurdle</span>(numvisit <span class="sc">~</span> badh <span class="sc">+</span> age, <span class="at">data=</span>badhealth,</span>
+<span id="cb86-4"><a href="count-data.html#cb86-4" tabindex="-1"></a>         <span class="at">dist =</span> <span class="st">&quot;poisson&quot;</span>, <span class="at">zero.dist =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">link =</span> <span class="st">&quot;logit&quot;</span>)</span>
+<span id="cb86-5"><a href="count-data.html#cb86-5" tabindex="-1"></a>model.zeroinfl <span class="ot">&lt;-</span> <span class="fu">zeroinfl</span>(numvisit <span class="sc">~</span> badh <span class="sc">+</span> age, <span class="at">data=</span>badhealth,</span>
+<span id="cb86-6"><a href="count-data.html#cb86-6" tabindex="-1"></a>                           <span class="at">dist =</span> <span class="st">&quot;poisson&quot;</span>, <span class="at">link =</span> <span class="st">&quot;logit&quot;</span>)</span>
+<span id="cb86-7"><a href="count-data.html#cb86-7" tabindex="-1"></a><span class="fu">model_table</span>(model.hurdle,model.zeroinfl,<span class="at">zero.component=</span><span class="cn">FALSE</span>,</span>
+<span id="cb86-8"><a href="count-data.html#cb86-8" tabindex="-1"></a>          <span class="at">no.space=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="2">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="2">
+numvisit
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em>hurdle</em>
+</td>
+<td>
+<em>zero-inflated</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em></em>
+</td>
+<td>
+<em>count data</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+badh
+</td>
+<td>
+0.876<sup>***</sup>
+</td>
+<td>
+0.877<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.048)
+</td>
+<td>
+(0.048)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+age
+</td>
+<td>
+0.009<sup>***</sup>
+</td>
+<td>
+0.009<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.002)
+</td>
+<td>
+(0.002)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Constant
+</td>
+<td>
+0.679<sup>***</sup>
+</td>
+<td>
+0.685<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.077)
+</td>
+<td>
+(0.077)
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+1,127
+</td>
+<td>
+1,127
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+-2,548.753
+</td>
+<td>
+-2,549.048
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="2" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="count-data.html#cb87-1" tabindex="-1"></a><span class="fu">model_table</span>(model.hurdle,model.zeroinfl,<span class="at">zero.component=</span><span class="cn">TRUE</span>,</span>
+<span id="cb87-2"><a href="count-data.html#cb87-2" tabindex="-1"></a>          <span class="at">no.space=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+</details>
+<div class="course-table" role="region" aria-label="Statistical table" tabindex="0">
+<table style="text-align:center">
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="2">
+<em>Dependent variable:</em>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td colspan="2" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td colspan="2">
+numvisit
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em>hurdle</em>
+</td>
+<td>
+<em>zero-inflated</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+<em></em>
+</td>
+<td>
+<em>count data</em>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(1)
+</td>
+<td>
+(2)
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+badh
+</td>
+<td>
+1.263<sup>***</sup>
+</td>
+<td>
+-1.100<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.289)
+</td>
+<td>
+(0.295)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+age
+</td>
+<td>
+-0.008
+</td>
+<td>
+0.014<sup>**</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.006)
+</td>
+<td>
+(0.007)
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Constant
+</td>
+<td>
+0.968<sup>***</sup>
+</td>
+<td>
+-1.403<sup>***</sup>
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+</td>
+<td>
+(0.232)
+</td>
+<td>
+(0.277)
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Observations
+</td>
+<td>
+1,127
+</td>
+<td>
+1,127
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+Log Likelihood
+</td>
+<td>
+-2,548.753
+</td>
+<td>
+-2,549.048
+</td>
+</tr>
+<tr>
+<td colspan="3" style="border-bottom: 1px solid black">
+</td>
+</tr>
+<tr>
+<td style="text-align:left">
+<em>Note:</em>
+</td>
+<td colspan="2" style="text-align:right">
+<sup><em></sup>p&lt;0.1; <sup><strong></sup>p&lt;0.05; <sup></strong></em></sup>p&lt;0.01
+</td>
+</tr>
+</table>
+</div>
+<p>Let us jointly test the coefficients of <code>badh</code> in both the zero and positive-count components using a Wald test:</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="count-data.html#cb88-1" tabindex="-1"></a><span class="co"># Test whether badh is important in the model:</span></span>
+<span id="cb88-2"><a href="count-data.html#cb88-2" tabindex="-1"></a>tested_terms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;count_badh&quot;</span>, <span class="st">&quot;zero_badh&quot;</span>)</span>
+<span id="cb88-3"><a href="count-data.html#cb88-3" tabindex="-1"></a>tested_beta <span class="ot">&lt;-</span> <span class="fu">coef</span>(model.hurdle)[tested_terms]</span>
+<span id="cb88-4"><a href="count-data.html#cb88-4" tabindex="-1"></a>tested_vcov <span class="ot">&lt;-</span> <span class="fu">vcov</span>(model.hurdle)[tested_terms,tested_terms]</span>
+<span id="cb88-5"><a href="count-data.html#cb88-5" tabindex="-1"></a>wald_stat <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">crossprod</span>(tested_beta,<span class="fu">solve</span>(tested_vcov,tested_beta)))</span>
+<span id="cb88-6"><a href="count-data.html#cb88-6" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Statistic=</span>wald_stat,<span class="at">df=</span><span class="dv">2</span>,<span class="at">p.value=</span><span class="fu">pchisq</span>(wald_stat,<span class="at">df=</span><span class="dv">2</span>,<span class="at">lower.tail=</span><span class="cn">FALSE</span>))</span></code></pre></div>
+</details>
+<pre><code>##   Statistic df     p.value
+## 1  353.6296  2 1.62295e-77</code></pre>
+<p>Finally, we compare average model-implied probabilities with the frequencies observed in the data:</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="count-data.html#cb90-1" tabindex="-1"></a>predprob.hurdle   <span class="ot">&lt;-</span> <span class="fu">predprob</span>(model.hurdle)</span>
+<span id="cb90-2"><a href="count-data.html#cb90-2" tabindex="-1"></a>predprob.zeroinfl <span class="ot">&lt;-</span> <span class="fu">predprob</span>(model.zeroinfl)</span>
+<span id="cb90-3"><a href="count-data.html#cb90-3" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">rbind</span>(prop.table.data[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],</span>
+<span id="cb90-4"><a href="count-data.html#cb90-4" tabindex="-1"></a>  <span class="fu">apply</span>(predprob.poisson[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="dv">2</span>,mean),</span>
+<span id="cb90-5"><a href="count-data.html#cb90-5" tabindex="-1"></a>  <span class="fu">apply</span>(predprob.nb[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="dv">2</span>,mean),</span>
+<span id="cb90-6"><a href="count-data.html#cb90-6" tabindex="-1"></a>  <span class="fu">apply</span>(predprob.hurdle[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="dv">2</span>,mean),</span>
+<span id="cb90-7"><a href="count-data.html#cb90-7" tabindex="-1"></a>  <span class="fu">apply</span>(predprob.zeroinfl[,<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="dv">2</span>,mean)))</span></code></pre></div>
+</details>
+<pre><code>##              0         1         2          3          4          5
+## [1,] 0.3194321 0.1969831 0.1694765 0.11978705 0.04791482 0.04170364
+## [2,] 0.1308663 0.2526929 0.2468100 0.16519677 0.08903772 0.04532125
+## [3,] 0.3217527 0.2141118 0.1432830 0.09643523 0.06533841 0.04462049
+## [4,] 0.3194321 0.1143584 0.1554904 0.14379468 0.10339852 0.06375703
+## [5,] 0.3196894 0.1140836 0.1553241 0.14379656 0.10348345 0.06384114</code></pre>
+</div>
+<div class="recapbox">
+<p><strong>Chapter recap.</strong> Poisson QML needs a correctly specified mean and robust inference when the distribution is misspecified. NB2 permits quadratic conditional variance. A hurdle has a separate zero process and a positive truncated count distribution; zero inflation permits zeros from both mixture components.</p>
+</div>
+</div>
+<div id="count-exercises" class="section level2 hasAnchor" number="7.5">
+<h2><span class="header-section-number">7.5</span> Exercises<a href="count-data.html#count-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-count-2025-q-poisson" class="exercise"><strong>Exercise 7.1  (Poisson goals and probabilities) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="count-data.html#poisson-model">7.1</a>.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>We want to model the number of goals scored during a soccer match. Observations are gathered in vector <span class="math inline">\(**y** = [y_1,\dots,y_n]&#39;\)</span>. We consider the following Poisson model:
+<span class="math display">\[
+y_i|w_i,z_i \sim\,i.i.d.\,\mathcal{P}[\exp(\beta_0 + \beta_1 w_i + \beta_2 z_i)],
+\]</span>
+where <span class="math inline">\(w_i\)</span> and <span class="math inline">\(z_i\)</span> are two explanatory variables.</p>
+<ol style="list-style-type: decimal">
+<li><p>We have <span class="math inline">\(\mathbb{P}(y_i&gt;0|w_i,z_i)=1-\exp(-\exp(\beta_0 + \beta_1 w_i + \beta_2 z_i))\)</span>.</p></li>
+<li><p>If <span class="math inline">\(\beta_2&gt;0\)</span> then, everything else equal, an increase in <span class="math inline">\(z_{i}\)</span> results in an increase in <span class="math inline">\(\mathbb{E}(y_i|w_i,z_i)\)</span>.</p></li>
+<li><p>This model is valid only if <span class="math inline">\(w_i\)</span> and <span class="math inline">\(z_i\)</span> take integer values.</p></li>
+<li><p>In such a model, we have <span class="math inline">\(\mathbb{V}ar(y_i | w_i,z_i) &gt; \mathbb{E}(y_i | w_i,z_i)\)</span>.</p></li>
+<li><p>If <span class="math inline">\(\beta_0 + \beta_1 w_i + \beta_2 z_i=0\)</span>, then <span class="math inline">\(\mathbb{P}(y_i=0|w_i,z_i)=1\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:micro-count-2026-q-countmodels" class="exercise"><strong>Exercise 7.2  (Dispersion and excess zeros) </strong></span><strong>Standard | True/false with justification</strong><br />
+Review Section <a href="count-data.html#poisson-model">7.1</a>.</p>
+<p>For each assertion, decide whether it is true or false and justify your answer.</p>
+<p>We want to model a count variable <span class="math inline">\(y_i\)</span> such as the number of doctor visits during a year. Consider first the Poisson regression model
+<span class="math display">\[
+y_i|\mathbf{x}_i \sim \mathcal{P}(\mu_i), \qquad \mu_i=\exp(\boldsymbol\beta&#39;\mathbf{x}_i).
+\]</span>
+Suppose the data display a conditional variance much larger than the conditional mean, as well as many zeros.</p>
+<ol style="list-style-type: decimal">
+<li><p>In the Poisson model, <span class="math inline">\(\mathbb{V}ar(y_i|\mathbf{x}_i)=\mathbb{E}(y_i|\mathbf{x}_i)=\mu_i\)</span>.</p></li>
+<li><p>A negative binomial model can accommodate a conditional variance larger than the conditional mean by introducing an additional parameter.</p></li>
+<li><p>In the Poisson model, a one-unit increase in <span class="math inline">\(x_{i,k}\)</span> changes <span class="math inline">\(\mathbb{E}(y_i|\mathbf{x}_i)\)</span> by exactly <span class="math inline">\(\beta_k\)</span> units for every observation.</p></li>
+<li><p>Hurdle and zero-inflated count models are exactly the same model, written with different names.</p></li>
+<li><p>If <span class="math inline">\(\beta_k&gt;0\)</span>, then increasing <span class="math inline">\(x_{i,k}\)</span> (everything else equal) decreases the probability of observing zero events.</p></li>
+</ol>
+</div>
+</div>
+
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Cameron_Trivedi_2005" class="csl-entry">
+Cameron, A. Colin, and Pravin K. Trivedi. 2005. <em>Microeconometrics: Methods and Applications</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511751967">https://doi.org/10.1017/CBO9780511751967</a>.
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="tobit-selection.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="append.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/jrenne/MicroEc_bookdown/edit/main/07-CountData.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["MicroEc.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

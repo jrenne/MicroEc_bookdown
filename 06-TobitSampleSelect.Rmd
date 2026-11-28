@@ -1,4 +1,9 @@
-# Tobit and sample-selection models
+# Tobit and sample-selection models {#tobit-selection}
+
+**Prerequisites.** Linear regression, conditional probability, and maximum likelihood (Chapters \@ref(ChapterLS) and \@ref(estimation-methods)).
+
+**Learning objectives.** Distinguish censoring, truncation and selection; write their likelihood contributions; distinguish latent, observed and conditional marginal effects; explain the exclusion restriction in selection models.
+
 
 ## Tobit models {#tobit}
 
@@ -218,27 +223,27 @@ legend("topleft", # places a legend at the appropriate place
 
 
 
-<!-- %\begin{frame}{Tobit Model} -->
-<!-- %\begin{footnotesize} -->
-<!-- %\begin{itemize} -->
-<!-- %	\item It is easily seen that: -->
-<!-- %	$$ -->
-<!-- %	\mathbb{P}(y^* \le 0) =  \Phi\left(-\frac{\boldsymbol\beta'\bv{x}}{\sigma}\right) = 1 - \Phi\left(\frac{\boldsymbol\beta'\bv{x}}{\sigma}\right). -->
-<!-- %	$$ -->
-<!-- %	\item If $y=0$ when $y^*<0$, then the p.d.f. of $y$ therefore is: -->
-<!-- %	$$ -->
-<!-- %	f(y) = \left[1 - \Phi\left(\frac{\boldsymbol\beta'\bv{x}}{\sigma}\right)\right]^{\mathbb{I}_{\{y=0\}}} -->
-<!-- %	\left[\frac{1}{\sqrt{2\pi \sigma^2}}\exp\left(-\frac{(y - \boldsymbol\beta'\bv{x})}{2\sigma^2}\right)\right]^{\mathbb{I}_{\{y>0\}}}. -->
-<!-- %	$$ -->
-<!-- %	\item The log-likelihood function is: -->
-<!-- %	\begin{eqnarray*} -->
-<!-- %	\log \mathcal{L}(\boldsymbol\beta,\sigma^2;\bv{y},\bv{X}) &=& \sum_{i=1}^n \left\{ -->
-<!-- %	\mathbb{I}_{\{y_i=0\}}\log\left[1 - \Phi\left(\frac{\boldsymbol\beta'\bv{x}_i}{\sigma}\right)\right] + \right.\\ -->
-<!-- %	&& \left. \mathbb{I}_{\{y_i>0\}} \log \left[\frac{1}{\sqrt{2\pi \sigma^2}}\exp\left(-\frac{(y_i - \boldsymbol\beta'\bv{x}_i)}{2\sigma^2}\right)\right]\right\}. -->
-<!-- %	\end{eqnarray*} -->
-<!-- %\end{itemize} -->
-<!-- %\end{footnotesize} -->
-<!-- %\end{frame} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 **Heckit regression**
@@ -260,79 +265,56 @@ where "Conditional mean" comes from Eq. \@ref(eq:Econdtruncated) and "disturbanc
 This approach is also applied to the case of **sample selection models** (Section \@ref(SSM)).
 
 
-:::{.example #WageMroz1 name="Wage prediction"}
+:::{.example #WageMroz1 name="Censoring a simulated continuous outcome"}
 
-The present example is based on the dataset used in @Mroz_1987 (whicht is part of the `sampleSelection` package).
+A known censoring mechanism makes the distinction between latent and recorded outcomes explicit. We simulate $y_i^*=1+0.8x_i+\varepsilon_i$ with independent standard normal $x_i$ and $\varepsilon_i$, then record $y_i=\max(0,y_i^*)$. OLS on the recorded outcome and Gaussian Tobit target different objects. The Tobit coefficients describe the latent mean; the recorded conditional mean is $\mu_i\Phi(\mu_i)+\phi(\mu_i)$ because the error standard deviation is one.
 
-```{r tobit4, warning=FALSE, message=FALSE}
-library(sampleSelection)
+```{r tobit4, warning=FALSE, message=FALSE, results='asis'}
 library(AER)
-data("Mroz87")
-Mroz87$lfp.yesno <- NaN
-Mroz87$lfp.yesno[Mroz87$lfp==1] <- "yes"
-Mroz87$lfp.yesno[Mroz87$lfp==0] <- "no"
-Mroz87$lfp.yesno <- as.factor(Mroz87$lfp.yesno)
-ols <- lm(wage ~ educ + exper + I( exper^2 ) + city,data=subset(Mroz87,lfp==1))
-tobit <- tobit(wage ~ educ + exper + I( exper^2 ) + city,
-               left = 0, right = Inf,
-               data=Mroz87)
-Heckit <- heckit(lfp ~ educ + exper + I( exper^2 ) + city, # selection equation
-                 wage ~ educ + exper + I( exper^2 ) + city, # outcome equation
-                 data=Mroz87 )
-
-stargazer(ols,Heckit,tobit,no.space = TRUE,type="text",omit.stat = "f")
+censored_sample <- data.frame(x=rnorm(3000))
+censored_sample$latent <- 1+.8*censored_sample$x+rnorm(3000)
+censored_sample$y <- pmax(0,censored_sample$latent)
+ols <- lm(y~x,data=censored_sample)
+tobit <- AER::tobit(y~x,left=0,data=censored_sample)
+model_table(ols,tobit,omit.stat="f")
 ```
 
-Figure \@ref(fig:tobit5) shows that, low wages, the OLS model tends to over-predict wages. The slope between observed and Tobit-predicted wages is closer to one (the adjustment line is closer to the 45-degree line.)
-
-```{r tobit5, echo=FALSE, fig.cap="Predicted versus observed wages.", fig.align = 'left-aligned'}
-predicted.wage.tobit <- predict(tobit,newdata=Mroz87)
-predicted.wage.OLS <- predict(ols,newdata=Mroz87)
-par(mfrow=c(1,1))
-par(plt=c(.15,.95,.2,.95))
-plot(Mroz87$wage,predicted.wage.tobit,pch=19,
-     xlab="Observed wage",ylab="Predicted wage",col="light grey",
-     ylim=c(min(predicted.wage.OLS,predicted.wage.tobit),
-            max(predicted.wage.OLS,predicted.wage.tobit)))
-grid()
-points(Mroz87$wage,predicted.wage.OLS,col="grey")
-lines(c(-100,100),c(-100,100),lwd=2,col="black")
-abline(lm(predicted.wage.tobit~Mroz87$wage),col="red",lwd=2)
-abline(lm(predicted.wage.OLS~Mroz87$wage),col="blue",lwd=2)
-legend("bottomright",
-       c("Tobit","OLS","pred~obs Tobit","pred~obs OLS"),
-       lty=c(NaN,NaN,1,1), # gives the legend appropriate symbols (lines)
-       lwd=c(2), # line width
-       col=c("grey","light grey","red","blue"), # gives the legend lines the correct color and width
-       pt.bg=c(1),
-       pch = c(19,1,NaN,NaN),#symbols,
-       pt.cex = c(1),
-       bg="white",
-       seg.len = 4
-)
+```{r tobit5, echo=FALSE, fig.cap="A controlled censoring experiment: recorded outcomes, the true recorded conditional mean, and fitted OLS and Tobit recorded means.", fig.align='center'}
+grid_x <- seq(-3,3,length.out=150)
+mu_true <- 1+.8*grid_x
+mu_fit <- predict(tobit,newdata=data.frame(x=grid_x))
+sigma_fit <- tobit$scale
+recorded_fit <- mu_fit*pnorm(mu_fit/sigma_fit)+sigma_fit*dnorm(mu_fit/sigma_fit)
+plot(censored_sample$x,censored_sample$y,pch=16,cex=.4,col=adjustcolor("#176F91",.2),
+ xlab="Covariate x",ylab="Recorded outcome")
+lines(grid_x,mu_true*pnorm(mu_true)+dnorm(mu_true),lwd=2)
+lines(grid_x,recorded_fit,col="#176F91",lwd=2,lty=2)
+lines(grid_x,predict(ols,newdata=data.frame(x=grid_x)),col="#C76D36",lwd=2)
+legend("topleft",c("True recorded mean","Tobit recorded mean","OLS"),
+ col=c("black","#176F91","#C76D36"),lty=c(1,2,1),lwd=2,bty="n")
 ```
-
 :::
 
-<!-- \begin{frame}{Tobit Model} -->
-<!-- \begin{footnotesize} -->
-<!-- \begin{itemize} -->
-<!-- 	\item Tobit models crucially depend on distributional assumptions. Specification tests, see m-Test (Remark\,\@ref(remark:mTest}). -->
-<!-- 	\item Specific case of (suspected) heteroskedasticity: -->
-<!-- 		$$ -->
-<!-- 		H_0: \,\sigma_i^2=\sigma^2, \qquad \quad H_1:\, \sigma_i^2 = \exp(\bv{x}_i\alpha). -->
-<!-- 		$$ -->
 
-<!-- 	\href{http://cameron.econ.ucdavis.edu/mmabook/mma.html}{Cameron and Trivedi}  (16.3.7) propose an OPG LM test (see Slide\,\@ref(Slide:OPG}), based on the OLS regression: -->
-<!-- 	$$ -->
-<!-- 	1 = \gamma_1 \bv{s}_{i,1} + \gamma_2 \bv{s}_{i,2} + \varepsilon_i, -->
-<!-- 	$$ -->
-<!-- 	where $\bv{s}_{i,1} = \partial \log f(y_i,\boldsymbol\beta,\boldsymbol\alpha)/\partial \boldsymbol\beta$ and $\bv{s}_{i,2} = \partial \log f(y_i,\boldsymbol\beta,\boldsymbol\alpha)/\partial \boldsymbol\alpha$. -->
 
-<!-- 	(The test statistics is $n \times R_u^2$, where $R_u^2$ is the uncentered $R^2$.) -->
-<!-- \end{itemize} -->
-<!-- \end{footnotesize} -->
-<!-- \end{frame} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 **Two-part model**
@@ -398,11 +380,12 @@ $$
 \right).
 $$
 Let us derive the likelihood associated with this model. We have:
-\begin{eqnarray}
-f(\underbrace{0}_{=y_1},\underbrace{-}_{=y_2}|\bv{x};\theta) &=& \mathbb{P}(y_1^*\le 0) = \Phi(-\bv{x}_1'\boldsymbol\beta_1) (\#eq:probaPP1)\\
-f(1,y_2|\bv{x};\theta) &=& f(y_2^*|\bv{x};\theta) \mathbb{P}(y_1^*>0|y_2^*,\bv{x};\theta) \nonumber \\
-&=& \frac{1}{\sigma}\phi\left(\frac{y_2 - \bv{x}_2'\boldsymbol\beta_2}{\sigma}\right)  \mathbb{P}(y_1^*>0|y_2,\bv{x};\theta).(\#eq:probaPP2)
-\end{eqnarray}
+\begin{equation}
+f(0,-\mid\bv{x};\theta)=\Phi(-\bv{x}_1'\boldsymbol\beta_1). (\#eq:probaPP1)
+\end{equation}
+\begin{equation}
+f(1,y_2\mid\bv{x};\theta)=\frac{1}{\sigma_2}\phi\left(\frac{y_2-\bv{x}_2'\boldsymbol\beta_2}{\sigma_2}\right)\mathbb{P}(y_1^*>0\mid y_2,\bv{x};\theta). (\#eq:probaPP2)
+\end{equation}
 
 Let us compute $\mathbb{P}(y_1^*>0|y_2,\bv{x};\theta)$. By Prop. \@ref(prp:update) (in Appendix \@ref(GaussianVar)), applied to ($\varepsilon_1,\varepsilon_2$), we have:
 $$
@@ -460,8 +443,8 @@ for(rho in all.rhos){
 Using Eqs. \@ref(eq:probaPP1), \@ref(eq:probaPP2) and \@ref(eq:probaPP3), one gets the log-likelihood function:
 \begin{eqnarray*}
 \log \mathcal{L}(\theta;\bv{y},\bv{X}) &=& \sum_{i=1}^n  (1 - y_{1,i})\log \Phi(-\bv{x}_{1,i}'\boldsymbol\beta_1) + \\
-&&  \sum_{i=1}^n y_{1,i} \log \left(  \frac{1}{\sigma}\phi\left(\frac{y_{2,i} - \bv{x}_{2,i}'\boldsymbol\beta_2}{\sigma}\right)\right) + \\
-&&  \sum_{i=1}^n y_{1,i} \log \left(\Phi\left( \frac{\bv{x}_{1,i}'\boldsymbol\beta_1 + \dfrac{\rho}{\sigma_2}(y_{2,i}-\bv{x}_2'\boldsymbol\beta_2)}{\sqrt{1-\rho^2}}\right)\right).
+&&  \sum_{i=1}^n y_{1,i} \log \left(  \frac{1}{\sigma_2}\phi\left(\frac{y_{2,i} - \bv{x}_{2,i}'\boldsymbol\beta_2}{\sigma_2}\right)\right) + \\
+&&  \sum_{i=1}^n y_{1,i} \log \left(\Phi\left( \frac{\bv{x}_{1,i}'\boldsymbol\beta_1 + \dfrac{\rho}{\sigma_2}(y_{2,i}-\bv{x}_{2,i}'\boldsymbol\beta_2)}{\sqrt{1-\rho^2}}\right)\right).
 \end{eqnarray*}
 
 
@@ -519,9 +502,9 @@ The Heckman procedure is computationally simple. Although computational costs ar
 
 :::{.example #WageSample name="Wage prediction"}
 
-As in Example \@ref(exm:WageMroz1), let us use the @Mroz_1987 dataset again, with the objective of explaining wage setting.
+We now use the historical @Mroz_1987 dataset to model wages observed for labour-force participants. Nonparticipation is a selection event, rather than evidence that a latent wage was censored at zero. Age, young children and husband's wage enter the participation equation but are excluded from the wage equation; these are substantive exclusion assumptions, not facts established by the estimator.
 
-```{r #SampleSelec, warning=FALSE, message=FALSE}
+```{r sample-selection, warning=FALSE, message=FALSE, results='asis'}
 library(sampleSelection)
 library(AER)
 data("Mroz87")
@@ -545,10 +528,24 @@ heckvan <-
 ml <- selection(lfp~age+I(age^2)+kids5+huswage+educ, 
                 log(wage)~educ+exper+I(exper^2)+city, data = Mroz87)
 # Print selection-equation estimates:
-stargazer(logitW,probitW,heckvan,ml,type = "text",no.space = TRUE,
+model_table(logitW,probitW,heckvan,ml,no.space = TRUE,
           selection.equation = TRUE)
 # Print outcome-equation estimates:
-stargazer(ols1,heckvan,ml,type = "text",no.space = TRUE,omit.stat = "f")
+model_table(ols1,heckvan,ml,no.space = TRUE,omit.stat = "f")
 ```
 :::
 
+
+
+::: {.recapbox data-latex=""}
+
+**Chapter recap.** Censoring retains boundary observations; truncation omits them. Selection can correlate the observation rule with the outcome disturbance. Functional-form identification should be distinguished from a credible excluded selection variable.
+
+:::
+
+## Exercises {#tobit-exercises}
+
+
+```{r tobit-exercise-bank, echo=FALSE, results="asis"}
+render_exercises("tobit")
+```

@@ -1,4 +1,9 @@
-# Multiple Choice Models
+# Multiple Choice Models {#multiple-choice-models}
+
+**Prerequisites.** Linear regression, conditional probability, and maximum likelihood (Chapters \@ref(ChapterLS) and \@ref(estimation-methods)).
+
+**Learning objectives.** Distinguish ordered categories from unranked alternatives; identify location and scale normalizations; derive multinomial logit probabilities; assess IIA and the role of nests.
+
 
 We will now consider cases where the number of possible outcomes (or alternatives) is larger than two. Let us denote by $J$ this number. We have $y_j \in \{1,\dots,J\}$. This situation arise for instance when the outcome variable reflects:
 
@@ -52,8 +57,10 @@ If, for all $i$, one of the components of $\bv{x}_i$ is equal to 1 (which is wha
 
 This model can be estimated by maximizing the likelihood function (see Section \@ref(secMLE)). This function is given by:
 \begin{equation}
-\log \mathcal{L}(\boldsymbol\theta,\boldsymbol\alpha;\bv{y},\bv{X}) = \sum_{i=1}^n  \sum_{j=1}^J \mathbb{I}_{\{y_i=j\}} \log \left(g_j(\bv{x}_i;\boldsymbol\theta,\boldsymbol\alpha)\right). (\#eq:multipleLogLik)
+\log \mathcal{L}(\boldsymbol\theta,\boldsymbol\alpha;\bv{y},\bv{X}) = \sum_{i=1}^n  \sum_{j=1}^J \mathbb{I}_{\{y_i=j\}} \log \left(g_j(\bv{x}_i;\boldsymbol\theta,\boldsymbol\alpha)\right). (\#eq:orderedLogLik)
 \end{equation}
+
+The latent error variance is normalized to one. With freely estimated thresholds, an intercept in the latent index is not separately identified; omit it or impose an equivalent location normalization.
 
 Let us stress that we have two types of parameters to estimate: those included in vector $\boldsymbol\theta$, and the $\alpha_j$'s, gathered in vector $\boldsymbol\alpha$.
 
@@ -63,56 +70,44 @@ $$
 $$
 Hence the sign of $\theta_k$ indicates whether $\mathbb{P}(y_i \le j | \bv{x}_i)$ increases or decreases w.r.t. $x_{i,k}$ (the $k^{th}$ component of $\bv{x}_i$). By contrast:
 $$
-\frac{\partial \mathbb{P}(y_i = j | \bv{x}_i)}{\partial\bv{x}_i} = \underbrace{\left(-\Phi'(\alpha_{j} + \boldsymbol\theta'\bv{x}_i)+\Phi'(\alpha_{j-1} + \boldsymbol\theta'\bv{x}_i)\right)}_{A}\boldsymbol\theta.
+\frac{\partial \mathbb{P}(y_i = j | \bv{x}_i)}{\partial\bv{x}_i} = \underbrace{\left(-\Phi'(\alpha_{j} - \boldsymbol\theta'\bv{x}_i)+\Phi'(\alpha_{j-1} - \boldsymbol\theta'\bv{x}_i)\right)}_{A}\boldsymbol\theta.
 $$
 Therefore the signs of the components of $\boldsymbol\theta$ are not necessarily those of the marginal effects. (For the sign of $A$ is a priori unknown.)
 
 
-:::{.example #orderedCredit name="Predicting credit ratings (Lending-club dataset)"}
+:::{.example #orderedCredit name="Ordered outcomes in a controlled simulation"}
 
-Let us use credit dataset again (see Example \@ref(exm:creditProbit)), and let use try and model the ratings attributed by the lending-club:
+We simulate four ordered categories, rather than treating unranked alternatives as ordered. The latent error is standard normal; an intercept is omitted because free thresholds already determine location. We know the generating slope (0.8) and thresholds (-0.5, 0.5, 1.5), so fitted probabilities can be compared with the data-generating model. This is a simulation, not an empirical credit-rating dataset.
 
-```{r ordered1, warning=FALSE, message=FALSE}
-library(AEC)
+```{r ordered1, message=FALSE, warning=FALSE, results='asis'}
 library(MASS)
-credit$emp_length_low5y   <- credit$emp_length %in%
-  c("< 1 year","1 year","2 years","3 years","4 years")
-credit$emp_length_high10y <- credit$emp_length=="10+ years"
-credit$annual_inc <- credit$annual_inc/1000
-credit$loan_amnt  <- credit$loan_amnt/1000
-credit$income2loan <- credit$annual_inc/credit$loan_amnt
-training <- credit[1:20000,] # sample is reduced
-training <- subset(training,grade!=c("E","F","G"))
-training <- droplevels(training)
-training$grade.ordered <- factor(training$grade,ordered=TRUE,
-                                 levels = c("D","C","B","A"))
-model1 <- polr(grade.ordered ~ log(loan_amnt) + log(income2loan) + delinq_2yrs,
-               data=training, Hess=TRUE, method="probit")
-model2 <- polr(grade.ordered ~ log(loan_amnt) + log(income2loan) + delinq_2yrs +
-                 emp_length_low5y + emp_length_high10y,
-               data=training, Hess=TRUE, method="probit")
-stargazer::stargazer(model1,model2,ord.intercepts = TRUE,type="text",
-                     no.space = TRUE)
+ordered_sample <- data.frame(x=rnorm(3000))
+ordered_sample$latent <- .8*ordered_sample$x + rnorm(3000)
+ordered_sample$rating <- cut(ordered_sample$latent,
+  breaks=c(-Inf,-.5,.5,1.5,Inf), labels=c("Low","Medium","High","Very high"), ordered_result=TRUE)
+model1 <- polr(rating ~ x, data=ordered_sample, method="probit", Hess=TRUE)
+model_table(model1, ord.intercepts=TRUE)
 ```
 
-Predicted ratings (and probabilties of being given a given rating) can be computed as follows:
-
-```{r ordered1bis, warning=FALSE, message=FALSE}
-pred.grade <- predict(model1,newdata = training)
-# pred.grade = predicted grade, defined as the most likely according model
-pred.proba <- predict(model1,newdata = training, type="probs")
+```{r ordered1bis}
+pred.proba <- predict(model1, newdata=data.frame(x=c(-1,0,1)), type="probs")
+stopifnot(max(abs(rowSums(pred.proba)-1))<1e-10)
+pred.proba
 ```
+
+A positive slope shifts probability toward higher categories; the probability of an interior category need not move monotonically.
 :::
 
-<!-- \begin{exerc}[Political information] -->
-<!-- Using the data available \href{https://vincentarelbundock.github.io/Rdatasets/csv/pscl/politicalInformation.csv}{here} and documented \href{https://vincentarelbundock.github.io/Rdatasets/doc/pscl/politicalInformation.html}{here}, propose a model for the political information level. -->
-<!-- \end{exerc} -->
 
-<!-- \vspace{.5cm} -->
 
-<!-- \begin{exerc}[Wine quality] -->
-<!-- Using the data available \href{https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv}{here} and documented \href{https://archive.ics.uci.edu/ml/datasets/Wine+Quality}{here}, propose a model for wine quality. -->
-<!-- \end{exerc} -->
+
+
+
+
+
+
+
+
 
 
 ## General multinomial logit model {#MNL}
@@ -145,7 +140,7 @@ The literature has considered different specific cases of the general multinomia
 
 * **Conditional logit (CL)** with alternative-varying regressors:
 \begin{equation}
-\theta_j = [\bv{0}',\dots,\bv{0}',\underbrace{\boldsymbol\beta'}_{\mbox{j$^{th}$ position}},\bv{0}',\dots]',(\#eq:thetaOrganizCL)
+\theta_j = [\bv{0}',\dots,\bv{0}',\underbrace{\boldsymbol\beta'}_{\mbox{j$^{th}$ position}},\bv{0}',\dots]',(\#eq:thetaOrganizConditional)
 \end{equation}
 i.e., we have $\boldsymbol\beta=\theta^{(u)}_{1,1}=\dots=\theta^{(u)}_{J,J}$ and $\theta^{(u)}_{i,j}=\bv{0}$ for $i \ne j$.
 * **Multinomial logit (MNL)** with alternative-invariant regressors:
@@ -161,7 +156,7 @@ i.e., we have $\boldsymbol\beta=\theta^{(u)}_{1,1}=\dots=\theta^{(u)}_{J,J}$ and
 
 The following lines replicate Table 15.2 in @Cameron_Trivedi_2005 (see also Examples \@ref(exm:FishingTable) and \@ref(exm:Fisch142)):
 
-```{r fishingMulti,message=FALSE,warning=FALSE}
+```{r fishingMulti,message=FALSE,warning=FALSE, results='asis'}
 # Specify data organization:
 library(mlogit)
 library(stargazer)
@@ -174,7 +169,7 @@ MNL1 <- mlogit(mode ~ price + catch, data = Fish)
 MNL2 <- mlogit(mode ~ price + catch - 1, data = Fish)
 MNL3 <- mlogit(mode ~ 0 | income, data = Fish)
 MNL4 <- mlogit(mode ~ price + catch | income, data = Fish)
-stargazer(MNL1,MNL2,MNL3,MNL4,type="text",no.space = TRUE,
+model_table(MNL1,MNL2,MNL3,MNL4,no.space = TRUE,
           omit.stat = c("lr"))
 ```
 :::
@@ -303,39 +298,39 @@ Assume we had $V_1=V_2$. We expect to have $V_2=V_3$ (hence $p_2=p_3$). A multin
 :::
 
 
-<!-- **Sequential models** -->
 
 
-<!-- Naturally, other possible ad-hoc modelling strategy are possible, e.g. sequential modelling: -->
-<!-- \begin{eqnarray*} -->
-<!-- \mathbb{P}(y=1|\bv{x}) &=& F(\theta_1'\bv{x}) \\ -->
-<!-- \mathbb{P}(y=2|\bv{x}) &=& (1-F(\theta_1'\bv{x})) \times F(\theta_2'\bv{x}) \\ -->
-<!-- \mathbb{P}(y=3|\bv{x}) &=& (1-F(\theta_1'\bv{x})) \times (1 - F(\theta_2'\bv{x})). -->
-<!-- \end{eqnarray*} -->
 
-<!-- Easily checked that $\sum_j \mathbb{P}(y=j|\bv{x})=1$. -->
-<!-- Example: car purchase; 1st choice = brand, 2nd choice = color. -->
 
-<!-- Likelihood function: -->
-<!-- \begin{eqnarray*} -->
-<!-- \mathcal{L}(\theta_1,\theta_2;\bv{y},\bv{X}) &=& \prod_{j \in \{1,2,3\}} \left( \prod_{i\,s.t.\,y_i=j} \mathbb{P}(y_i=j|\bv{x}_i)\right). -->
-<!-- \end{eqnarray*} -->
 
-<!-- The maximization of the log-likelihood can be performed sequentially (w.r.t. to $\theta_1$ first, and next w.r.t. $\theta_2$). -->
 
-<!-- Weaknesses: results may depend on the chosen sequence + no clear mapping with utility framework. -->
 
-<!-- Alternative: nested logit model (see below) where utilities of alternatives 2 and 3 are affected by correlated shocks. -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Nested logits
 
 Nested Logits are natural extensions of logit models when choices feature a nesting structure. This approach is relevant when it makes sense to group some choices into the same *nest*, also called *limbs*. Intuitively, this framework is consistent with the idea according to which, for each agent, there exist unobserved nest-specific variables.
 
-<!-- %	\item Choice of selecting $j_1 \in \{1,\dots,J_1\}$ and then $j_2 \in \{1,\dots,J_2\}$ is given by: -->
-<!-- %	$$ -->
-<!-- %	\mathbb{P}(y_1 = j_1,y_2=j_2) = \underbrace{\mathbb{P}(y_2=j_2|y_1 = j_1)}_{\mbox{2$^{nd}$ logit}}\underbrace{\mathbb{P}(y_1 = j_1)}_{\mbox{1$^{st}$ logit}}. -->
-<!-- %	$$ -->
+
+
+
+
 
 The setup is as follows: we consider $J$ *limbs*. For each limb $j$, we have $K_j$ *branches*. Let us denotes by $y_1$ the limb choice (i.e., $y_1 \in \{1,\dots,J\}$) and by $y_2$ the branch choice (with $y_2 \in \{1,\dots,K_j\}$). The utility associated with the pair of choices $(j,k)$ is given by
 $$
@@ -372,6 +367,8 @@ $$
 
 Some remarks are in order:
 
+For the standard random-utility nested-logit specification, the dissimilarity parameters satisfy $0<\rho_j\leq1$. Estimates outside this range require reconsidering that interpretation and the nesting structure.
+
 a. It can be shown that $\rho_j = \sqrt{1 - \mathbb{C}or(\varepsilon_{j,k},\varepsilon_{j,l})}$, for $k \ne l$.
 b. $\rho_j=1$ implies that $\varepsilon_{j,k}$ and $\varepsilon_{j,l}$ are uncorrelated (we are then back to the multinomial logit case).
 c. When $J=1$:
@@ -406,7 +403,7 @@ i.e. we have IIA in nest $j$.
 By contrast:
 \begin{eqnarray*}
 \frac{\mathbb{P}[y_1=j_A,y_2=k_A|\bv{x}] }{\mathbb{P}[y_1=j_B,y_2=k_B|\bv{x}]} &=& \frac{\exp(\bv{u}_{j_A}'\boldsymbol\alpha + \rho_{j_A} I_{j_A})\exp(\bv{v}_{{j_A},{k_A}}'\boldsymbol\beta_{j_A}/\rho_{j_A})}{\exp(\bv{u}_{j_B}'\boldsymbol\alpha + \rho_{j_B} I_{j_B})\exp(\bv{v}_{{j_B},{k_B}}'\boldsymbol\beta_{j_B}/\rho_{j_B})}\times\\
-&& \frac{\sum_{l=1}^{K_{j_B}} \exp(\bv{v}_{{j_B},l}'\boldsymbol\beta_{j_B}/\rho_{j_B})}{\sum_{l=1}^{K_{j_A}} \exp(\bv{v}_{{j_A},l}'\boldsymbol\beta_{J_A}/\rho_{j_A})},
+&& \frac{\sum_{l=1}^{K_{j_B}} \exp(\bv{v}_{{j_B},l}'\boldsymbol\beta_{j_B}/\rho_{j_B})}{\sum_{l=1}^{K_{j_A}} \exp(\bv{v}_{{j_A},l}'\boldsymbol\beta_{j_A}/\rho_{j_A})},
 \end{eqnarray*}
 which depends on the expected utilities of all alternatives in nest $j_A$ and $j_B$. So the IIA does not hold.
 
@@ -414,7 +411,7 @@ which depends on the expected utilities of all alternatives in nest $j_A$ and $j
 
 Let us illustrate nested logits on the travel-mode dataset used, e.g., by @Hensher_Greene_2002 (see also @Heiss_2002).
 
-```{r #nested1, warning=FALSE, message=FALSE}
+```{r #nested1, warning=FALSE, message=FALSE, results='asis'}
 library(mlogit)
 library(stargazer)
 data("TravelMode", package = "AER")
@@ -444,7 +441,21 @@ nl2 <- mlogit(choice ~ gcost + wait + time, TravelMode,
               nests=list(public=c('train', 'bus'),
                          car='car',air='air'), # defines the "limbs".
               un.nest.el = TRUE)
-stargazer(nl1,nl2,type="text",no.space = TRUE)
+model_table(nl1,nl2,no.space = TRUE)
 ```
 :::
 
+
+
+::: {.recapbox data-latex=""}
+
+**Chapter recap.** Ordered models exploit a meaningful ranking. Multinomial logit uses relative utilities and a reference alternative. Nested models change substitution patterns subject to parameter restrictions.
+
+:::
+
+## Exercises {#multiple-exercises}
+
+
+```{r multiple-exercise-bank, echo=FALSE, results="asis"}
+render_exercises("multiple")
+```

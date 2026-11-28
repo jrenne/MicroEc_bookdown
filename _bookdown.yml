@@ -1,5 +1,17 @@
 book_filename: "MicroEc"
 output_dir: docs
+rmd_files:
+  - index.Rmd
+  - 01-Regressions.Rmd
+  - 02-PanelRegressions.Rmd
+  - 03-EstimationMethods.Rmd
+  - 04-Binary.Rmd
+  - 05-MultipleChoice.Rmd
+  - 06-TobitSampleSelect.Rmd
+  - 07-CountData.Rmd
+  - 09-Appendix.Rmd
+  - 09-Data.Rmd
+  - 10-References.Rmd
 language:
   ui:
     chapter_name: "Chapter "

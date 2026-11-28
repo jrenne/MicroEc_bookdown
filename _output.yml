@@ -1,16 +1,18 @@
 bookdown::gitbook:
+  code_folding: hide
   css: style.css
   config:
     toc:
       before: |
         <li><a href="./">Micro-Econometrics</a></li>
       after: |
+        <li class="book-license">© 2026 Jean-Paul Renne</li>
         <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
-    edit: https://github.com/rstudio/bookdown-demo/edit/master/%s
-    download: ["pdf", "epub"]
+    edit: https://github.com/jrenne/MicroEc_bookdown/edit/main/%s
+    download: ["pdf"]
 bookdown::pdf_book:
   includes:
-    in_header: preamble.tex
+    in_header: [preamble.tex, pdf-modern.tex]
   latex_engine: xelatex
   citation_package: natbib
   keep_tex: yes

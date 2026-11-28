@@ -205,7 +205,7 @@ where the penultimate line is obtained by using Eq. \@ref(eq:Etrunc).
 ```{r tobit3, echo=FALSE, fig.cap="Conditional means of $y$ in Tobit models. The model is $y_i = x_i + \\varepsilon_i$, with $\\varepsilon_i \\sim \\mathcal{N}(0,1)$.", fig.align = 'left-aligned'}
 x <- seq(-4,4,by=.01)
 par(plt=c(.15,.95,.15,.95))
-plot(x,x + dnorm(x)/pnorm(x),las=1,type="l",lwd=2,ylab="E(y|x)",ylim=c(0,4))
+plot(x,x + dnorm(x)/pnorm(x),las=1,type="l",lwd=2,ylab="Conditional mean",ylim=c(0,4))
 lines(x,pnorm(x)*(x + dnorm(x)/pnorm(x)),lwd=2,lty=3)
 grid()
 lines(c(-10,10),c(-10,10),col="grey")

@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -757,7 +757,7 @@ where <span class="math inline">\(u_n\)</span> are independent random variables 
 <div id="CLTappend" class="section level3 hasAnchor" number="8.3.4">
 <h3><span class="header-section-number">8.3.4</span> Central limit theorem<a href="append.html#CLTappend" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="theorem">
-<p><span id="thm:LLN" class="theorem"><strong>Theorem 8.4  (Law of large numbers) </strong></span>For i.i.d. observations with <span class="math inline">\(\mathbb E|X_i|&lt;\infty\)</span>, the sample mean converges in probability to <span class="math inline">\(\mathbb E(X_i)\)</span>.</p>
+<p><span id="thm:LLN" class="theorem"><strong>Theorem 8.4  (Law of large numbers) </strong></span>For i.i.d. observations with <span class="math inline">\(\mathbb{E}|X_i|&lt;\infty\)</span>, the sample mean converges in probability to <span class="math inline">\(\mathbb{E}(X_i)\)</span>.</p>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-36" class="proof"><em>Proof</em>. </span>Let’s denote by <span class="math inline">\(\phi_{X_i}\)</span> the characteristic function of a r.v. <span class="math inline">\(X_i\)</span>. If the mean of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\mu\)</span> then the Taylor expansion of the characteristic function is:
@@ -4494,17 +4494,17 @@ alpha = 0.99
 <div id="TS" class="section level2 hasAnchor" number="8.8">
 <h2><span class="header-section-number">8.8</span> Weak dependence and conditional prediction<a href="append.html#TS" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="definition">
-<p><span id="def:covstat" class="definition"><strong>Definition 8.20  (Covariance stationarity) </strong></span>A process has a constant finite mean and covariance <span class="math inline">\(\gamma_h=\operatorname{Cov}(y_t,y_{t-h})\)</span> depending only on lag <span class="math inline">\(h\)</span>.</p>
+<p><span id="def:covstat" class="definition"><strong>Definition 8.20  (Covariance stationarity) </strong></span>A process has a constant finite mean and covariance <span class="math inline">\(\gamma_h=\mathbb{C}ov(y_t,y_{t-h})\)</span> depending only on lag <span class="math inline">\(h\)</span>.</p>
 </div>
 <div class="definition">
 <p><span id="def:LRV" class="definition"><strong>Definition 8.21  (Long-run variance) </strong></span>For a covariance-stationary scalar process with absolutely summable autocovariances, the long-run variance is <span class="math inline">\(S=\sum_{h=-\infty}^{\infty}\gamma_h\)</span>. The vector analogue sums lag covariance matrices. In particular,
 <span class="math display" id="eq:TCL2">\[\begin{equation}
-\lim_{T\to\infty}T\operatorname{Var}(\bar y_T)=S. \tag{8.19}
+\lim_{T\to\infty}T\mathbb{V}ar(\bar y_T)=S. \tag{8.19}
 \end{equation}\]</span>
 This variance limit alone does not imply a central limit theorem; additional dependence and moment conditions are required.</p>
 </div>
 <div class="proposition">
-<p><span id="prp:smallestMSE" class="proposition"><strong>Proposition 8.19  (Conditional mean prediction) </strong></span>For square-integrable <span class="math inline">\(Y\)</span>, <span class="math inline">\(E(Y\mid X)\)</span> minimizes mean squared prediction error over measurable functions of <span class="math inline">\(X\)</span>. The proof follows from the orthogonal decomposition in the preceding proof section.</p>
+<p><span id="prp:smallestMSE" class="proposition"><strong>Proposition 8.19  (Conditional mean prediction) </strong></span>For square-integrable <span class="math inline">\(Y\)</span>, <span class="math inline">\(\mathbb{E}(Y\mid X)\)</span> minimizes mean squared prediction error over measurable functions of <span class="math inline">\(X\)</span>. The proof follows from the orthogonal decomposition in the preceding proof section.</p>
 </div>
 
 </div>

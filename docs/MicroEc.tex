@@ -179,7 +179,7 @@
 
 \title{Micro-Econometrics}
 \author{Jean-Paul Renne}
-\date{2026-11-27}
+\date{2026-11-28}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -215,7 +215,7 @@ Each chapter states its prerequisites and learning objectives. Examples combine 
 
 The shared regression, panel, estimation and binary-choice applications use the frozen \textbf{AEC 0.2.0} archive supplied in \texttt{packages/}. Run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R}, then \texttt{Rscript\ -\/-vanilla\ scripts/build.R\ all}. The remaining chapters use documented datasets supplied by their R packages; builds make no live data requests. Appendix \ref{data-appendix} describes the empirical material.
 
-\textbf{Notation.} Bold symbols denote vectors and matrices, a prime denotes transpose, and \(\mathbf{Id}_n\) is the identity matrix. \(\mathbb{I}_A\) is an event indicator. In \(\mathcal{N}(\mu,\sigma^2)\) the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.
+\textbf{Notation.} Moments use \(\mathbb{E}\) for expectation, \(\mathbb{V}ar\) for variance and \(\mathbb{C}ov\) for covariance. Bold symbols denote vectors and matrices, a prime denotes transpose, and \(\mathbf{Id}_n\) is the identity matrix. \(\mathbb{I}_A\) is an event indicator. In \(\mathcal{N}(\mu,\sigma^2)\) the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.
 
 \textbf{Useful R links:}
 
@@ -1109,13 +1109,13 @@ The data can tell us about their combined contribution while providing much less
 
 This also explains the sign of their sampling covariance. Under the homoskedastic, uncorrelated-error assumptions used above, for these two centred regressors,
 \[
-\operatorname{Corr}(b_1,b_2\mid\mathbf{X})=-correl_{1,2}.
+\mathbb{C}or(b_1,b_2\mid\mathbf{X})=-correl_{1,2}.
 \]
 Thus highly \textbf{positively} correlated regressors produce highly \textbf{negatively} correlated coefficient estimates: in repeated samples, an upward estimation error for one coefficient tends to accompany a downward error for the other. With a fixed design, the coefficients themselves are fixed unknown parameters; it is their estimators that are correlated. The negative covariance can keep the estimated sum relatively precise even when each coefficient has a wide confidence interval:
 \[
-\operatorname{Var}(b_1+b_2\mid\mathbf{X})=
-\operatorname{Var}(b_1\mid\mathbf{X})+\operatorname{Var}(b_2\mid\mathbf{X})
-+2\operatorname{Cov}(b_1,b_2\mid\mathbf{X}).
+\mathbb{V}ar(b_1+b_2\mid\mathbf{X})=
+\mathbb{V}ar(b_1\mid\mathbf{X})+\mathbb{V}ar(b_2\mid\mathbf{X})
++2\mathbb{C}ov(b_1,b_2\mid\mathbf{X}).
 \]
 The identity \(-correl_{1,2}\) need not hold for a heteroskedasticity-robust covariance matrix, but the compensating-coefficient mechanism remains useful. For negatively correlated regressors, the compensating changes instead tend to have the same sign.
 
@@ -1287,7 +1287,7 @@ Under the classical Gaussian model, using \(\widehat{\mathbf{V}}_b=s^2(\mathbf{X
 
 \textbf{A prediction interval for a new outcome.} Now the target is the realised value \(Y_0=m_0+\varepsilon_0\). Even if we knew the coefficients exactly, the new disturbance would remain unknown. Under the classical Gaussian model, with the new disturbance independent of the estimation sample and having the same variance \(\sigma^2\), the prediction-error variance is
 \[
-\operatorname{Var}(Y_0-\widehat m_0\mid\mathbf{X},\mathbf{x}_0)
+\mathbb{V}ar(Y_0-\widehat m_0\mid\mathbf{X},\mathbf{x}_0)
 =\underbrace{\sigma^2}_{\text{new disturbance}}
 +\underbrace{\sigma^2\mathbf{x}_0'(\mathbf{X}'\mathbf{X})^{-1}\mathbf{x}_0}_{\text{coefficient uncertainty}}.
 \]
@@ -1346,14 +1346,14 @@ Let us now introduce the notion of instruments.
 \def\labelenumi{\alph{enumi}.}
 \tightlist
 \item
-  \(\operatorname{rank}\mathbb E(\mathbf{z}_i\mathbf{x}_i')=K\) (\textbf{relevance});
+  \(\operatorname{rank}\mathbb{E}(\mathbf{z}_i\mathbf{x}_i')=K\) (\textbf{relevance});
 \item
-  \(\mathbb E(\mathbf{z}_i\varepsilon_i)=\mathbf{0}\) (\textbf{exogeneity});
+  \(\mathbb{E}(\mathbf{z}_i\varepsilon_i)=\mathbf{0}\) (\textbf{exogeneity});
 \item
-  \(\mathbb E(\mathbf{z}_i\mathbf{z}_i')\) is finite and positive definite.
+  \(\mathbb{E}(\mathbf{z}_i\mathbf{z}_i')\) is finite and positive definite.
 \end{enumerate}
 
-Included exogenous regressors also enter the instrument vector. The stronger condition \(\mathbb E(\varepsilon_i\mid\mathbf{z}_i)=0\) is sufficient for (b), but the linear IV moment condition itself does not require it.
+Included exogenous regressors also enter the instrument vector. The stronger condition \(\mathbb{E}(\varepsilon_i\mid\mathbf{z}_i)=0\) is sufficient for (b), but the linear IV moment condition itself does not require it.
 \end{definition}
 
 Point (a) implies in particular that the dimension of \(\mathbf{z}_i\) has to be at least as large as that of \(\mathbf{x}_i\). If \(\mathbf{z}_i\) is a valid set of instruments, we have:
@@ -2019,9 +2019,9 @@ We will make the following assumption:
 \begin{proof}
 Scores have mean zero under exogeneity. In the covariance of \(\sum_{g,h}\mathbf{s}_{g,h}\), pairs of cells sharing neither cluster have zero cross-covariance. Summing the remaining pairs gives
 \[
-\Sigma=\sum_g\mathbb E(\mathbf{s}_{g,\bullet}\mathbf{s}_{g,\bullet}')+
-\sum_h\mathbb E(\mathbf{s}_{\bullet,h}\mathbf{s}_{\bullet,h}')-
-\sum_{g,h}\mathbb E(\mathbf{s}_{g,h}\mathbf{s}_{g,h}').
+\Sigma=\sum_g\mathbb{E}(\mathbf{s}_{g,\bullet}\mathbf{s}_{g,\bullet}')+
+\sum_h\mathbb{E}(\mathbf{s}_{\bullet,h}\mathbf{s}_{\bullet,h}')-
+\sum_{g,h}\mathbb{E}(\mathbf{s}_{g,h}\mathbf{s}_{g,h}').
 \]
 The subtraction removes cell contributions counted in both cluster dimensions, yielding the stated formula.
 \end{proof}
@@ -2210,7 +2210,7 @@ Attempt each question and explain your reasoning, including for true-or-false st
 \protect\hypertarget{exr:micro-regressions-a-nonlinear-conditional-mean-and-ols}{}\label{exr:micro-regressions-a-nonlinear-conditional-mean-and-ols}\textbf{Standard \textbar{} Analytical adaptation}\\
 Review Section \ref{LSquares}.
 
-Suppose \(E(y_i\mid w_i)=\exp(\beta_0+\beta_1w_i)\), as in the 2023 Poisson question. Does OLS of \(y_i\) on \((1,w_i)\) estimate \((\beta_0,\beta_1)\) consistently? State the population target of OLS and distinguish approximation error from sampling error.
+Suppose \(\mathbb{E}(y_i\mid w_i)=\exp(\beta_0+\beta_1w_i)\), as in the 2023 Poisson question. Does OLS of \(y_i\) on \((1,w_i)\) estimate \((\beta_0,\beta_1)\) consistently? State the population target of OLS and distinguish approximation error from sampling error.
 \end{exercise}
 
 \end{exercisebox}
@@ -2223,7 +2223,7 @@ Suppose \(E(y_i\mid w_i)=\exp(\beta_0+\beta_1w_i)\), as in the 2023 Poisson ques
 \protect\hypertarget{exr:micro-regressions-omitted-individual-effects}{}\label{exr:micro-regressions-omitted-individual-effects}\textbf{Standard \textbar{} Analytical adaptation}\\
 Review Section \ref{Omitted}.
 
-In the panel model \(y_{it}=\beta x_{it}+\alpha_i+\varepsilon_{it}\), assume \(\operatorname{Cov}(x_{it},\varepsilon_{it})=0\) and \(\operatorname{Var}(x_{it})>0\). Derive the population slope of pooled OLS with an intercept. When does it equal \(\beta\)? Explain why increasing the number of entities does not remove omitted-variable bias.
+In the panel model \(y_{it}=\beta x_{it}+\alpha_i+\varepsilon_{it}\), assume \(\mathbb{C}ov(x_{it},\varepsilon_{it})=0\) and \(\mathbb{V}ar(x_{it})>0\). Derive the population slope of pooled OLS with an intercept. When does it equal \(\beta\)? Explain why increasing the number of entities does not remove omitted-variable bias.
 \end{exercise}
 
 \end{exercisebox}
@@ -3309,7 +3309,7 @@ Here \(\lambda\) is a scale, not the exponential rate. For observed waiting time
 \[
 \ell(\lambda)=-n\log\lambda-\frac{\sum_i y_i}{\lambda}.
 \]
-Its derivative vanishes at \(\widehat\lambda=\bar y\). This is the same sample-mean estimate obtained from the moment condition \(\mathbb E(Y-\lambda)=0\), although the exponential likelihood makes a stronger distributional assumption.
+Its derivative vanishes at \(\widehat\lambda=\bar y\). This is the same sample-mean estimate obtained from the moment condition \(\mathbb{E}(Y-\lambda)=0\), although the exponential likelihood makes a stronger distributional assumption.
 
 For example, the four waiting times \(1.1\), \(2.2\), \(0.7\) and \(5.0\) give \(\widehat\lambda=2.25\). Figure \ref{fig:MLE1} repeats the calculation for 200 simulated observations with a true mean of three minutes.
 
@@ -3773,7 +3773,7 @@ p^{s+a-1}(1-p)^{n-s+b-1},
 \]
 We choose \(a=2\) and \(b=8\) for illustration. This prior has mean 20\%, while allowing considerable uncertainty. It is a stated modelling choice, not extra observations from the source. The posterior mean has the transparent form
 \[
-\mathbb E(p\mid\mathbf{y})=\frac{a+s}{a+b+n}
+\mathbb{E}(p\mid\mathbf{y})=\frac{a+s}{a+b+n}
 =\frac{a+b}{a+b+n}\frac{a}{a+b}
 +\frac{n}{a+b+n}\widehat p.
 \]
@@ -6541,7 +6541,7 @@ We have \(x_n \overset{p}{\rightarrow} 0\) but \(x_n \overset{L^r}{\nrightarrow}
 \subsection{Central limit theorem}\label{CLTappend}
 
 \begin{theorem}[Law of large numbers]
-\protect\hypertarget{thm:LLN}{}\label{thm:LLN}For i.i.d. observations with \(\mathbb E|X_i|<\infty\), the sample mean converges in probability to \(\mathbb E(X_i)\).
+\protect\hypertarget{thm:LLN}{}\label{thm:LLN}For i.i.d. observations with \(\mathbb{E}|X_i|<\infty\), the sample mean converges in probability to \(\mathbb{E}(X_i)\).
 \end{theorem}
 
 \begin{proof}
@@ -7200,19 +7200,19 @@ The following lines of code have been used to generate Figure \ref{fig:GEV}.
 \section{Weak dependence and conditional prediction}\label{TS}
 
 \begin{definition}[Covariance stationarity]
-\protect\hypertarget{def:covstat}{}\label{def:covstat}A process has a constant finite mean and covariance \(\gamma_h=\operatorname{Cov}(y_t,y_{t-h})\) depending only on lag \(h\).
+\protect\hypertarget{def:covstat}{}\label{def:covstat}A process has a constant finite mean and covariance \(\gamma_h=\mathbb{C}ov(y_t,y_{t-h})\) depending only on lag \(h\).
 \end{definition}
 
 \begin{definition}[Long-run variance]
 \protect\hypertarget{def:LRV}{}\label{def:LRV}For a covariance-stationary scalar process with absolutely summable autocovariances, the long-run variance is \(S=\sum_{h=-\infty}^{\infty}\gamma_h\). The vector analogue sums lag covariance matrices. In particular,
 \begin{equation}
-\lim_{T\to\infty}T\operatorname{Var}(\bar y_T)=S. \label{eq:TCL2}
+\lim_{T\to\infty}T\mathbb{V}ar(\bar y_T)=S. \label{eq:TCL2}
 \end{equation}
 This variance limit alone does not imply a central limit theorem; additional dependence and moment conditions are required.
 \end{definition}
 
 \begin{proposition}[Conditional mean prediction]
-\protect\hypertarget{prp:smallestMSE}{}\label{prp:smallestMSE}For square-integrable \(Y\), \(E(Y\mid X)\) minimizes mean squared prediction error over measurable functions of \(X\). The proof follows from the orthogonal decomposition in the preceding proof section.
+\protect\hypertarget{prp:smallestMSE}{}\label{prp:smallestMSE}For square-integrable \(Y\), \(\mathbb{E}(Y\mid X)\) minimizes mean squared prediction error over measurable functions of \(X\). The proof follows from the orthogonal decomposition in the preceding proof section.
 \end{proposition}
 
 \chapter{Data appendix}\label{data-appendix}

@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -607,7 +607,7 @@ Here <span class="math inline">\(\lambda\)</span> is a scale, not the exponentia
 <span class="math display">\[
 \ell(\lambda)=-n\log\lambda-\frac{\sum_i y_i}{\lambda}.
 \]</span>
-Its derivative vanishes at <span class="math inline">\(\widehat\lambda=\bar y\)</span>. This is the same sample-mean estimate obtained from the moment condition <span class="math inline">\(\mathbb E(Y-\lambda)=0\)</span>, although the exponential likelihood makes a stronger distributional assumption.</p>
+Its derivative vanishes at <span class="math inline">\(\widehat\lambda=\bar y\)</span>. This is the same sample-mean estimate obtained from the moment condition <span class="math inline">\(\mathbb{E}(Y-\lambda)=0\)</span>, although the exponential likelihood makes a stronger distributional assumption.</p>
 <p>For example, the four waiting times <span class="math inline">\(1.1\)</span>, <span class="math inline">\(2.2\)</span>, <span class="math inline">\(0.7\)</span> and <span class="math inline">\(5.0\)</span> give <span class="math inline">\(\widehat\lambda=2.25\)</span>. Figure <a href="estimation-methods.html#fig:MLE1">3.2</a> repeats the calculation for 200 simulated observations with a true mean of three minutes.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="estimation-methods.html#cb50-1" tabindex="-1"></a>exp_wait <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">200</span>,<span class="at">rate=</span><span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>)</span>
@@ -1111,7 +1111,7 @@ p^{s+a-1}(1-p)^{n-s+b-1},
 \]</span>
 We choose <span class="math inline">\(a=2\)</span> and <span class="math inline">\(b=8\)</span> for illustration. This prior has mean 20%, while allowing considerable uncertainty. It is a stated modelling choice, not extra observations from the source. The posterior mean has the transparent form
 <span class="math display">\[
-\mathbb E(p\mid\mathbf{y})=\frac{a+s}{a+b+n}
+\mathbb{E}(p\mid\mathbf{y})=\frac{a+s}{a+b+n}
 =\frac{a+b}{a+b+n}\frac{a}{a+b}
 +\frac{n}{a+b+n}\widehat p.
 \]</span>

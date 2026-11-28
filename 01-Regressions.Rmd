@@ -888,13 +888,13 @@ The data can tell us about their combined contribution while providing much less
 
 This also explains the sign of their sampling covariance. Under the homoskedastic, uncorrelated-error assumptions used above, for these two centred regressors,
 $$
-\operatorname{Corr}(b_1,b_2\mid\bv{X})=-correl_{1,2}.
+\mathbb{C}or(b_1,b_2\mid\bv{X})=-correl_{1,2}.
 $$
 Thus highly **positively** correlated regressors produce highly **negatively** correlated coefficient estimates: in repeated samples, an upward estimation error for one coefficient tends to accompany a downward error for the other. With a fixed design, the coefficients themselves are fixed unknown parameters; it is their estimators that are correlated. The negative covariance can keep the estimated sum relatively precise even when each coefficient has a wide confidence interval:
 $$
-\operatorname{Var}(b_1+b_2\mid\bv{X})=
-\operatorname{Var}(b_1\mid\bv{X})+\operatorname{Var}(b_2\mid\bv{X})
-+2\operatorname{Cov}(b_1,b_2\mid\bv{X}).
+\mathbb{V}ar(b_1+b_2\mid\bv{X})=
+\mathbb{V}ar(b_1\mid\bv{X})+\mathbb{V}ar(b_2\mid\bv{X})
++2\mathbb{C}ov(b_1,b_2\mid\bv{X}).
 $$
 The identity $-correl_{1,2}$ need not hold for a heteroskedasticity-robust covariance matrix, but the compensating-coefficient mechanism remains useful. For negatively correlated regressors, the compensating changes instead tend to have the same sign.
 
@@ -1101,7 +1101,7 @@ Under the classical Gaussian model, using $\widehat{\bv{V}}_b=s^2(\bv{X}'\bv{X})
 
 **A prediction interval for a new outcome.** Now the target is the realised value $Y_0=m_0+\varepsilon_0$. Even if we knew the coefficients exactly, the new disturbance would remain unknown. Under the classical Gaussian model, with the new disturbance independent of the estimation sample and having the same variance $\sigma^2$, the prediction-error variance is
 $$
-\operatorname{Var}(Y_0-\widehat m_0\mid\bv{X},\bv{x}_0)
+\mathbb{V}ar(Y_0-\widehat m_0\mid\bv{X},\bv{x}_0)
 =\underbrace{\sigma^2}_{\text{new disturbance}}
 +\underbrace{\sigma^2\bv{x}_0'(\bv{X}'\bv{X})^{-1}\bv{x}_0}_{\text{coefficient uncertainty}}.
 $$
@@ -1180,11 +1180,11 @@ Let us now introduce the notion of instruments.
 :::{.definition #instruments name="Instrumental variables"}
 The $L$-dimensional vector $\bv{z}_i$ is a valid instrument vector for the linear model if:
 
-a. $\operatorname{rank}\mathbb E(\bv{z}_i\bv{x}_i')=K$ (**relevance**);
-b. $\mathbb E(\bv{z}_i\varepsilon_i)=\bv{0}$ (**exogeneity**);
-c. $\mathbb E(\bv{z}_i\bv{z}_i')$ is finite and positive definite.
+a. $\operatorname{rank}\mathbb{E}(\bv{z}_i\bv{x}_i')=K$ (**relevance**);
+b. $\mathbb{E}(\bv{z}_i\varepsilon_i)=\bv{0}$ (**exogeneity**);
+c. $\mathbb{E}(\bv{z}_i\bv{z}_i')$ is finite and positive definite.
 
-Included exogenous regressors also enter the instrument vector. The stronger condition $\mathbb E(\varepsilon_i\mid\bv{z}_i)=0$ is sufficient for (b), but the linear IV moment condition itself does not require it.
+Included exogenous regressors also enter the instrument vector. The stronger condition $\mathbb{E}(\varepsilon_i\mid\bv{z}_i)=0$ is sufficient for (b), but the linear IV moment condition itself does not require it.
 :::
 
 Point (a) implies in particular that the dimension of $\bv{z}_i$ has to be at least as large as that of $\bv{x}_i$. If $\bv{z}_i$ is a valid set of instruments, we have:
@@ -1953,9 +1953,9 @@ $$
 :::{.proof}
 Scores have mean zero under exogeneity. In the covariance of $\sum_{g,h}\bv{s}_{g,h}$, pairs of cells sharing neither cluster have zero cross-covariance. Summing the remaining pairs gives
 $$
-\Sigma=\sum_g\mathbb E(\bv{s}_{g,\bullet}\bv{s}_{g,\bullet}')+
-\sum_h\mathbb E(\bv{s}_{\bullet,h}\bv{s}_{\bullet,h}')-
-\sum_{g,h}\mathbb E(\bv{s}_{g,h}\bv{s}_{g,h}').
+\Sigma=\sum_g\mathbb{E}(\bv{s}_{g,\bullet}\bv{s}_{g,\bullet}')+
+\sum_h\mathbb{E}(\bv{s}_{\bullet,h}\bv{s}_{\bullet,h}')-
+\sum_{g,h}\mathbb{E}(\bv{s}_{g,h}\bv{s}_{g,h}').
 $$
 The subtraction removes cell contributions counted in both cluster dimensions, yielding the stated formula.
 :::

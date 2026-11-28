@@ -249,7 +249,7 @@ Here $\lambda$ is a scale, not the exponential rate. For observed waiting times 
 $$
 \ell(\lambda)=-n\log\lambda-\frac{\sum_i y_i}{\lambda}.
 $$
-Its derivative vanishes at $\widehat\lambda=\bar y$. This is the same sample-mean estimate obtained from the moment condition $\mathbb E(Y-\lambda)=0$, although the exponential likelihood makes a stronger distributional assumption.
+Its derivative vanishes at $\widehat\lambda=\bar y$. This is the same sample-mean estimate obtained from the moment condition $\mathbb{E}(Y-\lambda)=0$, although the exponential likelihood makes a stronger distributional assumption.
 
 For example, the four waiting times $1.1$, $2.2$, $0.7$ and $5.0$ give $\widehat\lambda=2.25$. Figure \@ref(fig:MLE1) repeats the calculation for 200 simulated observations with a true mean of three minutes.
 
@@ -724,7 +724,7 @@ p^{s+a-1}(1-p)^{n-s+b-1},
 $$
 We choose $a=2$ and $b=8$ for illustration. This prior has mean 20%, while allowing considerable uncertainty. It is a stated modelling choice, not extra observations from the source. The posterior mean has the transparent form
 $$
-\mathbb E(p\mid\bv y)=\frac{a+s}{a+b+n}
+\mathbb{E}(p\mid\bv y)=\frac{a+s}{a+b+n}
 =\frac{a+b}{a+b+n}\frac{a}{a+b}
 +\frac{n}{a+b+n}\widehat p.
 $$

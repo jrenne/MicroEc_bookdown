@@ -55,7 +55,7 @@ Each chapter states its prerequisites and learning objectives. Examples combine 
 
 The shared regression, panel, estimation and binary-choice applications use the frozen **AEC 0.2.0** archive supplied in `packages/`. Run `Rscript --vanilla scripts/setup.R`, then `Rscript --vanilla scripts/build.R all`. The remaining chapters use documented datasets supplied by their R packages; builds make no live data requests. Appendix \@ref(data-appendix) describes the empirical material.
 
-**Notation.** Bold symbols denote vectors and matrices, a prime denotes transpose, and $\mathbf{Id}_n$ is the identity matrix. $\mathbb{I}_A$ is an event indicator. In $\mathcal{N}(\mu,\sigma^2)$ the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.
+**Notation.** Moments use $\mathbb{E}$ for expectation, $\mathbb{V}ar$ for variance and $\mathbb{C}ov$ for covariance. Bold symbols denote vectors and matrices, a prime denotes transpose, and $\mathbf{Id}_n$ is the identity matrix. $\mathbb{I}_A$ is an event indicator. In $\mathcal{N}(\mu,\sigma^2)$ the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.
 
 **Useful R links:**
 

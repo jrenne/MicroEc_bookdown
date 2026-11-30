@@ -4,19 +4,28 @@ Course notes by Jean-Paul Renne. Seven teaching chapters cover regression,
 panel data, estimation, binary choice, multiple choice, censoring/selection,
 and counts. Sources produce an HTML book and an Arial-style PDF in `docs/`.
 
-## Reproduce
+## Use the examples in RStudio
 
-Use R 4.5.1, Pandoc and XeLaTeX. From this directory:
+Install the course's data package once from the Console:
 
-```sh
-Rscript --vanilla scripts/setup.R
-Rscript --vanilla scripts/build.R all
+```r
+install.packages("remotes")
+remotes::install_github("jrenne/AEC@v0.2.0", upgrade = "never")
 ```
 
-Use `html` or `pdf` for one format. Setup restores the exact CRAN versions in
-`renv.lock` into `renv/library/`. AEC 0.2.0 is supplied in `packages/`, checked
-against its SHA-256 manifest, and installed in `.course-library/`. No global
-library is modified. Setup requires internet; builds use packaged data offline.
+At the start of each session, load it with `library(AEC)`.
+
+## Rebuilding or editing the book
+
+Open `MicroEc_bookdown.Rproj` from the source project in RStudio. Run in its Console:
+
+```r
+source("scripts/setup.R")
+source("scripts/build.R")
+```
+
+The build uses R 4.5.1, Pandoc and XeLaTeX, with the recorded versions in
+`renv.lock` and the supplied AEC archive. Outputs are written to `docs/`.
 On macOS the build discovers RStudio's bundled Pandoc.
 
 The computationally demanding cubic shrinkage application uses a local knitr

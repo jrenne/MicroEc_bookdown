@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-28" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -330,13 +330,22 @@ div.csl-indent {
 <div id="header">
 <h1 class="title">Micro-Econometrics</h1>
 <p class="author"><em>Jean-Paul Renne</em></p>
-<p class="date"><em>2026-11-28</em></p>
+<p class="date"><em>2026-11-30</em></p>
 </div>
 <div id="intro" class="section level1 unlisted unnumbered hasAnchor">
 <h1>Micro-Econometrics<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>This course develops linear regression, panel-data methods and estimation before studying binary and multiple choices, censoring, sample selection and count outcomes. It has been developed by <a href="https://www.jprenne.com">Jean-Paul Renne</a>.</p>
-<p>Each chapter states its prerequisites and learning objectives. Examples combine controlled simulations and recorded data, and exercises conclude each teaching chapter. The student edition contains statements only; hints and solutions are kept in a separate instructor edition. R code is available in HTML and can be included in the PDF using the switch above.</p>
-<p>The shared regression, panel, estimation and binary-choice applications use the frozen <strong>AEC 0.2.0</strong> archive supplied in <code>packages/</code>. Run <code>Rscript --vanilla scripts/setup.R</code>, then <code>Rscript --vanilla scripts/build.R all</code>. The remaining chapters use documented datasets supplied by their R packages; builds make no live data requests. Appendix <a href="data-appendix.html#data-appendix">9</a> describes the empirical material.</p>
+<p>Each chapter states its prerequisites and learning objectives. Examples combine controlled simulations and recorded data, and exercises conclude each teaching chapter. R code is available in the HTML edition.</p>
+<div id="running-examples" class="section level2 unnumbered hasAnchor">
+<h2>Running the examples in RStudio<a href="index.html#running-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The course uses <strong>AEC</strong> for its datasets.</p>
+<p><strong>Install once.</strong> Open RStudio and click the <strong>Console</strong> tab (the pane with the <code>&gt;</code> prompt). Paste these two lines and press <strong>Enter</strong>. An internet connection is needed for installation.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;jrenne/AEC@v0.2.0&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
+<p><strong>At the start of each session.</strong> Run this line in the RStudio Console:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">library</span>(AEC)</span></code></pre></div>
+<p>You can then copy an example into a new R script and click <strong>Run</strong> to execute it. Additional R packages are introduced in the chapters that use them.</p>
+<p>Appendix <a href="data-appendix.html#data-appendix">9</a> describes the datasets used in the applications.</p>
 <p><strong>Notation.</strong> Moments use <span class="math inline">\(\mathbb{E}\)</span> for expectation, <span class="math inline">\(\mathbb{V}ar\)</span> for variance and <span class="math inline">\(\mathbb{C}ov\)</span> for covariance. Bold symbols denote vectors and matrices, a prime denotes transpose, and <span class="math inline">\(\mathbf{Id}_n\)</span> is the identity matrix. <span class="math inline">\(\mathbb{I}_A\)</span> is an event indicator. In <span class="math inline">\(\mathcal{N}(\mu,\sigma^2)\)</span> the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.</p>
 <p><strong>Useful R links:</strong></p>
 <ul>
@@ -353,6 +362,7 @@ div.csl-indent {
 </ul></li>
 </ul>
 
+</div>
 </div>
             </section>
 

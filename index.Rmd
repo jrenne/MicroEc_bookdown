@@ -51,9 +51,28 @@ configure_code_display(params$show_code_in_pdf)
 
 This course develops linear regression, panel-data methods and estimation before studying binary and multiple choices, censoring, sample selection and count outcomes. It has been developed by [Jean-Paul Renne](https://www.jprenne.com).
 
-Each chapter states its prerequisites and learning objectives. Examples combine controlled simulations and recorded data, and exercises conclude each teaching chapter. The student edition contains statements only; hints and solutions are kept in a separate instructor edition. R code is available in HTML and can be included in the PDF using the switch above.
+Each chapter states its prerequisites and learning objectives. Examples combine controlled simulations and recorded data, and exercises conclude each teaching chapter. R code is available in the HTML edition.
 
-The shared regression, panel, estimation and binary-choice applications use the frozen **AEC 0.2.0** archive supplied in `packages/`. Run `Rscript --vanilla scripts/setup.R`, then `Rscript --vanilla scripts/build.R all`. The remaining chapters use documented datasets supplied by their R packages; builds make no live data requests. Appendix \@ref(data-appendix) describes the empirical material.
+## Running the examples in RStudio {#running-examples .unnumbered}
+
+The course uses **AEC** for its datasets.
+
+**Install once.** Open RStudio and click the **Console** tab (the pane with the `>` prompt). Paste these two lines and press **Enter**. An internet connection is needed for installation.
+
+```{r setupCompanion, eval=FALSE, ecostat_hide_pdf_code=FALSE, class.source="fold-none"}
+install.packages("remotes")
+remotes::install_github("jrenne/AEC@v0.2.0", upgrade = "never")
+```
+
+**At the start of each session.** Run this line in the RStudio Console:
+
+```{r installCompanion, eval=FALSE, ecostat_hide_pdf_code=FALSE, class.source="fold-none"}
+library(AEC)
+```
+
+You can then copy an example into a new R script and click **Run** to execute it. Additional R packages are introduced in the chapters that use them.
+
+Appendix \@ref(data-appendix) describes the datasets used in the applications.
 
 **Notation.** Moments use $\mathbb{E}$ for expectation, $\mathbb{V}ar$ for variance and $\mathbb{C}ov$ for covariance. Bold symbols denote vectors and matrices, a prime denotes transpose, and $\mathbf{Id}_n$ is the identity matrix. $\mathbb{I}_A$ is an event indicator. In $\mathcal{N}(\mu,\sigma^2)$ the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.
 

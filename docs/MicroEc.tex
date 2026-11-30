@@ -37,6 +37,46 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
 \usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
@@ -179,7 +219,7 @@
 
 \title{Micro-Econometrics}
 \author{Jean-Paul Renne}
-\date{2026-11-28}
+\date{2026-11-30}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -211,9 +251,33 @@
 
 This course develops linear regression, panel-data methods and estimation before studying binary and multiple choices, censoring, sample selection and count outcomes. It has been developed by \href{https://www.jprenne.com}{Jean-Paul Renne}.
 
-Each chapter states its prerequisites and learning objectives. Examples combine controlled simulations and recorded data, and exercises conclude each teaching chapter. The student edition contains statements only; hints and solutions are kept in a separate instructor edition. R code is available in HTML and can be included in the PDF using the switch above.
+Each chapter states its prerequisites and learning objectives. Examples combine controlled simulations and recorded data, and exercises conclude each teaching chapter. R code is available in the HTML edition.
 
-The shared regression, panel, estimation and binary-choice applications use the frozen \textbf{AEC 0.2.0} archive supplied in \texttt{packages/}. Run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R}, then \texttt{Rscript\ -\/-vanilla\ scripts/build.R\ all}. The remaining chapters use documented datasets supplied by their R packages; builds make no live data requests. Appendix \ref{data-appendix} describes the empirical material.
+\section*{Running the examples in RStudio}\label{running-examples}
+\addcontentsline{toc}{section}{Running the examples in RStudio}
+
+The course uses \textbf{AEC} for its datasets.
+
+\textbf{Install once.} Open RStudio and click the \textbf{Console} tab (the pane with the \texttt{\textgreater{}} prompt). Paste these two lines and press \textbf{Enter}. An internet connection is needed for installation.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"remotes"}\NormalTok{)}
+\NormalTok{remotes}\SpecialCharTok{::}\FunctionTok{install\_github}\NormalTok{(}\StringTok{"jrenne/AEC@v0.2.0"}\NormalTok{, }\AttributeTok{upgrade =} \StringTok{"never"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{At the start of each session.} Run this line in the RStudio Console:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(AEC)}
+\end{Highlighting}
+\end{Shaded}
+
+You can then copy an example into a new R script and click \textbf{Run} to execute it. Additional R packages are introduced in the chapters that use them.
+
+Appendix \ref{data-appendix} describes the datasets used in the applications.
 
 \textbf{Notation.} Moments use \(\mathbb{E}\) for expectation, \(\mathbb{V}ar\) for variance and \(\mathbb{C}ov\) for covariance. Bold symbols denote vectors and matrices, a prime denotes transpose, and \(\mathbf{Id}_n\) is the identity matrix. \(\mathbb{I}_A\) is an event indicator. In \(\mathcal{N}(\mu,\sigma^2)\) the second argument is a variance. Fisher information per observation and for the full sample are distinguished where introduced. Conditional associations and model-based changes are not automatically causal effects.
 

@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-28" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -369,22 +369,22 @@ A component’s sign is arbitrary: multiplying its scores and loadings by <span 
 <div class="example">
 <p><span id="exm:credit-pca" class="example"><strong>Example 8.1  (Summarizing six monthly statement balances) </strong></span>Use the six statement-balance variables in <code>AEC::UCIcredit</code>, ordered from April to September 2005 (Appendix <a href="data-appendix.html#data-credit">9.4</a>). Each row is a client; the six months are six columns describing that same client. We use all 30,000 clients, centering and scaling each column to unit sample variance. Negative balances are retained.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="append.html#cb92-1" tabindex="-1"></a>pca_balances <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(AEC<span class="sc">::</span>UCIcredit[<span class="fu">paste0</span>(<span class="st">&quot;BILL_AMT&quot;</span>,<span class="dv">6</span><span class="sc">:</span><span class="dv">1</span>)])</span>
-<span id="cb92-2"><a href="append.html#cb92-2" tabindex="-1"></a><span class="fu">colnames</span>(pca_balances) <span class="ot">&lt;-</span> month.abb[<span class="dv">4</span><span class="sc">:</span><span class="dv">9</span>]</span>
-<span id="cb92-3"><a href="append.html#cb92-3" tabindex="-1"></a>credit_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(pca_balances,<span class="at">center=</span><span class="cn">TRUE</span>,<span class="at">scale.=</span><span class="cn">TRUE</span>)</span>
-<span id="cb92-4"><a href="append.html#cb92-4" tabindex="-1"></a><span class="co"># Choose consistent display signs; scores and loadings must change together.</span></span>
-<span id="cb92-5"><a href="append.html#cb92-5" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
-<span id="cb92-6"><a href="append.html#cb92-6" tabindex="-1"></a>  direction <span class="ot">&lt;-</span> <span class="cf">if</span>(j<span class="sc">==</span><span class="dv">1</span>) <span class="fu">sign</span>(<span class="fu">sum</span>(credit_pca<span class="sc">$</span>rotation[,j])) <span class="cf">else</span></span>
-<span id="cb92-7"><a href="append.html#cb92-7" tabindex="-1"></a>    <span class="fu">sign</span>(<span class="fu">tail</span>(credit_pca<span class="sc">$</span>rotation[,j],<span class="dv">1</span>))</span>
-<span id="cb92-8"><a href="append.html#cb92-8" tabindex="-1"></a>  <span class="cf">if</span>(direction<span class="sc">==</span><span class="dv">0</span>) direction <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb92-9"><a href="append.html#cb92-9" tabindex="-1"></a>  credit_pca<span class="sc">$</span>rotation[,j] <span class="ot">&lt;-</span> direction<span class="sc">*</span>credit_pca<span class="sc">$</span>rotation[,j]</span>
-<span id="cb92-10"><a href="append.html#cb92-10" tabindex="-1"></a>  credit_pca<span class="sc">$</span>x[,j] <span class="ot">&lt;-</span> direction<span class="sc">*</span>credit_pca<span class="sc">$</span>x[,j]</span>
-<span id="cb92-11"><a href="append.html#cb92-11" tabindex="-1"></a>}</span>
-<span id="cb92-12"><a href="append.html#cb92-12" tabindex="-1"></a>pca_share <span class="ot">&lt;-</span> credit_pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="fu">sum</span>(credit_pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb92-13"><a href="append.html#cb92-13" tabindex="-1"></a>pca_reconstruction <span class="ot">&lt;-</span> credit_pca<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,drop<span class="ot">=</span><span class="cn">FALSE</span>] <span class="sc">%*%</span></span>
-<span id="cb92-14"><a href="append.html#cb92-14" tabindex="-1"></a>                      <span class="fu">t</span>(credit_pca<span class="sc">$</span>rotation[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="at">drop=</span><span class="cn">FALSE</span>])</span>
-<span id="cb92-15"><a href="append.html#cb92-15" tabindex="-1"></a>pca_reconstruction <span class="ot">&lt;-</span> <span class="fu">sweep</span>(<span class="fu">sweep</span>(pca_reconstruction,<span class="dv">2</span>,credit_pca<span class="sc">$</span>scale,<span class="st">&quot;*&quot;</span>),</span>
-<span id="cb92-16"><a href="append.html#cb92-16" tabindex="-1"></a>                            <span class="dv">2</span>,credit_pca<span class="sc">$</span>center,<span class="st">&quot;+&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="append.html#cb94-1" tabindex="-1"></a>pca_balances <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(AEC<span class="sc">::</span>UCIcredit[<span class="fu">paste0</span>(<span class="st">&quot;BILL_AMT&quot;</span>,<span class="dv">6</span><span class="sc">:</span><span class="dv">1</span>)])</span>
+<span id="cb94-2"><a href="append.html#cb94-2" tabindex="-1"></a><span class="fu">colnames</span>(pca_balances) <span class="ot">&lt;-</span> month.abb[<span class="dv">4</span><span class="sc">:</span><span class="dv">9</span>]</span>
+<span id="cb94-3"><a href="append.html#cb94-3" tabindex="-1"></a>credit_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(pca_balances,<span class="at">center=</span><span class="cn">TRUE</span>,<span class="at">scale.=</span><span class="cn">TRUE</span>)</span>
+<span id="cb94-4"><a href="append.html#cb94-4" tabindex="-1"></a><span class="co"># Choose consistent display signs; scores and loadings must change together.</span></span>
+<span id="cb94-5"><a href="append.html#cb94-5" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span id="cb94-6"><a href="append.html#cb94-6" tabindex="-1"></a>  direction <span class="ot">&lt;-</span> <span class="cf">if</span>(j<span class="sc">==</span><span class="dv">1</span>) <span class="fu">sign</span>(<span class="fu">sum</span>(credit_pca<span class="sc">$</span>rotation[,j])) <span class="cf">else</span></span>
+<span id="cb94-7"><a href="append.html#cb94-7" tabindex="-1"></a>    <span class="fu">sign</span>(<span class="fu">tail</span>(credit_pca<span class="sc">$</span>rotation[,j],<span class="dv">1</span>))</span>
+<span id="cb94-8"><a href="append.html#cb94-8" tabindex="-1"></a>  <span class="cf">if</span>(direction<span class="sc">==</span><span class="dv">0</span>) direction <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb94-9"><a href="append.html#cb94-9" tabindex="-1"></a>  credit_pca<span class="sc">$</span>rotation[,j] <span class="ot">&lt;-</span> direction<span class="sc">*</span>credit_pca<span class="sc">$</span>rotation[,j]</span>
+<span id="cb94-10"><a href="append.html#cb94-10" tabindex="-1"></a>  credit_pca<span class="sc">$</span>x[,j] <span class="ot">&lt;-</span> direction<span class="sc">*</span>credit_pca<span class="sc">$</span>x[,j]</span>
+<span id="cb94-11"><a href="append.html#cb94-11" tabindex="-1"></a>}</span>
+<span id="cb94-12"><a href="append.html#cb94-12" tabindex="-1"></a>pca_share <span class="ot">&lt;-</span> credit_pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="fu">sum</span>(credit_pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb94-13"><a href="append.html#cb94-13" tabindex="-1"></a>pca_reconstruction <span class="ot">&lt;-</span> credit_pca<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,drop<span class="ot">=</span><span class="cn">FALSE</span>] <span class="sc">%*%</span></span>
+<span id="cb94-14"><a href="append.html#cb94-14" tabindex="-1"></a>                      <span class="fu">t</span>(credit_pca<span class="sc">$</span>rotation[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="at">drop=</span><span class="cn">FALSE</span>])</span>
+<span id="cb94-15"><a href="append.html#cb94-15" tabindex="-1"></a>pca_reconstruction <span class="ot">&lt;-</span> <span class="fu">sweep</span>(<span class="fu">sweep</span>(pca_reconstruction,<span class="dv">2</span>,credit_pca<span class="sc">$</span>scale,<span class="st">&quot;*&quot;</span>),</span>
+<span id="cb94-16"><a href="append.html#cb94-16" tabindex="-1"></a>                            <span class="dv">2</span>,credit_pca<span class="sc">$</span>center,<span class="st">&quot;+&quot;</span>)</span></code></pre></div>
 </details>
 <p>The first component explains <strong>90.6%</strong> of standardized balance variation; the first two together explain <strong>95.7%</strong>. Figure <a href="append.html#fig:credit-pca-figure">8.1</a> shows the variance shares, the first two loading profiles, and the two-component reconstructions for April and September. These reconstructions summarize the observed balance histories; they are not forecasts of a future balance or causal effects on default.</p>
 <div class="figure"><span style="display:block;" id="fig:credit-pca-figure"></span>
@@ -4459,35 +4459,35 @@ alpha = 0.99
 <h3><span class="header-section-number">8.7.1</span> Simulating GEV distributions<a href="append.html#App:GEV" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The following lines of code have been used to generate Figure <a href="multiple-choice-models.html#fig:GEV">5.2</a>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="append.html#cb93-1" tabindex="-1"></a>n.sim <span class="ot">&lt;-</span> <span class="dv">4000</span></span>
-<span id="cb93-2"><a href="append.html#cb93-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>),</span>
-<span id="cb93-3"><a href="append.html#cb93-3" tabindex="-1"></a>    <span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">2</span>,.<span class="dv">95</span>,.<span class="dv">2</span>,.<span class="dv">85</span>))</span>
-<span id="cb93-4"><a href="append.html#cb93-4" tabindex="-1"></a>all.rhos <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">3</span>,.<span class="dv">6</span>,.<span class="dv">95</span>)</span>
-<span id="cb93-5"><a href="append.html#cb93-5" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(all.rhos)){</span>
-<span id="cb93-6"><a href="append.html#cb93-6" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">/</span>all.rhos[j]</span>
-<span id="cb93-7"><a href="append.html#cb93-7" tabindex="-1"></a>  v1 <span class="ot">&lt;-</span> <span class="fu">runif</span>(n.sim)</span>
-<span id="cb93-8"><a href="append.html#cb93-8" tabindex="-1"></a>  v2 <span class="ot">&lt;-</span> <span class="fu">runif</span>(n.sim)</span>
-<span id="cb93-9"><a href="append.html#cb93-9" tabindex="-1"></a>  w <span class="ot">&lt;-</span> <span class="fu">rep</span>(.<span class="dv">000001</span>,n.sim)</span>
-<span id="cb93-10"><a href="append.html#cb93-10" tabindex="-1"></a>  <span class="co"># solve for f(w) = w*(1 - log(w)/theta) - v2 = 0</span></span>
-<span id="cb93-11"><a href="append.html#cb93-11" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>){</span>
-<span id="cb93-12"><a href="append.html#cb93-12" tabindex="-1"></a>    f.i <span class="ot">&lt;-</span> w <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">log</span>(w)<span class="sc">/</span>theta) <span class="sc">-</span> v2</span>
-<span id="cb93-13"><a href="append.html#cb93-13" tabindex="-1"></a>    f.prime <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">log</span>(w)<span class="sc">/</span>theta <span class="sc">-</span> <span class="dv">1</span><span class="sc">/</span>theta</span>
-<span id="cb93-14"><a href="append.html#cb93-14" tabindex="-1"></a>    w <span class="ot">&lt;-</span> w <span class="sc">-</span> f.i<span class="sc">/</span>f.prime</span>
-<span id="cb93-15"><a href="append.html#cb93-15" tabindex="-1"></a>  }</span>
-<span id="cb93-16"><a href="append.html#cb93-16" tabindex="-1"></a>  u1 <span class="ot">&lt;-</span> <span class="fu">exp</span>(v1<span class="sc">^</span>(<span class="dv">1</span><span class="sc">/</span>theta) <span class="sc">*</span> <span class="fu">log</span>(w))</span>
-<span id="cb93-17"><a href="append.html#cb93-17" tabindex="-1"></a>  u2 <span class="ot">&lt;-</span> <span class="fu">exp</span>((<span class="dv">1</span><span class="sc">-</span>v1)<span class="sc">^</span>(<span class="dv">1</span><span class="sc">/</span>theta) <span class="sc">*</span> <span class="fu">log</span>(w))</span>
-<span id="cb93-18"><a href="append.html#cb93-18" tabindex="-1"></a></span>
-<span id="cb93-19"><a href="append.html#cb93-19" tabindex="-1"></a>  <span class="co"># Get eps1 and eps2 using the inverse of</span></span>
-<span id="cb93-20"><a href="append.html#cb93-20" tabindex="-1"></a>  <span class="co"># the Gumbel distribution&#39;s cdf:</span></span>
-<span id="cb93-21"><a href="append.html#cb93-21" tabindex="-1"></a>  eps1 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="sc">-</span><span class="fu">log</span>(u1))</span>
-<span id="cb93-22"><a href="append.html#cb93-22" tabindex="-1"></a>  eps2 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="sc">-</span><span class="fu">log</span>(u2))</span>
-<span id="cb93-23"><a href="append.html#cb93-23" tabindex="-1"></a>  <span class="fu">cbind</span>(<span class="fu">cor</span>(eps1,eps2),<span class="dv">1</span><span class="sc">-</span>all.rhos[j]<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb93-24"><a href="append.html#cb93-24" tabindex="-1"></a>  <span class="fu">plot</span>(eps1,eps2,<span class="at">pch=</span><span class="dv">19</span>,<span class="at">col=</span><span class="st">&quot;#FF000044&quot;</span>,</span>
-<span id="cb93-25"><a href="append.html#cb93-25" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;rho = &quot;</span>,<span class="fu">toString</span>(all.rhos[j]),<span class="at">sep=</span><span class="st">&quot;&quot;</span>),</span>
-<span id="cb93-26"><a href="append.html#cb93-26" tabindex="-1"></a>       <span class="at">xlab=</span><span class="fu">expression</span>(epsilon[<span class="dv">1</span>]),</span>
-<span id="cb93-27"><a href="append.html#cb93-27" tabindex="-1"></a>       <span class="at">ylab=</span><span class="fu">expression</span>(epsilon[<span class="dv">2</span>]),</span>
-<span id="cb93-28"><a href="append.html#cb93-28" tabindex="-1"></a>       <span class="at">cex.lab=</span><span class="dv">2</span>,<span class="at">cex.main=</span><span class="fl">1.5</span>)</span>
-<span id="cb93-29"><a href="append.html#cb93-29" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="append.html#cb95-1" tabindex="-1"></a>n.sim <span class="ot">&lt;-</span> <span class="dv">4000</span></span>
+<span id="cb95-2"><a href="append.html#cb95-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>),</span>
+<span id="cb95-3"><a href="append.html#cb95-3" tabindex="-1"></a>    <span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">2</span>,.<span class="dv">95</span>,.<span class="dv">2</span>,.<span class="dv">85</span>))</span>
+<span id="cb95-4"><a href="append.html#cb95-4" tabindex="-1"></a>all.rhos <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">3</span>,.<span class="dv">6</span>,.<span class="dv">95</span>)</span>
+<span id="cb95-5"><a href="append.html#cb95-5" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(all.rhos)){</span>
+<span id="cb95-6"><a href="append.html#cb95-6" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">/</span>all.rhos[j]</span>
+<span id="cb95-7"><a href="append.html#cb95-7" tabindex="-1"></a>  v1 <span class="ot">&lt;-</span> <span class="fu">runif</span>(n.sim)</span>
+<span id="cb95-8"><a href="append.html#cb95-8" tabindex="-1"></a>  v2 <span class="ot">&lt;-</span> <span class="fu">runif</span>(n.sim)</span>
+<span id="cb95-9"><a href="append.html#cb95-9" tabindex="-1"></a>  w <span class="ot">&lt;-</span> <span class="fu">rep</span>(.<span class="dv">000001</span>,n.sim)</span>
+<span id="cb95-10"><a href="append.html#cb95-10" tabindex="-1"></a>  <span class="co"># solve for f(w) = w*(1 - log(w)/theta) - v2 = 0</span></span>
+<span id="cb95-11"><a href="append.html#cb95-11" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>){</span>
+<span id="cb95-12"><a href="append.html#cb95-12" tabindex="-1"></a>    f.i <span class="ot">&lt;-</span> w <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">log</span>(w)<span class="sc">/</span>theta) <span class="sc">-</span> v2</span>
+<span id="cb95-13"><a href="append.html#cb95-13" tabindex="-1"></a>    f.prime <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">log</span>(w)<span class="sc">/</span>theta <span class="sc">-</span> <span class="dv">1</span><span class="sc">/</span>theta</span>
+<span id="cb95-14"><a href="append.html#cb95-14" tabindex="-1"></a>    w <span class="ot">&lt;-</span> w <span class="sc">-</span> f.i<span class="sc">/</span>f.prime</span>
+<span id="cb95-15"><a href="append.html#cb95-15" tabindex="-1"></a>  }</span>
+<span id="cb95-16"><a href="append.html#cb95-16" tabindex="-1"></a>  u1 <span class="ot">&lt;-</span> <span class="fu">exp</span>(v1<span class="sc">^</span>(<span class="dv">1</span><span class="sc">/</span>theta) <span class="sc">*</span> <span class="fu">log</span>(w))</span>
+<span id="cb95-17"><a href="append.html#cb95-17" tabindex="-1"></a>  u2 <span class="ot">&lt;-</span> <span class="fu">exp</span>((<span class="dv">1</span><span class="sc">-</span>v1)<span class="sc">^</span>(<span class="dv">1</span><span class="sc">/</span>theta) <span class="sc">*</span> <span class="fu">log</span>(w))</span>
+<span id="cb95-18"><a href="append.html#cb95-18" tabindex="-1"></a></span>
+<span id="cb95-19"><a href="append.html#cb95-19" tabindex="-1"></a>  <span class="co"># Get eps1 and eps2 using the inverse of</span></span>
+<span id="cb95-20"><a href="append.html#cb95-20" tabindex="-1"></a>  <span class="co"># the Gumbel distribution&#39;s cdf:</span></span>
+<span id="cb95-21"><a href="append.html#cb95-21" tabindex="-1"></a>  eps1 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="sc">-</span><span class="fu">log</span>(u1))</span>
+<span id="cb95-22"><a href="append.html#cb95-22" tabindex="-1"></a>  eps2 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="sc">-</span><span class="fu">log</span>(u2))</span>
+<span id="cb95-23"><a href="append.html#cb95-23" tabindex="-1"></a>  <span class="fu">cbind</span>(<span class="fu">cor</span>(eps1,eps2),<span class="dv">1</span><span class="sc">-</span>all.rhos[j]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb95-24"><a href="append.html#cb95-24" tabindex="-1"></a>  <span class="fu">plot</span>(eps1,eps2,<span class="at">pch=</span><span class="dv">19</span>,<span class="at">col=</span><span class="st">&quot;#FF000044&quot;</span>,</span>
+<span id="cb95-25"><a href="append.html#cb95-25" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;rho = &quot;</span>,<span class="fu">toString</span>(all.rhos[j]),<span class="at">sep=</span><span class="st">&quot;&quot;</span>),</span>
+<span id="cb95-26"><a href="append.html#cb95-26" tabindex="-1"></a>       <span class="at">xlab=</span><span class="fu">expression</span>(epsilon[<span class="dv">1</span>]),</span>
+<span id="cb95-27"><a href="append.html#cb95-27" tabindex="-1"></a>       <span class="at">ylab=</span><span class="fu">expression</span>(epsilon[<span class="dv">2</span>]),</span>
+<span id="cb95-28"><a href="append.html#cb95-28" tabindex="-1"></a>       <span class="at">cex.lab=</span><span class="dv">2</span>,<span class="at">cex.main=</span><span class="fl">1.5</span>)</span>
+<span id="cb95-29"><a href="append.html#cb95-29" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 </div>
 </div>
